@@ -764,6 +764,39 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
 .fp-kinder-nav a { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px 0 10px; border-radius: 999px; background: var(--auf-petrol-flaeche); box-shadow: inset 0 0 0 1px var(--auf-petrol-linie); font-size: 14.5px; font-weight: 500; }
 .fp-kinder-nav svg { width: 17px; height: 17px; color: var(--tuerkis); }
 [data-plan-ergebnis] > * + * { margin-top: 22px; }
+/* Euer Fahrplan (seit 12.12. abends, Niklas: „noch mehr wie ein konzept aussieht für 4 wochen“): die 4 Wochen als Spalten in Mint, die
+   laufende Woche in Türkis mit Strich oben, darüber die tägliche Menge. Am Handy die Wochen nebeneinander zum Wischen */
+[data-plan-ergebnis] > .fahrplan { margin-top: 30px; }
+.fpl-oben { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 32px; }
+.fpl-oben h2 { margin-top: 2px; font-size: 28px; line-height: 1.2; }
+.fpl-heute { display: grid; gap: 6px; min-width: 280px; font-size: 15px; font-weight: 600; color: var(--petrol); }
+.fpl-heute small { font-size: 13.5px; font-weight: 400; color: var(--muted); }
+.fpl-balken { display: block; height: 8px; border-radius: 4px; background: var(--tuerkis-hell); overflow: hidden; }
+.fpl-balken span { display: block; height: 100%; border-radius: 4px; background: var(--tuerkis); }
+.fpl-raster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto; grid-auto-flow: column; column-gap: 12px; margin-top: 12px; }
+.fpl-band { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 18px; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--tuerkis-hell); font: inherit; font-size: 15px; text-align: left; color: var(--petrol); cursor: pointer; }
+.fpl-band svg { flex: none; width: 18px; height: 18px; color: var(--tuerkis-tief); }
+.fpl-kopf { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; padding: 16px 16px 12px; border: 0; border-radius: 14px 14px 0 0; background: var(--mint); font: inherit; text-align: left; color: inherit; cursor: pointer; }
+.fpl-woche { display: grid; align-content: start; gap: 12px; padding: 0 16px 16px; border-radius: 0 0 14px 14px; background: var(--mint); }
+.fpl-kopf.an, .fpl-woche.an { background: var(--tuerkis-hell); }
+.fpl-kopf.an { box-shadow: inset 0 3px 0 var(--tuerkis); }
+.fpl-nr { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--weiss); box-shadow: inset 0 0 0 2px var(--tuerkis); font-family: var(--schrift-titel); font-size: 16px; font-weight: 600; color: var(--tuerkis-tief); }
+.fpl-kopf.an .fpl-nr, .fpl-kopf.vorbei .fpl-nr { background: var(--tuerkis); box-shadow: none; color: var(--weiss); }
+.fpl-nr svg { width: 17px; height: 17px; }
+.fpl-kopf small { display: block; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--tuerkis-tief); }
+.fpl-kopf b { display: block; font-family: var(--schrift-titel); font-size: 21px; font-weight: 600; line-height: 1.2; color: var(--petrol); }
+.fpl-kopf span > span { display: block; margin-top: 2px; font-size: 13.5px; color: var(--muted); }
+.fpl-kopf:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.fpl-liste { list-style: none; display: grid; gap: 9px; padding-top: 12px; border-top: 1px solid var(--linie); }
+.fpl-liste li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 14.5px; font-weight: 600; line-height: 1.35; color: var(--petrol); }
+.fpl-liste li > svg { width: 18px; height: 18px; margin: 2px 0 0 5px; color: var(--terra); }
+.fpl-liste .mini { width: 28px; height: 28px; }
+.fpl-liste small { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.fpl-mails li { font-weight: 500; color: var(--text-2); }
+.fpl-mails li > svg { color: var(--tuerkis-tief); }
+.fpl-danach { display: flex; gap: 10px; margin-top: 14px; font-size: 14.5px; color: var(--text-2); }
+.fpl-danach svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--tuerkis-tief); }
+.zp-woche { scroll-margin-top: 110px; }
 /* Ergebnis seit 11.12. abends in nummerierten Abschnitten mit gleichem Kopf (Niklas: „Bitte alles sauber strukturiert auf dem end plan
    seite“): Erinnerung, Woche für Woche, Empfehlung mit 10 %, Für dich */
 [data-plan-ergebnis] > .fp-teil { margin-top: 36px; }
@@ -820,14 +853,15 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
 .arzt-punkte svg { width: 20px; height: 20px; margin-top: 2px; color: var(--tuerkis-tief); }
 .arzt-fuss { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 12px; }
 .arzt-fuss .wo-quelle { margin-top: 0; }
-.mama-oben { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.mama-oben { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.mama-oben:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.mama-oben + .ck-karte { margin-top: 16px; }
 .mama-routine { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; padding: 22px; border-radius: 16px; background: var(--terra-hell); }
 .mr-ikon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--weiss); color: var(--terra); }
 .mr-ikon svg { width: 26px; height: 26px; }
 .mama-routine small { font-size: 13.5px; font-weight: 600; letter-spacing: .02em; color: var(--terra-tief); }
 .mama-routine b { display: block; margin-top: 2px; font-family: var(--schrift-titel); font-size: 22px; font-weight: 600; color: var(--petrol); }
 .mama-routine p { margin-top: 6px; font-size: 15.5px; color: var(--text-2); }
-.mama-links { display: grid; gap: 14px; }
 .mama-hilfe { background: var(--terra-hell); }
 .mama-hilfe > svg { color: var(--terra); }
 .mama-hilfe small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
@@ -1013,36 +1047,56 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
 .ak-tat svg { width: 14px; height: 14px; }
 .aktion:hover .ak-tat { text-decoration: underline; text-underline-offset: 3px; }
 /* Für euren Alltag: Checklisten zum Abhaken (nichts gespeichert), Tagebuch und Einkaufszettel zum Drucken */
-/* Checklisten seit 12.12. als Karten in der Farbe der HERBY-Figur (FIGUREN), mit Fortschritt (Niklas: „checkliste sind auch aktuell eher
-   lieblos gestaltet“). --ck-farbe/--ck-flaeche setzt checkKarteHtml, „mama“ bleibt in HERBYs Terrakotta */
-.checklisten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; margin-top: 14px; }
-.ck-karte { --ck-farbe: var(--terra); --ck-flaeche: var(--terra-hell); position: relative; padding: 20px 22px 16px; border-radius: 16px; background: var(--ck-flaeche); overflow: hidden; scroll-margin-top: 110px; }
-.ck-kopf { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 12px; align-items: start; }
-.ck-ober { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; letter-spacing: .02em; color: var(--ck-farbe); }
-.ck-ober svg { width: 18px; height: 18px; }
-.ck-kopf h3 { margin-top: 4px; font-size: 22px; line-height: 1.2; }
-.ck-stand { margin-top: 10px; font-size: 14.5px; font-weight: 600; color: var(--petrol); }
-.ck-balken { display: block; height: 8px; margin-top: 6px; border-radius: 4px; background: rgba(255, 255, 255, .85); overflow: hidden; }
-.ck-balken span { display: block; width: 0; height: 100%; border-radius: 4px; background: var(--ck-farbe); transition: width .3s; }
-.ck-figur { width: 92px; height: 104px; object-fit: contain; object-position: bottom; }
-.ck-symbol { display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; margin-left: auto; border-radius: 50%; background: var(--weiss); color: var(--terra); }
-.ck-symbol svg { width: 34px; height: 34px; }
-.ck-zeit { margin-top: 14px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ck-farbe); }
-.ck-liste { list-style: none; display: grid; gap: 6px; margin-top: 8px; }
-.ck-kopf + .ck-liste { margin-top: 14px; }
-.ck-liste label { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px 12px; border-radius: 10px; background: var(--weiss); font-size: 15.5px; line-height: 1.4; color: var(--text); cursor: pointer; transition: background .15s; }
+/* Checklisten seit 12.12. abends zum Aufklappen (Niklas: „können wir die checklisten auch so aufklappbar machen damit es geordneter
+   aussieht? Gerne mit so passenden Icons oder Creatives pro Checkliste“): je Liste ein gezeichnetes Bild (CHECK_BILDER) in der Farbe
+   der HERBY-Figur (FIGUREN), Titel und Fortschritt, Plus wie bei Fragen und Hilfe. --ck-farbe/--ck-flaeche setzt checkKarteHtml,
+   „mama“ bleibt in HERBYs Terrakotta */
+.checklisten { display: grid; gap: 12px; margin-top: 16px; }
+.ck-karte { --ck-farbe: var(--terra); --ck-flaeche: var(--terra-hell); border: 1px solid var(--linie); border-radius: 16px; background: var(--weiss); scroll-margin-top: 110px; transition: border-color .15s, box-shadow .15s; }
+.ck-karte:hover, .ck-karte[open] { border-color: color-mix(in srgb, var(--ck-farbe) 50%, transparent); }
+.ck-karte:target { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ck-farbe) 25%, transparent); }
+.ck-kopf { display: grid; grid-template-columns: 64px minmax(0, 1fr) 22px; gap: 18px; align-items: center; padding: 12px 20px 12px 12px; }
+.ck-bild { position: relative; display: block; width: 64px; height: 64px; border-radius: 14px; background: var(--ck-flaeche); overflow: hidden; }
+.ck-karte .ck-bild svg { display: block; width: 100%; height: 100%; transform: none; transition: none; }
+.ck-bild .f { fill: var(--ck-farbe); }
+.ck-bild .m { fill: color-mix(in srgb, var(--ck-farbe) 42%, #fff); }
+.ck-bild .d { fill: color-mix(in srgb, var(--ck-farbe) 62%, #0b2a3c); }
+.ck-bild .w { fill: #fff; }
+.ck-bild .g { fill: #f7c35c; }
+.ck-bild .o { fill: #f2994a; }
+.ck-bild .gr { fill: #7cb868; }
+.ck-bild .r { fill: #e8665c; }
+.ck-bild .l, .ck-bild .lw, .ck-bild .lm, .ck-bild .lf, .ck-bild .lg { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ck-bild .l { stroke: color-mix(in srgb, var(--ck-farbe) 62%, #0b2a3c); }
+.ck-bild .lw { stroke: #fff; }
+.ck-bild .lm { stroke: color-mix(in srgb, var(--ck-farbe) 42%, #fff); }
+.ck-bild .lf { stroke: var(--ck-farbe); }
+.ck-bild .lg { stroke: #f7c35c; }
+.ck-karte .ck-fertig { position: absolute; right: 4px; bottom: 4px; display: none; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ck-farbe); box-shadow: 0 0 0 2px var(--weiss); color: var(--weiss); }
+.ck-karte .ck-fertig svg { width: 13px; height: 13px; color: var(--weiss); }
+.ck-karte.fertig .ck-fertig { display: flex; animation: freude .4s ease-out; }
+.ck-titel b { display: block; font-family: var(--schrift-titel); font-size: 20px; font-weight: 600; line-height: 1.2; color: var(--petrol); }
+.ck-titel small { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 5px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.ck-balken { display: block; width: 110px; height: 6px; border-radius: 3px; background: var(--ck-flaeche); overflow: hidden; }
+.ck-balken span { display: block; width: 0; height: 100%; border-radius: 3px; background: var(--ck-farbe); transition: width .3s; }
+.ck-kopf > svg { width: 22px; height: 22px; }
+.ck-karte > .ck-inhalt { max-width: none; padding: 0 20px 18px 94px; font-size: 15.5px; color: var(--text); }
+.ck-zeit { margin-top: 10px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: color-mix(in srgb, var(--ck-farbe) 70%, #0b2a3c); }
+.ck-liste { list-style: none; display: grid; max-width: 74ch; margin-top: 2px; }
+.ck-liste li + li { border-top: 1px solid var(--linie-hell); }
+.ck-liste label { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 14px; align-items: start; padding: 10px 0; font-size: 15.5px; line-height: 1.45; color: var(--text); cursor: pointer; }
 .ck-liste input { position: absolute; opacity: 0; pointer-events: none; }
 .ck-kasten { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 2px solid var(--ck-farbe); border-radius: 8px; background: var(--weiss); color: transparent; transition: background .15s, color .15s; }
 .ck-kasten svg { width: 16px; height: 16px; }
 .ck-liste input:checked + .ck-kasten { background: var(--ck-farbe); color: var(--weiss); }
 .ck-liste input:checked ~ span:last-child { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--ck-farbe); }
 .ck-liste input:focus-visible + .ck-kasten { outline: 3px solid var(--fokus-ring); outline-offset: 2px; }
-.ck-geschafft { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--weiss); font-weight: 600; color: var(--petrol); animation: freude .5s ease-out; }
-.ck-geschafft svg { flex: none; width: 24px; height: 24px; color: var(--stern); }
+.ck-geschafft { display: flex; align-items: center; gap: 12px; max-width: 74ch; margin-top: 10px; padding: 8px 14px 8px 8px; border-radius: 12px; background: var(--ck-flaeche); font-weight: 600; color: var(--petrol); animation: freude .5s ease-out; }
+.ck-geschafft img { flex: none; width: 44px; height: 50px; object-fit: contain; object-position: bottom; animation: huepfen .6s ease-out; }
+.ck-geschafft svg { flex: none; width: 24px; height: 24px; margin-left: 6px; color: var(--stern); }
 @keyframes freude { from { transform: scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
-.ck-karte.fertig .ck-figur { animation: huepfen .6s ease-out; }
 @keyframes huepfen { 30% { transform: translateY(-10px) rotate(-4deg); } 60% { transform: translateY(0) rotate(2deg); } }
-.ck-fuss { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px; margin-top: 12px; }
+.ck-fuss { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px; max-width: 74ch; margin-top: 12px; }
 .ck-fuss small { font-size: 13px; color: var(--muted); }
 .tb-spalten { margin-top: 14px; }
 .tb-hinweis { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; margin-top: 14px; max-width: 70ch; font-size: 15px; color: var(--text-2); }
@@ -1266,11 +1320,11 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
   .sm-tricks b { font-size: 17.5px; }
   details.aufklapp { padding: 0 16px; }
   .aufklapp summary b { font-size: 19px; }
-  .checklisten { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .ck-karte { padding: 18px 16px 14px; }
-  .ck-kopf { grid-template-columns: minmax(0, 1fr) 72px; }
-  .ck-figur { width: 72px; height: 84px; }
-  .ck-kopf h3 { font-size: 20px; }
+  .ck-kopf { grid-template-columns: 52px minmax(0, 1fr) 20px; gap: 14px; padding: 10px 14px 10px 10px; }
+  .ck-bild { width: 52px; height: 52px; border-radius: 12px; }
+  .ck-titel b { font-size: 18px; }
+  .ck-balken { width: 80px; }
+  .ck-karte > .ck-inhalt { padding: 0 14px 14px; }
   .ex-karten { grid-template-columns: minmax(0, 1fr); }
   .ex-woche .ex-karte { grid-template-columns: minmax(0, 1fr); }
   .ex-woche .ex-bild { aspect-ratio: 3 / 2; }
@@ -1363,6 +1417,13 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
   .frei-mitte { padding-inline: 16px; }
   .fp-kopf { padding: 22px 18px; }
   .fp-kopf h1 { font-size: 30px; }
+  .fpl-oben h2 { font-size: 23px; }
+  .fpl-heute { min-width: 0; width: 100%; }
+  .fpl-band { border-radius: 14px; align-items: start; }
+  .fpl-raster { grid-template-columns: none; grid-auto-columns: 82%; margin-inline: -16px; padding-inline: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; }
+  .fpl-kopf, .fpl-woche { scroll-snap-align: start; }
+  .fpl-kopf { padding: 14px 14px 10px; }
+  .fpl-woche { padding: 0 14px 14px; }
   .fp-teil-kopf { grid-template-columns: 34px minmax(0, 1fr); gap: 12px; }
   .fp-nr { width: 34px; height: 34px; font-size: 16px; }
   .fp-teil-kopf h2 { font-size: 23px; }
@@ -1441,13 +1502,15 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
   .db-fuss { display: flex; justify-content: space-between; gap: 10mm; margin-top: 5mm; padding-top: 2mm; border-top: .5pt solid #c9d6dc; font-size: 8.5pt; color: #4a6b7a; }
   .db-fuss span:last-child { flex: none; white-space: nowrap; }
   /* Checkliste als Poster: großer Titel, Figur, Platz für den Namen, große Kästchen in der Farbe der Figur */
-  .db-poster { --ck-farbe: #c37155; }
+  .db-poster { --ck-farbe: #c37155; --ck-flaeche: #f7ebe5; }
   .dbp-kopf { display: grid; grid-template-columns: minmax(0, 1fr) 46mm; gap: 8mm; align-items: end; padding-bottom: 6mm; border-bottom: 2pt solid var(--ck-farbe); }
   .dbp-logo { width: 34mm; height: auto; }
   .dbp-kopf h1 { margin-top: 5mm; font-family: var(--schrift-titel); font-size: 32pt; line-height: 1.05; color: #095577; }
   .dbp-name { display: flex; gap: 3mm; margin-top: 6mm; font-size: 12pt; }
   .dbp-name span:last-child { flex: 1; border-bottom: .75pt solid #095577; }
   .dbp-figur { width: 46mm; height: 52mm; object-fit: contain; object-position: bottom; }
+  .dbp-bild { display: block; width: 40mm; height: 40mm; border-radius: 6mm; background: var(--ck-flaeche); overflow: hidden; }
+  .dbp-bild svg { display: block; width: 100%; height: 100%; }
   .db-poster h2 { margin-top: 6mm; font-family: var(--schrift-titel); font-size: 13pt; letter-spacing: .04em; text-transform: uppercase; color: var(--ck-farbe); }
   .dbp-liste { list-style: none; margin-top: 3mm; }
   .dbp-liste li { position: relative; padding: 4mm 0 4mm 15mm; border-bottom: .5pt solid #c9d6dc; font-size: 14pt; line-height: 1.35; break-inside: avoid; }
@@ -1463,7 +1526,7 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
   .bau-liste li.laeuft::before { animation: none; }
   .becher .b-saft { transition: none; }
   summary svg { transition: none; }
-  .ck-geschafft, .ck-karte.fertig .ck-figur { animation: none; }
+  .ck-geschafft, .ck-geschafft img, .ck-karte.fertig .ck-fertig { animation: none; }
   .ck-balken span { transition: none; }
 }
 </style>
@@ -2602,15 +2665,15 @@ const ALLTAG = {
   ]
 };
 
-/* passt: welcher Satz aus passtWenn des Safts zum Thema gehört, für die Begründung der Empfehlung in euren 4 Wochen. check und tagebuch:
-   die Checkliste und das Tagebuch zum Thema (CHECKLISTEN, TAGEBUECHER), sie stehen im Guide des Safts unter „Für euren Alltag“ */
+/* passt: welcher Satz aus passtWenn des Safts zum Thema gehört, für die Begründung der Empfehlung in euren 4 Wochen. Checklisten und
+   Tagebücher hängen nicht am Thema, sondern am bestellten Saft (WERKZEUGE) */
 const THEMEN = [
-  { id: "ruhe", titel: "Ruhe am Abend", produkt: "chilly-milly", passt: 0, set: "wild-child", check: "abendroutine", tagebuch: "reize" },
-  { id: "fokus", titel: "Konzentration in Kita und Schule", produkt: "hokus-fokus", passt: 1, set: "wild-child", vegan: "hokus-fokus-gummies", check: "lernplatz" },
-  { id: "appetit", titel: "Essen und Appetit", produkt: "mahlzeit", passt: 1, set: "picky-eater", check: "mahlzeit" },
-  { id: "gemuese", titel: "Wählerisch, wenig Gemüse", produkt: "mister-big", passt: 2, set: "picky-eater", check: "bunter-teller" },
-  { id: "bauch", titel: "Bauch und Toilettengang", produkt: "oh-la-lax", passt: 0, set: "happy-poop", check: "toilette", tagebuch: "bauch" },
-  { id: "abwehr", titel: "Erkältungszeit", produkt: "mister-big", passt: 3, set: "winter-fit", weitere: ["mirakelix"], check: "erkaeltung" }
+  { id: "ruhe", titel: "Ruhe am Abend", produkt: "chilly-milly", passt: 0, set: "wild-child" },
+  { id: "fokus", titel: "Konzentration in Kita und Schule", produkt: "hokus-fokus", passt: 1, set: "wild-child", vegan: "hokus-fokus-gummies" },
+  { id: "appetit", titel: "Essen und Appetit", produkt: "mahlzeit", passt: 1, set: "picky-eater" },
+  { id: "gemuese", titel: "Wählerisch, wenig Gemüse", produkt: "mister-big", passt: 2, set: "picky-eater" },
+  { id: "bauch", titel: "Bauch und Toilettengang", produkt: "oh-la-lax", passt: 0, set: "happy-poop" },
+  { id: "abwehr", titel: "Erkältungszeit", produkt: "mister-big", passt: 3, set: "winter-fit", weitere: ["mirakelix"] }
 ];
 
 /* Woche für Woche je Thema (Niklas am 11.12.: „mir fehlen beim outcome auch noch die wöchentlichen tipps bzw. Dinge die man machen kann“):
@@ -3032,8 +3095,10 @@ const CHECKLISTEN = {
   lernplatz: { titel: "Lernzeit mit Fokus", ikon: "i-ziel", quelle: ["konzentration"], punkte: ["Ein ruhiger, aufgeräumter Lernplatz", "Handy und Lärm weg während der Hausaufgaben", "Feste Zeiten für Hausaufgaben, Spiel und Entspannung", "Kurze Pausen: 25 Minuten lernen, 5 Minuten Pause", "Viel Bewegung an der frischen Luft"] },
   schulmorgen: { titel: "Entspannter Schulmorgen", ikon: "i-sonne", quelle: ["schulstart"], punkte: ["Fester Ablauf: aufstehen, frühstücken, anziehen, Tasche checken, verabschieden", "In den ersten Wochen morgens 10 bis 15 Minuten extra einplanen", "Tasche gemeinsam checken: Brotdose, Trinkflasche, Hausaufgaben", "Dein Kind bei Brotbox, Kleidung oder Rucksack mitentscheiden lassen"] },
   mahlzeit: { titel: "Entspannte Mahlzeit", ikon: "i-teller", quelle: ["keinen-hunger", "appetit-tipps"], punkte: ["Feste Essenszeiten: 3 Hauptmahlzeiten und 2 gesunde Snacks", "Kleine Portionen, Nachschlag ist jederzeit möglich", "Ohne Ablenkung essen: Handy weg, Musik aus", "Kein Druck, keine Strafen, keine Belohnungen", "Wasser statt Saft, Kakao oder Milch", "2 bis 3 Stunden Abstand zwischen Snack und Hauptmahlzeit"] },
+  "neue-geschmaecker": { titel: "Neue Geschmäcker entdecken", ikon: "i-frucht", quelle: ["bitterstoffe", "keinen-hunger", "appetit-tipps"], punkte: ["Früh und spielerisch verschiedene Aromen anbieten, auch mal Bitteres", "Bitteres mit Süßem kombinieren, zum Beispiel Chicorée mit Apfelstückchen", "Spinat, Brunnenkresse oder Radieschen im Smoothie verstecken", "Neues immer wieder ohne Druck anbieten, manche Kinder brauchen 10 bis 15 Anläufe", "Dein Kind beim Einkaufen, Kochen und Vorbereiten mitmachen lassen", "Vorleben: Wenn ihr selbst mit Freude esst, wird es für dein Kind spannender"] },
   "bunter-teller": { titel: "Bunter Teller", ikon: "i-karotte", quelle: ["gesunde-ernaehrung", "vitamine"], punkte: ["Bunte Obst- und Gemüsestücke als Snack", "Neue Lebensmittel immer wieder anbieten, ein Bissen reicht manchmal", "Ein Gesicht aus Gemüse oder ein lustiger Name fürs Gericht", "Gemeinsam einkaufen oder kochen", "Drei feste Abende pro Woche, an denen ihr als Familie esst"] },
   toilette: { titel: "Entspannte Toilettenroutine", ikon: "i-bauch", quelle: ["verstopfung-tipps"], punkte: ["Über den Tag genug trinken: Wasser, ungesüßter Fenchel- oder Kamillentee", "Ballaststoffreich essen, gern schon zum Frühstück, zum Beispiel Haferflocken", "Obst als Snack: Äpfel mit Schale, Birnen, Pflaumen", "Jeden Tag Bewegung: toben, Radfahren, Trampolin oder Kinderyoga", "Ein Hocker für die Füße vor der Toilette", "Feste Toilettenzeiten nach den Mahlzeiten, loben statt Druck"], zeiten: ["tag", "morgen", "nachmittag", "nachmittag", "tag", "tag"] },
+  "bauch-wohl": { titel: "Wenn der Bauch drückt", ikon: "i-herz", quelle: ["blaehungen"], punkte: ["In Ruhe essen und gut kauen", "Eine sanfte Bauchmassage, im Uhrzeigersinn", "Eine Wärmflasche, mit einem Handtuch zwischen Flasche und Bauch", "Bewegung: ein Spaziergang, ein paar Purzelbäume oder die Kerze", "Kuscheln, eine Geschichte vorlesen oder die Lieblingslieder hören", "Weniger Blähendes wie Zwiebeln, Kohl und Getränke mit Kohlensäure"] },
   erkaeltung: { titel: "Gut durch die Erkältungszeit", ikon: "i-schild", quelle: ["grippewelle", "immunsystem"], punkte: ["Hände waschen, so lange wie zweimal „Happy Birthday“", "Handwaschpausen vor den Mahlzeiten und nach dem Spielen", "In die Armbeuge niesen, danach Hände waschen", "Regelmäßig lüften und Spielzeug reinigen", "Feste Schlafenszeit, ein ruhiges, dunkles, kühles Zimmer", "Einen Notfalltag einplanen"] },
   mama: { titel: "Kleine Auszeiten für dich", ikon: "i-herz", quelle: ["mama-selbstfuersorge", "mama-muede", "mama-mental-load", "mama-burnout"], punkte: ["Morgens 2 bis 5 Minuten nur für dich, mit einem warmen Getränk", "Eine Tasse Tee in Ruhe, ohne Handy", "Ein Powernap von 10 bis 20 Minuten oder ein kurzer Spaziergang", "Alle Aufgaben aufschreiben und gemeinsam verteilen", "Nein sagen oder Aufgaben abgeben ist okay", "Mit einer Freundin, deinem Partner oder anderen Mamas reden", "Belastet dich etwas besonders, hol dir professionelle Hilfe"], zeiten: ["morgen", "nachmittag", "nachmittag", "abend", "tag", "tag", "tag"] }
 };
@@ -3054,8 +3119,8 @@ const WERKZEUGE = {
   "chilly-milly": { checklisten: ["abendroutine", "reize"], tagebuch: "reize", lebensmittel: null },
   "hokus-fokus": { checklisten: ["lernplatz", "schulmorgen"], tagebuch: null, lebensmittel: "omega" },
   "mister-big": { checklisten: ["bunter-teller", "erkaeltung"], tagebuch: null, lebensmittel: "vitamine" },
-  "oh-la-lax": { checklisten: ["toilette"], tagebuch: "bauch", lebensmittel: "ballaststoffe" },
-  "mahlzeit": { checklisten: ["mahlzeit"], tagebuch: null, lebensmittel: "bitter" }
+  "oh-la-lax": { checklisten: ["toilette", "bauch-wohl"], tagebuch: "bauch", lebensmittel: "ballaststoffe" },
+  "mahlzeit": { checklisten: ["mahlzeit", "neue-geschmaecker"], tagebuch: null, lebensmittel: "bitter" }
 };
 
 const ALLGEMEIN = {
@@ -3691,29 +3756,50 @@ function einnahmeCheckliste(k) {
 const checkliste = (id, k) => (id === "einnahme" ? einnahmeCheckliste(k) : CHECKLISTEN[id]);
 const checklistenVon = k => [...werkzeugeVon(k).checklisten, "einnahme", "mama"].filter(id => checkliste(id, k));
 const quellenTitel = q => (q || []).filter(id => RATGEBER[id]).map(id => `„${RATGEBER[id].titel}“`);
-/* Checklisten seit 12.12. als Karten (Niklas: „checkliste sind auch aktuell eher lieblos gestaltet“, Spec 12.12. D): Farbe und Figur des
-   Safts zum Thema (FIGUREN), Fortschritt „3 von 5 geschafft“ mit Balken, eine kleine Freude, wenn alles abgehakt ist, wo es passt nach
-   Tageszeit (zeiten). Gespeichert wird nichts; gedruckt wird ein Poster. „mama“ in HERBYs Terrakotta mit Herz statt Figur */
-const CHECK_SAFT = { abendroutine: "chilly-milly", reize: "chilly-milly", lernplatz: "hokus-fokus", schulmorgen: "hokus-fokus", mahlzeit: "mahlzeit", "bunter-teller": "mister-big", toilette: "oh-la-lax", erkaeltung: "mister-big" };
+/* Checklisten zum Aufklappen (Niklas am 12.12. abends: „können wir die checklisten auch so aufklappbar machen damit es geordneter aussieht?
+   Gerne mit so passenden Icons oder Creatives pro Checkliste“): zu jeder Liste ein gezeichnetes Bild (CHECK_BILDER, die Farben kommen
+   über die Klassen in .ck-bild aus der Figur des Safts), Titel und Fortschritt; aufgeklappt die Punkte, wo es passt nach Tageszeit, und
+   das Poster. Alle Listen gehören zum Thema des Safts (Niklas: „die checklisten sollen bitte immer zu thema des supplements passen“),
+   „mama“ ist für jeden Saft dieselbe und bleibt in HERBYs Terrakotta. Gespeichert wird nichts */
+const CHECK_SAFT = { abendroutine: "chilly-milly", reize: "chilly-milly", lernplatz: "hokus-fokus", schulmorgen: "hokus-fokus", mahlzeit: "mahlzeit", "neue-geschmaecker": "mahlzeit", "bunter-teller": "mister-big", erkaeltung: "mister-big", toilette: "oh-la-lax", "bauch-wohl": "oh-la-lax" };
+/* Bilder 64 × 64: f Farbe der Figur, m hell, d dunkel, w weiß, g Sonne, o r gr Gemüse; l… sind Linien in denselben Farben */
+const CHECK_BILDER = {
+  abendroutine: `<circle class="f" cx="32" cy="30" r="21"/><circle class="g" cx="34" cy="27" r="10"/><circle class="f" cx="39" cy="23" r="8.6"/><path class="w" d="M19 15l1.2 2.8 2.8 1.2-2.8 1.2L19 23l-1.2-2.8-2.8-1.2 2.8-1.2z"/><circle class="w" cx="45" cy="38" r="1.6"/><circle class="w" cx="22" cy="33" r="1.2"/><circle class="w" cx="24" cy="48" r="6"/><circle class="w" cx="33" cy="45" r="8"/><circle class="w" cx="42" cy="49" r="5"/><rect class="w" x="18" y="48" width="29" height="6" rx="3"/>`,
+  reize: `<rect class="m" x="8" y="49" width="48" height="4" rx="2"/><path class="l" d="M32 14V6.5"/><path class="r" d="M33.2 6l7 2.6-7 2.6z"/><path class="f" d="M32 13l21 37H11z"/><path class="lw" d="M19 36.5l5.5-9.5M45 36.5l-5.5-9.5" opacity=".55"/><path class="d" d="M32 27l9.5 23h-19z"/><circle class="g" cx="32" cy="43.5" r="3.2"/>`,
+  lernplatz: `<path class="f" d="M8 24c8-3 17-2 24 3 7-5 16-6 24-3v26c-8-3-17-2-24 3-7-5-16-6-24-3z"/><path class="w" d="M11 24.5c7-2 14-1 21 3.5v22c-7-4-14-5-21-3z"/><path class="w" d="M53 24.5c-7-2-14-1-21 3.5v22c7-4 14-5 21-3z"/><path class="lm" d="M16 32c4-.8 8-.4 11 1M16 38c4-.8 8-.4 11 1M37 33c3-1.4 7-1.8 11-1M37 39c3-1.4 7-1.8 11-1"/><g transform="rotate(40 47 16)"><rect class="g" x="44" y="2" width="7" height="22" rx="1.5"/><rect class="r" x="44" y="1" width="7" height="4.5" rx="1.5"/><path class="w" d="M44 24h7l-3.5 6z"/><path class="d" d="M46.4 28h2.2l-1.1 2z"/></g>`,
+  schulmorgen: `<path class="lg" d="M47 3.5v2.5M58.5 17H61M55.2 8.8l1.8-1.8M55.2 25.2l1.8 1.8"/><circle class="g" cx="47" cy="17" r="8"/><path class="l" d="M25 21v-3.5a6 6 0 0 1 12 0V21"/><rect class="f" x="15" y="20" width="32" height="35" rx="10"/><path class="d" d="M15 30a10 10 0 0 1 10-10h12a10 10 0 0 1 10 10v2H15z"/><rect class="m" x="21" y="38" width="20" height="12" rx="4"/><rect class="w" x="29" y="29" width="4" height="7" rx="1.5"/>`,
+  mahlzeit: `<circle class="m" cx="32" cy="33" r="19"/><circle class="w" cx="32" cy="33" r="14.5"/><circle class="f" cx="27" cy="30" r="2.2"/><circle class="f" cx="37" cy="30" r="2.2"/><path class="lf" d="M26 36.5q6 5.5 12 0"/><path class="l" d="M7 13v9a3 3 0 0 0 6 0v-9M10 13v39"/><ellipse class="d" cx="55" cy="18.5" rx="3.6" ry="5.5"/><path class="l" d="M55 23v29"/>`,
+  "neue-geschmaecker": `<path class="l" d="M35 27l5-20h7"/><path class="w" d="M19 18h26l-3.5 36h-19z"/><path class="f" d="M20.2 30h23.6l-2.3 24h-19z"/><path class="lm" d="M19 18h26l-3.5 36h-19z"/><path class="gr" d="M11 19.5c2-7 9.5-9 14.5-7-2 6-8.5 9-14.5 7z"/><circle class="w" cx="28" cy="40" r="1.8" opacity=".85"/><circle class="w" cx="35" cy="46" r="1.3" opacity=".85"/><circle class="w" cx="31" cy="35" r="1" opacity=".85"/>`,
+  "bunter-teller": `<circle class="r" cx="21" cy="26" r="7"/><path class="gr" d="M18.5 19.5q2.5-2.6 5 0-2.5 1.3-5 0z"/><circle class="gr" cx="28.5" cy="26.5" r="5"/><circle class="gr" cx="38" cy="26" r="5"/><circle class="gr" cx="33" cy="21.5" r="6"/><path class="o" d="M41 33l9-21 3.6 1.8z"/><path class="gr" d="M50.6 12.6l1-5.6 1.8 4.6 3.6-2.8-2 5z"/><circle class="g" cx="45.5" cy="29.5" r="3.2"/><path class="f" d="M9 32h46a23 20 0 0 1-46 0z"/><rect class="d" x="7" y="30" width="50" height="4.5" rx="2.25"/><path class="lw" d="M16 40q4 6 12 8" opacity=".55"/>`,
+  erkaeltung: `<rect class="f" x="10" y="35" width="34" height="19" rx="8"/><rect class="m" x="15" y="39" width="17" height="4" rx="2"/><circle class="w" cx="40" cy="25" r="8"/><circle class="lm" cx="40" cy="25" r="8"/><circle class="w" cx="26" cy="22" r="5"/><circle class="lm" cx="26" cy="22" r="5"/><circle class="w" cx="51" cy="41" r="4.5"/><circle class="lm" cx="51" cy="41" r="4.5"/><circle class="w" cx="35" cy="9.5" r="3"/><circle class="lm" cx="35" cy="9.5" r="3"/><path class="lf" d="M35.5 22a5 5 0 0 1 4-2.5M23.5 20.5a3 3 0 0 1 2.5-1.5"/>`,
+  toilette: `<path class="w" d="M10 17h22l-2.6 36H12.6z"/><path class="m" d="M11.3 29h19.4l-1.9 23.5H13.2z"/><path class="lm" d="M10 17h22l-2.6 36H12.6z"/><path class="lw" d="M16 33v14" opacity=".8"/><path class="r" d="M45 28c-3.6-2.8-11-1.6-11 6.5 0 8.6 5.6 16.5 11 14.6 5.4 1.9 11-6 11-14.6 0-8.1-7.4-9.3-11-6.5z"/><path class="l" d="M45 28c0-3.4 1-5.6 3-7"/><path class="gr" d="M46.5 22.5c2.6-3.6 6.4-4.2 9-2.8-2 3.6-5.8 4.6-9 2.8z"/><path class="lw" d="M39 34c0-2.4 1.2-4 3-4.6" opacity=".7"/>`,
+  "bauch-wohl": `<path class="lf" d="M18 11c-2-2.4 2-3.6 0-6.5M46 11c-2-2.4 2-3.6 0-6.5"/><rect class="d" x="26.5" y="7" width="11" height="10" rx="2.5"/><rect class="f" x="13" y="15" width="38" height="42" rx="13"/><path class="lm" d="M19 24h26M19 50h26"/><path class="w" d="M32 47c-7.5-4.8-10.5-8.8-10.5-12.6a5.2 5.2 0 0 1 10.5-1.7 5.2 5.2 0 0 1 10.5 1.7c0 3.8-3 7.8-10.5 12.6z"/>`,
+  einnahme: `<rect class="w" x="7" y="11" width="28" height="27" rx="6"/><path class="m" d="M7 17a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v3H7z"/><rect class="lm" x="7" y="11" width="28" height="27" rx="6"/><path class="l" d="M14 7.5v6M28 7.5v6"/><path class="lf" d="M14 28.5l4.5 4.5 8.5-9"/><path class="w" d="M31 25h25l-3.5 31H34.5z"/><path class="f" d="M32.5 38h22l-2 18h-18z"/><path class="l" d="M31 25h25l-3.5 31H34.5z"/><path class="l" d="M47.5 31h4M47.5 37h4"/>`,
+  mama: `<path class="m" d="M32 24c-7-4.6-9.5-8.4-9.5-11.6a4.8 4.8 0 0 1 9.5-1.2 4.8 4.8 0 0 1 9.5 1.2c0 3.2-2.5 7-9.5 11.6z"/><path class="lf" d="M46 31h3.5a5.5 5.5 0 0 1 0 11H45"/><path class="f" d="M15 29h33v9c0 9-7.4 15-16.5 15S15 47 15 38z"/><rect class="d" x="10" y="53" width="43" height="4" rx="2"/><path class="lw" d="M20 35c0 5 2.6 9 6 11" opacity=".6"/>`
+};
+const checkBildHtml = (id, klasse = "ck-bild") => `<span class="${klasse}" aria-hidden="true"><svg viewBox="0 0 64 64">${CHECK_BILDER[id] || ""}</svg>${klasse === "ck-bild" ? `<span class="ck-fertig">${ikon("i-haken")}</span>` : ""}</span>`;
 const TAGESZEITEN = { morgen: "Morgens", nachmittag: "Nachmittags", abend: "Abends", tag: "Über den Tag" };
 const checkFigur = (id, k) => FIGUREN[id === "einnahme" ? k : CHECK_SAFT[id]] || null;
 const figurStil = f => (f ? `--ck-farbe:${f.farbe};--ck-flaeche:${f.flaeche}` : "");
 const checkGruppen = c => (c.zeiten ? Object.keys(TAGESZEITEN).map(z => [TAGESZEITEN[z], c.punkte.filter((_, j) => c.zeiten[j] === z)]).filter(([, xs]) => xs.length) : [[null, c.punkte]]);
+const checkStandText = (an, alle) => (an === alle ? `Alle ${alle} geschafft` : an ? `${an} von ${alle} geschafft` : `${alle} Punkte zum Abhaken`);
 function checkKarteHtml(id, k, { anker = `${k}-check-${id}` } = {}) {
   const c = checkliste(id, k);
   if (!c) return "";
   const f = checkFigur(id, k);
-  return `<article class="ck-karte${f ? "" : " ck-mama"}" id="${anker}" style="${figurStil(f)}" data-ck>
-    <header class="ck-kopf"><div><p class="ck-ober">${ikonSicher(c.ikon)}Checkliste zum Abhaken</p><h3>${esc(c.titel)}</h3><p class="ck-stand" data-ck-stand>0 von ${c.punkte.length} geschafft</p><span class="ck-balken" aria-hidden="true"><span data-ck-balken></span></span></div>${f ? `<img class="ck-figur" src="${BILD(f.bild)}" alt="" width="160" height="180" loading="lazy">` : `<span class="ck-figur ck-symbol">${ikon("i-herz")}</span>`}</header>
-    ${checkGruppen(c).map(([zeit, xs]) => `${zeit ? `<p class="ck-zeit">${zeit}</p>` : ""}<ul class="ck-liste">${xs.map(t => `<li><label><input type="checkbox"><span class="ck-kasten" aria-hidden="true">${ikon("i-haken")}</span><span>${esc(t)}</span></label></li>`).join("")}</ul>`).join("")}
-    <p class="ck-geschafft" data-ck-geschafft hidden>${ikon("i-stern")}<span>Alles geschafft! Schön, dass ihr das zusammen macht.</span></p>
-    <footer class="ck-fuss"><button type="button" class="text-link" data-drucken="check:${id}" data-k="${k}">${ikon("i-formular")}Als Poster drucken</button>${c.quelle && c.quelle.length ? "<small>Aus HERBYs Ratgeber</small>" : `<small>Nach den Angaben von herby.family</small>`}</footer>
-  </article>`;
+  return `<details class="ck-karte" id="${anker}" style="${figurStil(f)}" data-ck>
+    <summary class="ck-kopf">${checkBildHtml(id)}<span class="ck-titel"><b>${esc(c.titel)}</b><small><span data-ck-stand>${checkStandText(0, c.punkte.length)}</span><span class="ck-balken" aria-hidden="true"><span data-ck-balken></span></span></small></span>${ikon("i-plus")}</summary>
+    <div class="ck-inhalt">
+      ${checkGruppen(c).map(([zeit, xs]) => `${zeit ? `<p class="ck-zeit">${zeit}</p>` : ""}<ul class="ck-liste">${xs.map(t => `<li><label><input type="checkbox"><span class="ck-kasten" aria-hidden="true">${ikon("i-haken")}</span><span>${esc(t)}</span></label></li>`).join("")}</ul>`).join("")}
+      <p class="ck-geschafft" data-ck-geschafft hidden>${f ? `<img src="${BILD(f.bild)}" alt="" width="160" height="180" loading="lazy">` : ikon("i-stern")}<span>Alles geschafft! Schön, dass ihr das zusammen macht.</span></p>
+      <footer class="ck-fuss"><button type="button" class="text-link" data-drucken="check:${id}" data-k="${k}">${ikon("i-formular")}Als Poster drucken</button>${c.quelle && c.quelle.length ? "<small>Aus HERBYs Ratgeber</small>" : `<small>Nach den Angaben von herby.family</small>`}</footer>
+    </div>
+  </details>`;
 }
-/* Fortschritt: zählt nur die Häkchen in dieser Karte, gespeichert wird nichts */
+/* Fortschritt: zählt nur die Häkchen in dieser Liste, auch zugeklappt im Kopf zu sehen. Gespeichert wird nichts */
 function checkStand(karte) {
   const alle = $$("input[type=checkbox]", karte), an = alle.filter(x => x.checked).length, fertig = an === alle.length;
-  $("[data-ck-stand]", karte).textContent = fertig ? `Alle ${alle.length} geschafft` : `${an} von ${alle.length} geschafft`;
+  $("[data-ck-stand]", karte).textContent = checkStandText(an, alle.length);
   $("[data-ck-balken]", karte).style.width = `${an / alle.length * 100}%`;
   $("[data-ck-geschafft]", karte).hidden = !fertig;
   karte.classList.toggle("fertig", fertig);
@@ -3764,7 +3850,7 @@ function druckblattHtml(art, id, k) {
   /* Checkliste als Poster: großer Titel, Figur, Platz für den Namen, große Kästchen */
   if (art === "check") {
     const c = checkliste(id, k), f = checkFigur(id, k);
-    return c ? `<div class="db-poster" style="${figurStil(f)}"><header class="dbp-kopf"><div><img class="dbp-logo" src="${BILD("logo.png")}" alt="HERBY Family" width="1000" height="300"><h1>${esc(c.titel)}</h1><p class="dbp-name"><span>Name:</span><span></span></p></div>${f ? `<img class="dbp-figur" src="${BILD(f.bild)}" alt="">` : ""}</header>${checkGruppen(c).map(([zeit, xs]) => `${zeit ? `<h2>${zeit}</h2>` : ""}<ul class="dbp-liste">${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}${fuss(quellenTitel(c.quelle))}</div>` : "";
+    return c ? `<div class="db-poster" style="${figurStil(f)}"><header class="dbp-kopf"><div><img class="dbp-logo" src="${BILD("logo.png")}" alt="HERBY Family" width="1000" height="300"><h1>${esc(c.titel)}</h1><p class="dbp-name"><span>Name:</span><span></span></p></div>${f ? `<img class="dbp-figur" src="${BILD(f.bild)}" alt="">` : checkBildHtml(id, "ck-bild dbp-bild")}</header>${checkGruppen(c).map(([zeit, xs]) => `${zeit ? `<h2>${zeit}</h2>` : ""}<ul class="dbp-liste">${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}${fuss(quellenTitel(c.quelle))}</div>` : "";
   }
   /* Karte aus „Wissen extra“: Rezept oder Ritual auf einem Blatt */
   if (art === "extra") {
@@ -4780,11 +4866,14 @@ function zeitplanTeil(plan, nr) {
     const saft = w.saft.map(s => `<div class="zp-saft"><span class="mini"><img src="${BILD(PRODUKTE[s.k].bild)}" alt=""></span><span><small>${esc(PRODUKTE[s.k].name)}</small><b>${esc(s.schritt.titel)}</b><p>${esc(s.schritt.text)}</p></span></div>`).join("");
     const flasche = leer.filter(l => l.leer >= w.von && l.leer < w.bis).map(l => `<p class="zp-flasche">${ikon("i-paket")}<span>Etwa am ${datumKurz(l.leer)} ist die Flasche ${esc(PRODUKTE[l.k].name)} leer. <a class="inline-link" href="${esc(kassenLink([{ id: PRODUKTE[l.k].varianten[0].id, menge: 1 }], `plan-nachschub-${l.k}`))}" target="_blank" rel="noopener">Nachbestellen</a></span></p>`).join("");
     const zustand = n === jetzt ? " an" : n < jetzt ? " vorbei" : "";
-    return `<li class="zp-woche${zustand}"><span class="zp-punkt" aria-hidden="true">${n < jetzt ? ikon("i-haken") : n + 1}</span><div class="zp-karte">${n === jetzt ? `<span class="wo-jetzt">Diese Woche</span>` : ""}<p class="zp-kopf"><b>Woche ${n + 1}</b><span>ab ${datumKurz(w.von)}</span></p><div class="zp-inhalt"><div class="zp-ziele">${ziele}</div>${saft || w.extra ? `<div class="zp-seite">${saft}${w.extra ? extraMiniHtml(w.extra) : ""}</div>` : ""}</div>${flasche}</div></li>`;
+    return `<li class="zp-woche${zustand}" id="fp-woche-${n + 1}"><span class="zp-punkt" aria-hidden="true">${n < jetzt ? ikon("i-haken") : n + 1}</span><div class="zp-karte">${n === jetzt ? `<span class="wo-jetzt">Diese Woche</span>` : ""}<p class="zp-kopf"><b>Woche ${n + 1} · ${PHASEN[n]}</b><span>ab ${datumKurz(w.von)}</span></p><div class="zp-inhalt"><div class="zp-ziele">${ziele}</div>${saft || w.extra ? `<div class="zp-seite">${saft}${w.extra ? extraMiniHtml(w.extra) : ""}</div>` : ""}</div>${flasche}</div></li>`;
   };
   const text = `Jede Woche ein Ziel mit drei Aufgaben zum Abhaken${k ? `, dazu was mit ${esc(PRODUKTE[k].name)} dran ist` : ""}${k === "mahlzeit" ? " und das Rezept der Woche" : ""}.`;
-  /* Zu jedem Thema die passende Checkliste im Guide des Safts zum Thema und, bei Bauch und Ruhe, das Tagebuch zum Drucken */
-  const werkzeuge = gruppen.map(g => { const th = themaVon(g.t), c = th.check && CHECKLISTEN[th.check], tb = th.tagebuch && TAGEBUECHER[th.tagebuch]; return (c ? `<a class="zp-werkzeug" href="#${th.produkt}-check-${th.check}">${ikonSicher(c.ikon)}<span><small>Checkliste zum Abhaken</small><b>${esc(c.titel)}</b></span></a>` : "") + (tb ? `<button type="button" class="zp-werkzeug" data-drucken="tagebuch:${th.tagebuch}" data-k="${th.produkt}">${ikon("i-formular")}<span><small>Zum Ausdrucken</small><b>${esc(tb.titel)}</b></span></button>` : ""); }).join("");
+  /* Für euren Alltag: die Checklisten und das Tagebuch des bestellten Safts aus seinem Guide (Niklas am 12.12. abends: „die checklisten
+     sollen bitte immer zu thema des supplements passen, nicht zum thema selbst“). Die Liste für dich steht unter „Für dich“ */
+  const wz = werkzeugeVon(guideK), tb = wz.tagebuch && TAGEBUECHER[wz.tagebuch];
+  const werkzeuge = checklistenVon(guideK).filter(id => id !== "mama").map(id => `<a class="zp-werkzeug" href="#${guideK}-check-${id}">${ikonSicher(checkliste(id, guideK).ikon)}<span><small>Checkliste zum Abhaken</small><b>${esc(checkliste(id, guideK).titel)}</b></span></a>`).join("")
+    + (tb ? `<button type="button" class="zp-werkzeug" data-drucken="tagebuch:${wz.tagebuch}" data-k="${guideK}">${ikon("i-formular")}<span><small>Zum Ausdrucken</small><b>${esc(tb.titel)}</b></span></button>` : "");
   return fpTeil(nr, "fp-wochen", "Woche für Woche", text, `<ol class="zeitplan">${[0, 1, 2, 3].map(woche).join("")}</ol>${werkzeuge ? `<div class="zp-werkzeuge"><p class="zp-label">${ikon("i-haken")}<span>Für euren Alltag, zum Abhaken und Ausdrucken</span></p><div>${werkzeuge}</div></div>` : ""}`, mail);
 }
 /* Wann zur Kinderärztin: ruhig und klar je Thema, nur aus HERBYs Ratgeber */
@@ -4801,7 +4890,7 @@ function mamaTeil(plan, nr) {
   if (!d.artikel.length && !d.m) return "";
   const routine = d.routine ? `<div class="mama-routine"><span class="mr-ikon">${ikon(d.m.ikon)}</span><div><small>Deine Mini-Routine für diese Woche</small><b>${esc(d.routine.titel)}</b><p>${esc(d.routine.text)}</p>${quelleLink(k, d.routine.quelle)}</div></div>` : "";
   return fpTeil(nr, "fp-mama", d.m ? "Für dich" : "Für dich, diese Woche", d.satz ? esc(d.satz) : "Drei Artikel aus HERBYs Blog „Alles für Mama“, für die Momente, in denen du selbst zu kurz kommst. Jede Woche kommt ein anderer dazu.", `
-    <div class="mama-oben"><div class="mama-links">${routine}<p class="hinweis mama-hilfe">${ikon("i-herz")}<span>${esc(d.hilfe)} <small>Aus HERBYs Ratgeber „Keine Kraft mehr?“</small></span></p></div>${checkKarteHtml("mama", k, { anker: "fp-check-mama" })}</div>
+    <div class="mama-oben">${routine}<p class="hinweis mama-hilfe">${ikon("i-herz")}<span>${esc(d.hilfe)} <small>Aus HERBYs Ratgeber „Keine Kraft mehr?“</small></span></p></div>${checkKarteHtml("mama", k, { anker: "fp-check-mama" })}
     <h3 class="fp-unter">Zum Lesen, wenn du einen Moment hast</h3>
     <div class="wissen-karten">${d.artikel.map(wissenKarte(k)).join("")}</div>
     ${d.produkt ? `<div class="mama-produkt"><h3 class="fp-unter">Von HERBY für Mamas</h3><div class="empfehlungen" data-fp-mama-produkt></div></div>` : ""}
@@ -4813,6 +4902,34 @@ function empfehlungTeil(plan, nr) {
   if (!e && !nach.length) return "";
   const nachschub = nach.map(n => `<p class="fp-nachschub">${ikon("i-paket")}<span>Etwa am ${datumKurz(n.leer)} ist ${esc(PRODUKTE[n.k].name)} leer, 5 Tage vorher erinnern wir dich. <a class="inline-link" href="${esc(kassenLink([{ id: PRODUKTE[n.k].varianten[0].id, menge: 1 }], `plan-nachschub-${n.k}`))}" target="_blank" rel="noopener">Jetzt nachbestellen</a></span></p>`).join("");
   return fpTeil(nr, "fp-empfehlung", e ? `Passt als Nächstes, mit ${PLAN_RABATT.prozent}\u00a0% für dich` : "Rechtzeitig nachbestellen", e ? `Zusätzlich zu ${esc(saftNamen(plan) || "eurem Saft")}, ausgesucht nach euren Antworten. In euren 4 Wochen bekommst du ${PLAN_RABATT.prozent}\u00a0%, der Code ${esc(PLAN_RABATT.code)} steht im Link zur Kasse schon drin.` : "", `${e ? `<div class="empfehlungen" data-fp-empfehlung></div>` : ""}${nachschub}`);
+}
+/* Euer Fahrplan (Niklas am 12.12. abends: „es wäre super wenn wir es hinbekommen dass es noch mehr wie ein konzept aussieht für 4
+   wochen“): die 4 Wochen auf einen Blick, gleich unter dem Kopf. Je Woche Name und Tage, das Ziel je Thema, was mit dem Saft dran ist,
+   das Extra der Woche und die Mails dieser Woche (aus mailPlan, dieselben wie im Ereignis für Klaviyo). Darüber die tägliche Menge mit
+   Erinnerung und heute als Tag von 28, unten die Mails nach den 4 Wochen. Am Handy zum Wischen. Die Namen der Wochen sind von HPM [prüfen] */
+const PHASEN = ["Ankommen", "Dranbleiben", "Vertiefen", "Festigen"];
+const planTag = plan => Math.round((heute() - datumAusIso(plan.d)) / 86400000) + 1;
+function fahrplanHtml(plan) {
+  const start = datumAusIso(plan.d), jetzt = planWoche(plan), tag = planTag(plan), mails = mailPlan(plan), mehrere = themenGruppen(plan).length > 1;
+  const zustand = n => (n === jetzt ? " an" : n < jetzt ? " vorbei" : "");
+  const wann = m => (m.tag === 0 && tag === 1 ? "Heute" : datumZahl(m.datum));
+  const woche = n => {
+    const w = wocheDaten(plan, n), post = mails.filter(m => m.tag >= n * 7 && m.tag < n * 7 + 7);
+    return `<button type="button" class="fpl-kopf${zustand(n)}" data-zu="fp-woche-${n + 1}"><span class="fpl-nr" aria-hidden="true">${n < jetzt ? ikon("i-haken") : n + 1}</span><span><small>Woche ${n + 1}${n === jetzt ? " · diese Woche" : ""}</small><b>${PHASEN[n]}</b><span>${datumZahl(w.von)} bis ${datumZahl(plusTage(w.bis, -1))}</span></span></button>
+      <div class="fpl-woche${zustand(n)}">
+        ${w.themen.length ? `<ul class="fpl-liste">${w.themen.map(t => `<li>${ikon(THEMA_IKON[t.t] || "i-ziel")}<span><small>${mehrere ? esc(namenListe(t.namen)) : "Ziel der Woche"}</small>${esc(t.woche.titel)}</span></li>`).join("")}</ul>` : ""}
+        ${w.saft.length || w.extra ? `<ul class="fpl-liste">${w.saft.map(s => `<li><span class="mini"><img src="${BILD(PRODUKTE[s.k].bild)}" alt=""></span><span><small>${esc(PRODUKTE[s.k].name)}</small>${esc(s.schritt.titel)}</span></li>`).join("")}${w.extra ? `<li>${ikon(w.extra.karte.zutaten ? "i-teller" : "i-herz")}<span><small>${esc(w.extra.art)} der Woche</small>${esc(w.extra.karte.titel)}</span></li>` : ""}</ul>` : ""}
+        ${post.length ? `<ul class="fpl-liste fpl-mails">${post.map(m => `<li>${ikon("i-mail")}<span><small>Mail · ${wann(m)}</small>${esc(m.betreff)}</span></li>`).join("")}</ul>` : ""}
+      </div>`;
+  };
+  const z = erinnerZeilen(plan).filter(r => !r.zuJung), danach = mails.filter(m => m.tag >= 28);
+  const band = z.length ? `<button type="button" class="fpl-band" data-zu="fp-erinnerung">${ikon("i-glocke")}<span><b>Jeden Tag:</b> ${esc(z.map(r => `${r.wer} ${mlText(r.ml)} ${PRODUKTE[r.k].name}`).join(", "))}, mit Erinnerung im Kalender</span></button>` : "";
+  return `<section class="fahrplan" aria-labelledby="fpl-titel">
+      <div class="fpl-oben"><div><p class="oberzeile">Auf einen Blick</p><h2 id="fpl-titel">Euer Fahrplan für 4 Wochen</h2></div><p class="fpl-heute"><span>${tag > 28 ? "Alle 28 Tage geschafft" : `Heute ist Tag ${Math.max(1, tag)} von 28`}</span><span class="fpl-balken" aria-hidden="true"><span style="width:${Math.min(100, Math.max(1, tag) / 28 * 100).toFixed(1)}%"></span></span><small>${datumKurz(start)} bis ${datumKurz(plusTage(start, 27))}</small></p></div>
+      ${band}
+      <div class="fpl-raster" data-fpl-raster>${[0, 1, 2, 3].map(woche).join("")}</div>
+      ${danach.length ? `<p class="fpl-danach">${ikon("i-mail")}<span><b>Nach den 4 Wochen:</b> ${danach.map(m => `${datumKurz(m.datum)} „${esc(m.betreff)}“`).join(", ")}</span></p>` : ""}
+    </section>`;
 }
 /* [Abschnitt, id, Symbol, Knopf im Kopf oder null] */
 const PLAN_TEILE = [
@@ -4835,6 +4952,7 @@ function planErgebnisHtml(plan) {
         <p class="fp-kinder-nav">${teile.filter(t => t.text).map(t => sprung(t.id, t.ik, t.text)).join("")}<button type="button" class="pb-thema" data-link-kopieren>${ikon("i-formular")}Link kopieren</button></p></div>
       <img src="${BILD("start-familie.webp")}" alt="" width="1400" height="700">
     </header>
+    ${fahrplanHtml(plan)}
     ${teile.map(t => t.html).join("")}
     ${ALLGEMEIN.arzt ? `<p class="hinweis">${ikon("i-info")}<span>Die Mengen folgen HERBYs Verzehrempfehlungen. Fragen zur Gesundheit deines Kindes beantwortet deine Kinderärztin oder dein Kinderarzt. HERBY schreibt dazu: „${esc(ALLGEMEIN.arzt)}“</span></p>` : ""}
     <p class="demo-notiz">Test-Hub: <button type="button" class="inline-link" data-mail-vorschau>Mail-Vorschau öffnen</button> zeigt die Mails zu euren 4 Wochen, <button type="button" class="inline-link" data-klaviyo-vorschau>Klaviyo-Vorschau</button> was davon an HERBYs Klaviyo ginge.</p>
@@ -4857,6 +4975,9 @@ function planSeiteZeigen() {
   }
   planSetzen(plan);
   ergebnis.innerHTML = planErgebnisHtml(plan);
+  /* Am Handy steht der Fahrplan zum Wischen: die laufende Woche zuerst zeigen */
+  const raster = $("[data-fpl-raster]", ergebnis), woche = raster && $(".fpl-kopf.an", raster);
+  if (woche && raster.scrollWidth > raster.clientWidth) raster.scrollLeft += woche.getBoundingClientRect().left - raster.getBoundingClientRect().left - 16;
   const feld = $("[data-fp-empfehlung]", ergebnis), e = planEmpfehlung(plan);
   if (feld && e) { const box = kaufbox({ ziel: e.ziel, anlass: e.anlass, gruende: [e.grund], klasse: "empfehlung", rabatt: PLAN_RABATT }); if (box) feld.replaceChildren(box); }
   const mamaFeld = $("[data-fp-mama-produkt]", ergebnis), mp = mamaDaten(plan).produkt;
@@ -4865,7 +4986,7 @@ function planSeiteZeigen() {
   $$("[data-kinder]").forEach(f => f._neu && f._neu());
   /* Aus einer Mail: ?teil=<Abschnitt> springt dorthin, danach fällt der Teil aus der Adresse */
   const teil = new URLSearchParams(location.search).get("teil");
-  if (teil && /^fp-[a-z]+$/.test(teil) && $(`#${teil}`, ergebnis)) {
+  if (teil && /^fp-[a-z]+(-[1-4])?$/.test(teil) && $(`#${teil}`, ergebnis)) {
     requestAnimationFrame(() => $(`#${teil}`, ergebnis).scrollIntoView());
     const q = new URLSearchParams(location.search);
     q.delete("teil");
@@ -4968,11 +5089,11 @@ function mailPlan(plan) {
   ]);
   [1, 2, 3].forEach(n => {
     const w = wocheDaten(plan, n);
-    mail(n * 7, `Woche ${n + 1} mit HERBY`, w.themen.length ? `Ziel der Woche: ${w.themen.map(t => t.woche.titel).join(", ")}.` : `Was in Woche ${n + 1} dran ist.`, [
+    mail(n * 7, `Woche ${n + 1}: ${PHASEN[n]}`, w.themen.length ? `Ziel der Woche: ${w.themen.map(t => t.woche.titel).join(", ")}.` : `Was in Woche ${n + 1} dran ist.`, [
       ...w.themen.flatMap(t => [BAU.ueberschrift(`Ziel der Woche${w.themen.length > 1 ? ` für ${namenListe(t.namen)}` : ""}: ${t.woche.titel}`), BAU.liste(t.woche.tipps)]),
       ...w.saft.flatMap(s => [BAU.ueberschrift(`${PRODUKTE[s.k].name} in Woche ${n + 1}`), BAU.text(`${s.schritt.titel}: ${s.schritt.text}`)]),
       ...extraBloecke(w.extra),
-      BAU.knopf(`Woche ${n + 1} öffnen`, teilUrl(plan, "fp-wochen"))
+      BAU.knopf(`Woche ${n + 1} öffnen`, teilUrl(plan, `fp-woche-${n + 1}`))
     ]);
   });
   nachschubVon(plan).forEach(nb => {
@@ -5222,8 +5343,9 @@ let seiteVorher = null;
 function seiteWechseln(ersterAufruf) {
   document.body.classList.toggle("plan-sicht", planHash() !== null);
   const z = ziel();
-  /* Eine Karte aus „Wissen extra“ (aus euren 4 Wochen oder einer Mail): Zutaten und Schritte gleich offen */
+  /* Eine Karte aus „Wissen extra“ (aus euren 4 Wochen oder einer Mail): Zutaten und Schritte gleich offen; eine Checkliste aufgeklappt */
   if (z && z.matches(".ex-karte")) $(".ex-mehr", z).open = true;
+  if (z && z.matches(".ck-karte")) z.open = true;
   if (!ersterAufruf && (!z || z.classList.contains("seite") || z.classList.contains("ansicht"))) window.scrollTo({ top: 0, behavior: "instant" });
   const seite = aktiveSeite();
   if (seite.id === PLAN_SEITE) planSeiteZeigen();
