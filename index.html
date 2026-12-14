@@ -221,6 +221,7 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .leiste-karte a:hover { text-decoration: underline; }
 .leiste-recht { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; padding-top: 12px; font-size: 13px; color: var(--leise); }
 .leiste-recht a:hover, .start-recht a:hover { text-decoration: underline; }
+.leiste-recht .ki-hinweis, .start-recht .ki-hinweis { flex-basis: 100%; text-align: center; }
 .hauptbereich { min-width: 0; display: flex; flex-direction: column; }
 .topleiste { display: flex; align-items: center; gap: 10px; padding: 18px 40px 0 38px; }
 .zurueck { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 8px; border-radius: 999px; font-size: 15.5px; font-weight: 500; color: var(--text-2); }
@@ -477,16 +478,19 @@ details.aufklapp > div { max-width: none; padding: 0 0 22px; }
 .zeitstrahl small { display: block; margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--terra-tief); }
 .zeitstrahl b { display: block; margin-top: 2px; font-family: var(--schrift-titel); font-size: 19px; font-weight: 600; color: var(--petrol); }
 .zeitstrahl p { margin-top: 4px; font-size: 15px; color: var(--text-2); }
-/* Eure 4 Wochen mit HERBY: Band in Petrol direkt unter dem Kopf (wie der Reise-Plan bei HiLo), mit den sechs Themen und drei Alltagsbildern */
+/* Eure 4 Wochen mit HERBY: Band in Petrol, seit 14.12. ganz oben im Überblick (Call: „oben auf dem Dashboard … lass dich begleiten“), mit
+   den sechs Themen und drei Alltagsbildern. Im Überblick ersetzt es die Leiste über dem Kapitel */
 .plan-band { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px 28px; align-items: center; padding: 26px 28px; border-radius: var(--radius); background: var(--petrol); color: var(--weiss); }
 .plan-band .oberzeile { color: var(--tuerkis); }
 .plan-band h2 { margin-top: 4px; font-size: 28px; color: var(--weiss); }
 .plan-band p:not(.oberzeile) { margin-top: 6px; max-width: 62ch; color: var(--auf-petrol); }
 .plan-band .knopf { background: var(--terra); }
 .plan-band .knopf:hover { background: var(--terra-tief); }
-.pt-fuss { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.pt-fuss { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 18px; }
 .pt-fuss small { font-size: 15px; line-height: 1.4; color: var(--auf-petrol); }
 .pb-themen { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.plan-band p.pb-label { flex-basis: 100%; max-width: none; margin: 0 0 2px; font-size: 14.5px; font-weight: 600; color: var(--weiss); }
+.seite:target .plan-leiste, .seite:has(.ansicht.erste:target) .plan-leiste { display: none; }
 .pb-thema { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 9px; border: 0; border-radius: 999px; background: var(--auf-petrol-flaeche); box-shadow: inset 0 0 0 1px var(--auf-petrol-linie); font-size: 14.5px; font-weight: 500; color: var(--weiss); cursor: pointer; transition: background .15s; }
 .pb-thema:hover { background: var(--auf-petrol-linie); }
 .pb-thema svg { width: 18px; height: 18px; color: var(--tuerkis); }
@@ -503,6 +507,9 @@ details.aufklapp > div { max-width: none; padding: 0 0 22px; }
 .flasche b.gross { display: block; font-family: var(--schrift-titel); font-size: 30px; font-weight: 600; line-height: 1.1; color: var(--petrol); }
 .flasche p { margin-top: 4px; color: var(--text-2); }
 .flasche .knopf-reihe { grid-column: 1 / -1; margin-top: 0; }
+.flasche p.flasche-tipp { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; margin-top: 12px; font-size: 15px; }
+.flasche-tipp svg { width: 20px; height: 20px; margin-top: 1px; color: var(--terra); }
+.flasche-tipp b { color: var(--petrol); }
 
 /* Was drin ist: jede Zutat mit Zweck, zugelassene Angaben wörtlich und als solche erkennbar */
 .zutaten { display: grid; margin-top: 8px; }
@@ -731,6 +738,8 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
 .pk-kind li span { font-size: 12.5px; color: var(--auf-petrol-leise); }
 .pk-kind li b { font-size: 15px; font-weight: 500; line-height: 1.3; }
 .pk-kind li.offen b { color: var(--auf-petrol-leise); font-weight: 400; }
+.pk-hinweis { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--auf-petrol-linie); font-size: 13px; line-height: 1.45; color: var(--auf-petrol); }
+.pk-hinweis svg { width: 18px; height: 18px; margin-top: 1px; color: var(--tuerkis); }
 /* Letzter Schritt: was im Plan steht, E-Mail mit Einwilligung, der Knopf, der den Plan erstellt */
 .los-liste { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
 .los-liste li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; padding: 12px 14px; border-radius: var(--radius); background: var(--creme); font-size: 15.5px; font-weight: 500; color: var(--petrol); }
@@ -744,6 +753,7 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
 .einwilligung a { color: var(--petrol); text-decoration: underline; }
 .los-knopf { width: 100%; min-height: 54px; margin-top: 16px; font-size: 17px; }
 .los-klein { margin-top: 10px; font-size: 14.5px; color: var(--muted); text-align: center; }
+.los-klein small { display: block; margin-top: 2px; font-size: 13px; }
 .demo-notiz { padding: 12px 16px; border: 1.5px dashed var(--feld-linie); border-radius: var(--radius); font-size: 14.5px; color: var(--muted); }
 .demo-notiz .inline-link { font-weight: 600; }
 .frage.los .demo-notiz { margin-top: 16px; }
@@ -923,6 +933,8 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
 .zp-extra img, .zp-extra-ikon { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; }
 .zp-extra-ikon { display: flex; align-items: center; justify-content: center; background: var(--weiss); color: var(--terra); }
 .zp-extra-ikon svg { width: 28px; height: 28px; }
+.zp-extra-ikon.ex-zeichnung { overflow: hidden; background: var(--ck-flaeche, var(--terra-hell)); }
+.zp-extra-ikon.ex-zeichnung svg { width: 100%; height: 100%; }
 .zp-extra small { display: block; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; color: var(--terra-tief); }
 .zp-extra b { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--petrol); }
 .zp-extra span span { display: block; font-size: 13.5px; color: var(--muted); }
@@ -972,6 +984,16 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
 .bestell-posten b { display: block; font-size: 16px; font-weight: 600; line-height: 1.25; color: var(--petrol); }
 .bestell-posten small { display: block; font-size: 14.5px; color: var(--muted); }
 .bestell-posten .reicht { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; color: var(--tuerkis-tief); }
+.bestell-posten .mehrpack { display: block; margin-top: 4px; font-size: 14px; color: var(--text-2); }
+.bestell-posten .mehrpack b { display: inline; font-size: inherit; }
+.bestell-posten .set-routine-kurz { display: block; margin-top: 4px; font-size: 14px; color: var(--text-2); }
+.bestell-posten .set-routine-kurz b { display: inline; font-size: inherit; }
+/* Set-Routine: wann was aus dem Set, in der FAQ der Säfte und in der Bestellung */
+.set-routine { list-style: none; margin-top: 4px; }
+.set-routine li { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); gap: 2px 18px; padding: 9px 0; border-top: 1px solid var(--linie-hell); }
+.set-routine li:first-child { border-top: 0; }
+.set-routine b { font-weight: 600; color: var(--petrol); }
+.set-routine-hinweis { margin-top: 8px; font-size: 15px; color: var(--text-2); }
 .bestell-posten .text-link { margin-top: 2px; font-size: 14.5px; }
 .bestell-fuss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-top: 12px; border-top: 1px solid var(--linie-hell); }
 .bestell-fuss > span { font-size: 15.5px; color: var(--text-2); }
@@ -1124,6 +1146,28 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
 .ex-ober span { display: inline-flex; align-items: center; gap: 5px; }
 .ex-ober svg { width: 15px; height: 15px; }
 .ex-art { padding: 2px 10px; border-radius: 999px; background: var(--ck-flaeche); font-weight: 600; color: var(--ck-farbe); }
+.ex-ober .ex-saison { padding: 2px 10px; border-radius: 999px; background: var(--ck-farbe); font-weight: 600; color: var(--weiss); }
+/* Gezeichnete Bilder (EXTRA_ZEICHNUNGEN): Plätzchen auf dem Teller, Zimtstange, Tannenzweig; Chicorée-Schiffchen mit Apfel */
+.ex-zeichnung svg { display: block; width: 100%; height: 100%; }
+.ex-woche .ex-bild > svg { position: absolute; inset: 0; }
+.ext-bild.ex-zeichnung { display: block; overflow: hidden; background: color-mix(in srgb, var(--ck-farbe) 14%, #fff); }
+.ex-zeichnung .w { fill: #fff; }
+.ex-zeichnung .m { fill: color-mix(in srgb, var(--ck-farbe) 42%, #fff); }
+.ex-zeichnung .kx { fill: #e2ab68; stroke: #c88a47; stroke-width: 3; stroke-linejoin: round; }
+.ex-zeichnung .kh { fill: #f0c88d; }
+.ex-zeichnung .kp { fill: #a8693c; }
+.ex-zeichnung .zi { fill: #8a5634; }
+.ex-zeichnung .zi2 { fill: #6f4228; }
+.ex-zeichnung .tg, .ex-zeichnung .tg2 { fill: none; stroke-linecap: round; }
+.ex-zeichnung .tg { stroke: #3f7d4d; stroke-width: 4; }
+.ex-zeichnung .tg2 { stroke: #5d9c69; stroke-width: 3; }
+.ex-zeichnung .be { fill: #d4483f; }
+.ex-zeichnung .ch { fill: #eef0c4; stroke: #bcc46a; stroke-width: 2.5; stroke-linejoin: round; }
+.ex-zeichnung .ch2 { fill: #d3df7e; }
+.ex-zeichnung .af { fill: #f3e1a0; }
+.ex-zeichnung .ar { fill: #d4483f; }
+.ex-zeichnung .st { fill: none; stroke: #6f4228; stroke-width: 3; stroke-linecap: round; }
+.ex-zeichnung .bl { fill: #5d9c69; }
 .ex-text h3 { font-size: 21px; line-height: 1.25; }
 .ex-woche .ex-text h3 { font-size: 26px; }
 .ex-mit { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--ck-flaeche); font-size: 15px; line-height: 1.45; color: var(--text-2); }
@@ -1372,6 +1416,10 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
   .plan-band { grid-template-columns: minmax(0, 1fr); padding: 20px 18px; }
   .plan-band h2 { font-size: 23px; }
   .plan-band .knopf { width: 100%; }
+  .pb-themen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plan-band p.pb-label { grid-column: 1 / -1; }
+  .pb-thema { min-height: 48px; padding: 6px 10px 6px 10px; border-radius: 14px; font-size: 14px; line-height: 1.25; text-align: left; }
+  .pb-thema svg { flex: none; }
   .plan-offen { grid-template-columns: 46px minmax(0, 1fr); padding: 14px 16px; }
   .plan-offen .knopf { grid-column: 1 / -1; width: 100%; }
   .flasche { grid-template-columns: 56px minmax(0, 1fr); gap: 14px; }
@@ -1444,6 +1492,7 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
   .bestell-posten li { grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; }
   .bestell-posten .mini { width: 48px; height: 48px; grid-row: span 2; }
   .bestell-posten li > :last-child { justify-self: start; }
+  .set-routine li { grid-template-columns: minmax(0, 1fr); }
   .sendung-schritte { grid-template-columns: minmax(0, 1fr); }
   .sendung-schritte li { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 14px; padding: 0 0 16px; }
   .sendung-schritte li > :not(.sendung-punkt) { grid-column: 2; }
@@ -1786,10 +1835,13 @@ const PRODUKTE = {
       "in stressigen Phasen ängstlicher oder reizbarer ist als sonst oder eine geringe Frustrationstoleranz hat.", /* [prüfen] Tippfehler „gringe“ auf herby.family korrigiert */
       "viel Bildschirmzeit hatte und das Nervensystem regulieren muss."
     ],
+    /* Zugelassene Angaben seit 14.12. nur für Nährstoffe mit mindestens 15 % der Referenzmenge in 20 ml und im Wortlaut des EU-Registers
+       (Nina Braun im Call: „mindestens 15% müssen wir haben, dass wir die Gesundheitsclaims nutzen können“). Magnesium hat 5 %, deshalb
+       ohne Angabe [prüfen: Wirkstoffdossiers von HERBY] */
     wofuer: [
       { titel: "Für entspannte Abende", text: "Für Kinder, die nach Schule oder Kita überreizt sind. Viele Familien geben Chilly Milly als festen Teil der Abendroutine.", claim: false, ikon: "i-mond" },
       { titel: "Fünf Pflanzen, Magnesium, Vitamin B6", text: "Hopfen, Kamille, Passionsblume, Zitronenmelisse und Orangenblüte, je 320 mg in 20 ml, dazu Magnesium und Vitamin B6.", claim: false, ikon: "i-blatt" },
-      { titel: "Vitamin B6 und Magnesium", text: "Magnesium trägt laut EU-weit zugelassenen Health Claims zu einer normalen Funktion des Nervensystems, zur normalen psychischen Funktion sowie zur Verringerung von Müdigkeit und Ermüdung bei.", claim: true, ikon: "i-schild" }
+      { titel: "Vitamin B6", text: "Vitamin B6 trägt zu einer normalen psychischen Funktion und zu einer normalen Funktion des Nervensystems bei.", claim: true, ikon: "i-schild" }
     ],
     dosis: {
       art: "gewicht", mlProKg: 0.5, maxMl: 20, ml: null, malProTag: [1, 1],
@@ -1828,8 +1880,8 @@ const PRODUKTE = {
       { name: "Passionsblume", art: "Pflanze", latein: "Passiflora incarnata L.", menge: "320 mg", text: "Wird traditionell für entspannte Momente genutzt.", claim: null },
       { name: "Zitronenmelisse", art: "Pflanze", latein: "Melissa officinalis L.", menge: "320 mg", text: "Eine der ältesten in Europa genutzten Pflanzen.", claim: null },
       { name: "Orangenblüte", art: "Pflanze", latein: "Citrus aurantium R. Br.", menge: "320 mg", text: "Seit Jahrhunderten Teil der traditionellen Pflanzenkunde.", claim: null },
-      { name: "Vitamin B6", art: "Vitamin", text: "In Chilly Milly unterstützt Vitamin B6 die pflanzlichen Inhaltsstoffe gezielt, indem es die Grundvoraussetzungen für ein ausgeglichenes Nervensystem liefert.", claim: "Trägt zu einer normalen psychischen Funktion bei, trägt zu einer normalen Funktion des Nervensystems bei, trägt zur Verringerung von Ermüdung und Müdigkeit bei." },
-      { name: "Magnesium", art: "Mineralstoff", text: "18,75 mg in 20 ml (5 % der Referenzmenge).", claim: "Magnesium trägt laut EU-weit zugelassenen Health Claims zu einer normalen Funktion des Nervensystems, zur normalen psychischen Funktion sowie zur Verringerung von Müdigkeit und Ermüdung bei." }
+      { name: "Vitamin B6", art: "Vitamin", text: "1,4 mg je 20 ml (100 % der Referenzmenge).", claim: "Vitamin B6 trägt zu einer normalen psychischen Funktion, zu einer normalen Funktion des Nervensystems und zur Verringerung von Müdigkeit und Ermüdung bei." },
+      { name: "Magnesium", art: "Mineralstoff", text: "18,75 mg je 20 ml (5 % der Referenzmenge).", claim: null }
     ],
     suesse: "Warum kein Zucker? Chilly Milly enthält echte Pflanzenextrakte, Vitamine und Spurenelemente, die pur häufig bitter schmecken. Agavendicksaft macht sie kindgerecht süß, hat aber einen niedrigen glykämischen Index (GI 15–20) und lässt den Blutzucker kaum ansteigen. Die Tagesdosis enthält ca. 5g Fructose. Das ist weniger als in einem halben Apfel.",
     frei: FREI_STANDARD,
@@ -1883,7 +1935,7 @@ const PRODUKTE = {
     wofuer: [
       { titel: "Wenn selten Fisch auf dem Teller landet", text: "Über die Ernährung nehmen viele Kinder wenig DHA auf, weil Fisch selten auf dem Speiseplan steht.", claim: false, ikon: "i-fisch" },
       { titel: "DHA, EPA und Vitamine", text: "OmegaVie®-Fischöl mit 150 mg DHA und 30 mg EPA je 20 ml, dazu Vitamin D3, E und A.", claim: false, ikon: "i-tropfen" },
-      { titel: "Vitamin D3", text: "Vitamin D3 unterstützt die Aufnahme von Calcium und Phosphat und trägt zur Erhaltung normaler Knochen, normaler Muskelfunktion und einer normalen Funktion des Immunsystems bei.", claim: true, ikon: "i-schild" }
+      { titel: "Vitamin D3", text: "Vitamin D trägt zu einer normalen Funktion des Immunsystems, zur Erhaltung normaler Knochen und zur Erhaltung einer normalen Muskelfunktion bei.", claim: true, ikon: "i-schild" }
     ],
     dosis: {
       art: "gewicht", mlProKg: 0.5, maxMl: 20, ml: null, malProTag: [1, 1],
@@ -1915,10 +1967,10 @@ const PRODUKTE = {
     zutaten: [
       { name: "Omega-3 (DHA und EPA)", art: "Fettsäure", text: "Omega-3 ist eine Gruppe wichtiger Fettsäuren, die der Körper braucht, aber nicht selbst herstellen kann. Eine davon, DHA, ist ein natürlicher Baustein des Gehirns.", claim: null },
       { name: "OmegaVie®", art: "Fischöl", text: "Premium-Omega-3-Rohstoff OmegaVie® vom französischen Hersteller Polaris, desodoriertes Thunfischöl, standardisiert auf 25 % DHA und 5 % EPA.", claim: null },
-      { name: "Vitamin D3", art: "Vitamin", text: "5 µg je 20 ml (100 % der Referenzmenge).", claim: "Vitamin D3 unterstützt die Aufnahme von Calcium und Phosphat und trägt zur Erhaltung normaler Knochen, normaler Muskelfunktion und einer normalen Funktion des Immunsystems bei." },
-      { name: "Vitamin A", art: "Vitamin", text: "0,4 mg je 20 ml (50 % der Referenzmenge).", claim: "Vitamin A trägt zur Erhaltung der Sehkraft bei, ist am Sehvorgang in der Netzhaut beteiligt und unterstützt die Erhaltung der Haut." },
-      /* [prüfen] Wortlaut von herby.family. Zugelassen ist laut EU-Register nur „Vitamin E trägt dazu bei, die Zellen vor oxidativem Stress zu schützen.“, „wirkt als Antioxidans“ gehört nicht dazu. HERBY soll entscheiden */
-      { name: "Vitamin E", art: "Vitamin", text: "12 mg je 20 ml (100 % der Referenzmenge).", claim: "Vitamin E wirkt als Antioxidans und trägt zum Schutz der Zellen vor oxidativem Stress bei." },
+      { name: "Vitamin D3", art: "Vitamin", text: "5 µg je 20 ml (100 % der Referenzmenge).", claim: "Vitamin D trägt zur normalen Aufnahme und Verwertung von Calcium und Phosphor, zur Erhaltung normaler Knochen, zur Erhaltung einer normalen Muskelfunktion und zu einer normalen Funktion des Immunsystems bei." },
+      { name: "Vitamin A", art: "Vitamin", text: "0,4 mg je 20 ml (50 % der Referenzmenge).", claim: "Vitamin A trägt zur Erhaltung normaler Sehkraft und normaler Haut bei." },
+      /* Seit 14.12. im Wortlaut des EU-Registers, ohne HERBYs „wirkt als Antioxidans“ (Call: „Wir schreiben sowieso ein bisschen defensiver“) */
+      { name: "Vitamin E", art: "Vitamin", text: "12 mg je 20 ml (100 % der Referenzmenge).", claim: "Vitamin E trägt dazu bei, die Zellen vor oxidativem Stress zu schützen." },
       { name: "Erdbeere", art: "Frucht", latein: "Fragaria vesca L.", menge: null, text: "Dank echtem Erdbeer- und Agavensaft schmeckt Hokus Fokus lecker und fruchtig.", claim: null }
     ],
     suesse: "Warum wird gesüßt? Hokus Fokus enthält Vitamine, die pur häufig eigen schmecken. Agavendicksaft macht sie kindgerecht süß, hat aber einen niedrigen glykämischen Index im Gegensatz zu Glukose (GI 15–20) und lässt den Blutzucker kaum ansteigen. Die Tagesdosis enthält ca. 5g Fructose. Das ist weniger als in einem halben Apfel.",
@@ -2224,7 +2276,9 @@ const PRODUKTE = {
   }
 };
 
-/* Sets: abJahren = höchstes Mindestalter der Inhalte [prüfen] */
+/* Sets: abJahren = höchstes Mindestalter der Inhalte [prüfen]. routine: wann was aus dem Set, im Wortlaut der Set-Seiten und ihrer FAQ
+   (Katja Sulzbach im Call: „Weil die Leute da häufig dann auch Fragen stellen. Mit wann wende ich denn welches Produkt an?“, Nina
+   Braun: „da geht es dann manchmal so um Routinen“). schritte[].ziele: Artikel-Schlüssel, für die Links zum Guide */
 const SETS = {
   "wild-child": {
     name: "Wild Child Set", inhalt: ["hokus-fokus", "chilly-milly"], abJahren: 2,
@@ -2233,31 +2287,62 @@ const SETS = {
     varianten: [
       { id: 58015777685836, titel: "Einstiegs-Set", flaschen: 2, preis: 29.60, statt: 32.90 },
       { id: 58015777718604, titel: "Monats-Set (bei 20 kg Körpergewicht)", flaschen: null, preis: 55.90, statt: 65.80 } /* [prüfen] Inhalt des Monats-Sets nicht genannt */
-    ]
+    ],
+    routine: {
+      schritte: [
+        { zeit: "Morgens", ziele: ["hokus-fokus"], text: "Hokus Fokus, am besten gut gekühlt." },
+        { zeit: "Am späten Nachmittag oder Abend", ziele: ["chilly-milly"], text: "Chilly Milly." }
+      ],
+      hinweis: "Die Säfte lieber nicht zusammen geben, sie sind für unterschiedliche Tageszeiten gedacht. Umgedreht geht laut HERBY auch. Beide pur oder in Wasser, Saft oder Joghurt, regelmäßig über mindestens 4 Wochen."
+    }
   },
   "picky-eater": {
     name: "Picky Eater Set", inhalt: ["mahlzeit", "mister-big"], abJahren: 2,
     text: "Mahlzeit! und Mister Big, 2 x 150 ml. Vor dem Essen: Mahlzeit!, einfach 20 Minuten vor der Mahlzeit. Für die Basis: Mister Big.",
     pfad: "/products/picky-eater-das-set-fur-schlechte-esser", bild: "set-picky-eater.webp", bewertung: [4.76, 37],
-    varianten: [{ id: 48439233053004, titel: "2 × 150 ml", flaschen: 2, preis: 27.80, statt: 30.90 }]
+    varianten: [{ id: 48439233053004, titel: "2 × 150 ml", flaschen: 2, preis: 27.80, statt: 30.90 }],
+    routine: {
+      schritte: [
+        { zeit: "20 Minuten vor dem Essen", ziele: ["mahlzeit"], text: "Mahlzeit!, vor einer Hauptmahlzeit." },
+        { zeit: "Morgens, mittags oder abends", ziele: ["mister-big"], text: "Mister Big, für die Basis." }
+      ],
+      hinweis: "Laut HERBY am besten jeden Tag."
+    }
   },
   "happy-poop": {
     name: "Happy Poop Set", inhalt: ["oh-la-lax", "weitere:babybiotik"], abJahren: 3,
     text: "Oh-Là-Lax und BabyBiotik Tropfen. Oh-Là-Lax: 1 x täglich 10 ml, BabyBiotik Tropfen: 5 Tropfen pro Tag.",
     pfad: "/products/happy-poop-bundle", bild: "set-happy-poop.webp", bewertung: [4.40, 5],
-    varianten: [{ id: 56304376152396, titel: "Set", flaschen: 2, preis: 47.45, statt: 55.85 }]
+    varianten: [{ id: 56304376152396, titel: "Set", flaschen: 2, preis: 47.45, statt: 55.85 }],
+    /* [prüfen] Set-Seite „1 x täglich 10 ml“, Produktseite Oh-Là-Lax „1-2 x täglich“ */
+    routine: {
+      schritte: [
+        { zeit: "Einmal am Tag", ziele: ["oh-la-lax"], text: "10 ml Oh-Là-Lax, mit der Dosierkappe abgemessen." },
+        { zeit: "Jeden Tag", ziele: ["weitere:babybiotik"], text: "5 Tropfen BabyBiotik, in Milch, Brei oder direkt mit der Pipette." }
+      ],
+      hinweis: "Über den Tag verteilt viel Wasser trinken. BabyBiotik nach dem Öffnen innerhalb von 2 Monaten aufbrauchen."
+    }
   },
   "starter": {
     name: "Starter Set", inhalt: ["mister-big", "hokus-fokus", "chilly-milly"], abJahren: 2,
     text: "Mister Big, Hokus Fokus und Chilly Milly, 3 x 150 ml. Für die regelmäßige Einnahme gedacht, am einfachsten mit festen Zeiten, zum Beispiel beim Frühstück und vor dem Vorlesen.",
     pfad: "/products/starter-set", bild: "set-starter.webp", bewertung: [4.46, 13],
-    varianten: [{ id: 52155786330444, titel: "3 × 150 ml", flaschen: 3, preis: 41.50, statt: 48.85 }]
+    varianten: [{ id: 52155786330444, titel: "3 × 150 ml", flaschen: 3, preis: 41.50, statt: 48.85 }],
+    routine: {
+      schritte: [
+        { zeit: "Beim Frühstück", ziele: ["hokus-fokus", "mister-big"], text: "Hokus Fokus, am besten gut gekühlt, und Mister Big." },
+        { zeit: "Vor dem Vorlesen", ziele: ["chilly-milly"], text: "Chilly Milly, am Nachmittag oder Abend." }
+      ],
+      hinweis: "Die Säfte sind für die regelmäßige Einnahme gedacht, nicht als Schnelllösung. Am einfachsten klappt es mit festen Zeiten."
+    }
   },
   "winter-fit": {
     name: "Winter Fit Set", inhalt: ["mister-big", "weitere:mirakelix"], abJahren: 1,
     text: "Mister Big und Mirakelix, 2 x 150 ml Saft, für Kinder ab 12 Monaten. Vitamin D, B6, B12 und Folsäure tragen zu einer normalen Funktion des Immunsystems bei.",
     pfad: "/products/winter-fit-bundle", bild: "set-winter-fit.webp", bewertung: [4.67, 3],
-    varianten: [{ id: 56259995730252, titel: "2 × 150 ml", flaschen: 2, preis: 28.70, statt: 31.90 }]
+    varianten: [{ id: 56259995730252, titel: "2 × 150 ml", flaschen: 2, preis: 28.70, statt: 31.90 }],
+    /* [prüfen] keine Routine: die Verzehrempfehlung der Set-Seite beschreibt Mirakelix mit Vitamin D3 Spray statt Mister Big */
+    routine: null
   }
 };
 
@@ -2673,7 +2758,9 @@ const THEMEN = [
   { id: "appetit", titel: "Essen und Appetit", produkt: "mahlzeit", passt: 1, set: "picky-eater" },
   { id: "gemuese", titel: "Wählerisch, wenig Gemüse", produkt: "mister-big", passt: 2, set: "picky-eater" },
   { id: "bauch", titel: "Bauch und Toilettengang", produkt: "oh-la-lax", passt: 0, set: "happy-poop" },
-  { id: "abwehr", titel: "Erkältungszeit", produkt: "mister-big", passt: 3, set: "winter-fit", weitere: ["mirakelix"] }
+  /* Seit 14.12. „Herbst und Winter“ statt „Erkältungszeit“ (Nina Braun im Call: „Erkältung z. B. geht eigentlich nicht. Das muss man dann
+     in einem anderen Satz irgendwie anders umschreiben“) */
+  { id: "abwehr", titel: "Herbst und Winter", produkt: "mister-big", passt: 3, set: "winter-fit", weitere: ["mirakelix"] }
 ];
 
 /* Woche für Woche je Thema (Niklas am 11.12.: „mir fehlen beim outcome auch noch die wöchentlichen tipps bzw. Dinge die man machen kann“):
@@ -2714,7 +2801,7 @@ const WOCHEN = {
     { titel: "Gute Grundlagen", tipps: ["Singt beim Händewaschen zweimal „Happy Birthday“, dann wascht ihr lang genug.", "Geht nach dem Mittagessen gemeinsam spazieren, gern mit Abstecher zum Spielplatz.", "Legt eine feste Schlafenszeit fest und haltet das Kinderzimmer ruhig, dunkel und kühl."], quelle: "immunsystem" },
     { titel: "Bunt auf den Teller", tipps: ["Biete Gemüse und Obst immer wieder an, auch nach Ablehnung, ganz ohne Zwang.", "Plant diese Woche Fisch ein, vor allem fettreichen Meeresfisch.", "Haltet Süßes sparsam und achtet darauf, wie oft es Süßes gibt."], quelle: "kita-krank" },
     { titel: "Hygiene als Ritual", tipps: ["Legt feste Handwaschpausen ein, zum Beispiel vor den Mahlzeiten und nach dem Spielen.", "Übt mit deinem Kind, in die Armbeuge zu niesen und danach die Hände zu waschen.", "Lüftet regelmäßig und reinigt Spielzeug, das oft angefasst wird."], quelle: "grippewelle" },
-    { titel: "Gut vorbereitet bleiben", tipps: ["Haltet feste Essens-, Schlaf- und Bewegungszeiten im Tagesablauf bei.", "Plant einen „Notfalltag“ ein, an dem du flexibel auf Krankheitsfälle reagieren kannst.", "Kläre mit Kita oder Schule, bei welchen Symptomen dein Kind zu Hause bleiben sollte."], quelle: "grippewelle" }
+    { titel: "Gut vorbereitet bleiben", tipps: ["Haltet feste Essens-, Schlaf- und Bewegungszeiten im Tagesablauf bei.", "Plant einen „Notfalltag“ ein, an dem du flexibel reagieren kannst, wenn dein Kind zu Hause bleibt.", "Klärt mit Kita oder Schule, wann dein Kind zu Hause bleiben sollte."], quelle: "grippewelle" }
   ]
 };
 
@@ -2749,7 +2836,7 @@ const NACHFRAGEN = {
     { frage: "Was ist am schwersten?", kurz: "Am schwersten", mehrfach: true, optionen: { toilette: "Der Toilettengang", bauchweh: "Bauchweh", trinken: "Wenig trinken", ballaststoffe: "Wenig Ballaststoffe" } }
   ],
   abwehr: [
-    { frage: "Was beschäftigt euch am meisten?", kurz: "Beschäftigt euch", optionen: { kita: "Kita oder Schule", oft: "Oft erkältet", schlaf: "Schlaf", drinnen: "Wenig draußen" } },
+    { frage: "Was beschäftigt euch am meisten?", kurz: "Beschäftigt euch", optionen: { kita: "Kita oder Schule", oft: "Hygiene im Alltag", schlaf: "Schlaf", drinnen: "Wenig draußen" } },
     { frage: "Was habt ihr schon im Alltag?", kurz: "Schon im Alltag", mehrfach: true, allein: "nichts", optionen: { haende: "Händewaschen", draussen: "Viel draußen", schlafen: "Feste Schlafenszeiten", nichts: "Noch nichts" } }
   ]
 };
@@ -2780,7 +2867,7 @@ const VERSTANDEN = {
     n2.length ? `Was es gerade schwer macht: ${liste2(n2.map(c => ({ toilette: "der Toilettengang selbst", bauchweh: "Bauchweh", trinken: "wenig trinken", ballaststoffe: "wenig Ballaststoffe" })[c]))}.` : ""
   ],
   abwehr: (wer, n1, n2) => [
-    { kita: "In der Erkältungszeit beschäftigt euch vor allem, was aus Kita oder Schule mit nach Hause kommt.", oft: `${gross(wer)} ist gerade oft erkältet.`, schlaf: "In der Erkältungszeit beschäftigt euch vor allem der Schlaf.", drinnen: `${gross(wer)} ist gerade wenig draußen.` }[n1],
+    { kita: "In Herbst und Winter beschäftigt euch vor allem der Alltag in Kita oder Schule.", oft: "In Herbst und Winter beschäftigt euch vor allem die Hygiene im Alltag, vom Händewaschen bis zum Lüften.", schlaf: "In Herbst und Winter beschäftigt euch vor allem der Schlaf.", drinnen: `${gross(wer)} ist gerade wenig draußen.` }[n1],
     n2.includes("nichts") ? "Im Alltag fangt ihr gerade erst an." : n2.length ? `Im Alltag habt ihr schon ${liste2(n2.map(c => ({ haende: "Händewaschen", draussen: "viel Zeit draußen", schlafen: "feste Schlafenszeiten" })[c]))}.` : ""
   ]
 };
@@ -2902,13 +2989,20 @@ const SAFT_IM_TAG = {
    supplement passt, z.B. beim Mahlzeit ein paar spannende Rezepte schön dargestellt“): je Saft ein Kapitel mit Karten. quelle: Artikel
    auf herby.family; vorschlag: true = Rezept und Mengen von HPM nach einer Idee aus dem Artikel [prüfen: Freigabe HERBY]. Belege mit
    Zitaten in inhalte.md Abschnitt 7, Bilder in bilder/QUELLEN.md [prüfen: Bildrechte]. Bei Mahlzeit! wechselt das Rezept der Woche
-   (extraDerWoche) durch die Rezepte mit Bild ---------- */
+   (extraDerWoche) durch die Rezepte mit Bild. Seit 14.12. nach Jahreszeit (Niklas im Call: „dass hier so Plätzchen z. B. ganz oben
+   stehen sollten … weil sich z. B. sind jetzt hier Osterhasen mit drin“): monate = in welchen Monaten die Karte im Hub steht, dann ganz
+   oben mit ihrem Anlass (saison); zeichnung = ein gezeichnetes Bild statt Foto (EXTRA_ZEICHNUNGEN) ---------- */
 const EXTRAS = {
   "mahlzeit": {
     titel: "Rezepte für kleine Esser", art: "rezept",
     text: "Kleine Rezepte aus HERBYs Ratgeber, bunt und einfach, zum gemeinsamen Zubereiten.",
     karten: [
-      { id: "obst-hasen", titel: "Bunte Obst-Hasen", bild: "extra-obst-hasen.webp", zeit: null, menge: null,
+      { id: "zimt-sterne", titel: "Hafer-Zimt-Sterne", bild: null, zeichnung: "sterne", monate: [11, 12], saison: "Zur Adventszeit", zeit: "15 Minuten im Ofen", menge: null,
+        zutaten: ["Haferflocken", "zerdrückte Banane", "Zimt"],
+        schritte: ["Vermische Haferflocken, zerdrückte Banane und Zimt zu einem festen Teig.", "Drück den Teig auf Backpapier flach, etwa einen halben Zentimeter dick.", "Stich Sterne oder Tannenbäume aus.", "Backe die Plätzchen bei 180 Grad etwa 15 Minuten."],
+        mitmachen: "Dein Kind zerdrückt die Banane und sticht die Sterne aus.",
+        quelle: "https://herby.family/blogs/alles-rund-um-die-kinder/gesunde-oster-snacks-kinder", vorschlag: true },
+      { id: "obst-hasen", titel: "Bunte Obst-Hasen", bild: "extra-obst-hasen.webp", monate: [3, 4], saison: "Zu Ostern", zeit: null, menge: null,
         zutaten: ["Apfel", "Banane", "Erdbeeren", "Blaubeeren für die Augen", "Karottensticks für die Tasthaare", "etwas Nussmus, nach Wunsch"],
         schritte: ["Schneide Apfel, Banane und Erdbeeren in kleine Stücke.", "Lege die Stücke in Hasenform auf einen Teller.", "Setze Blaubeeren als Augen ein.", "Lege Karottensticks als Tasthaare an.", "Gib nach Wunsch etwas Nussmus dazu."],
         mitmachen: "Dein Kind legt den Hasen selbst auf den Teller und setzt die Augen ein.",
@@ -2923,7 +3017,7 @@ const EXTRAS = {
         schritte: ["Stell Joghurt, Beeren und Datteln bereit.", "Schichte alles in ein Glas.", "Gestalte den Becher bunt, zum Beispiel mit Beeren obendrauf."],
         mitmachen: "Dein Kind schichtet seinen Becher selbst und entscheidet, wie bunt er wird.",
         quelle: "https://herby.family/blogs/alles-rund-um-die-kinder/gesunde-oster-snacks-kinder", vorschlag: false },
-      { id: "hafer-kekse", titel: "Knusprige Hafer-Kekse", bild: "extra-hafer-kekse.webp", zeit: "15 Minuten im Ofen", menge: null,
+      { id: "hafer-kekse", titel: "Knusprige Hafer-Kekse", bild: "extra-hafer-kekse.webp", monate: [3, 4], saison: "Zu Ostern", zeit: "15 Minuten im Ofen", menge: null,
         zutaten: ["Haferflocken", "zerdrückte Banane", "Zimt"],
         schritte: ["Vermische Haferflocken, zerdrückte Banane und Zimt.", "Forme kleine Kekse, gern mit Hasen- oder Eier-Ausstechern.", "Backe die Kekse bei 180 Grad etwa 15 Minuten."],
         mitmachen: "Dein Kind zerdrückt die Banane und sticht die Kekse aus.",
@@ -2933,7 +3027,9 @@ const EXTRAS = {
         schritte: ["Püriere den Spinat.", "Mische ihn mit den restlichen Zutaten.", "Backe die Waffeln im Waffeleisen aus.", "Reiche etwas Kräuterquark zum Dippen dazu."],
         mitmachen: "Dein Kind wäscht den Spinat und tunkt seine Waffel in den Kräuterquark.",
         quelle: "https://herby.family/blogs/alles-rund-um-die-kinder/10-gesunde-waffel-rezepte-fur-kleine-geniesser", vorschlag: false },
-      { id: "chicoree-schiffchen", titel: "Chicorée-Schiffchen mit Apfel", bild: null, zeit: "10 Minuten", menge: "für 2 Kinder",
+      /* Gezeichnet statt Foto, damit die Karte auch Rezept der Woche werden kann (Nina Braun im Call: „Kinder hätten sich bestimmt auch
+         über leckere Chicoree Schäfchen gefreut“, Katja Sulzbach: „Mit Apfel“) */
+      { id: "chicoree-schiffchen", titel: "Chicorée-Schiffchen mit Apfel", bild: null, zeichnung: "schiffchen", zeit: "10 Minuten", menge: "für 2 Kinder",
         zutaten: ["1 kleiner Chicorée", "1 süßer Apfel", "2 EL Naturjoghurt"],
         schritte: ["Löse die Chicorée-Blätter einzeln ab und wasche sie.", "Schneide den Apfel in kleine Würfel.", "Verrühre die Apfelwürfel mit dem Joghurt.", "Fülle die Mischung in die Blätter, fertig sind die Schiffchen."],
         mitmachen: "Dein Kind füllt die Schiffchen mit einem Löffel.",
@@ -3099,7 +3195,7 @@ const CHECKLISTEN = {
   "bunter-teller": { titel: "Bunter Teller", ikon: "i-karotte", quelle: ["gesunde-ernaehrung", "vitamine"], punkte: ["Bunte Obst- und Gemüsestücke als Snack", "Neue Lebensmittel immer wieder anbieten, ein Bissen reicht manchmal", "Ein Gesicht aus Gemüse oder ein lustiger Name fürs Gericht", "Gemeinsam einkaufen oder kochen", "Drei feste Abende pro Woche, an denen ihr als Familie esst"] },
   toilette: { titel: "Entspannte Toilettenroutine", ikon: "i-bauch", quelle: ["verstopfung-tipps"], punkte: ["Über den Tag genug trinken: Wasser, ungesüßter Fenchel- oder Kamillentee", "Ballaststoffreich essen, gern schon zum Frühstück, zum Beispiel Haferflocken", "Obst als Snack: Äpfel mit Schale, Birnen, Pflaumen", "Jeden Tag Bewegung: toben, Radfahren, Trampolin oder Kinderyoga", "Ein Hocker für die Füße vor der Toilette", "Feste Toilettenzeiten nach den Mahlzeiten, loben statt Druck"], zeiten: ["tag", "morgen", "nachmittag", "nachmittag", "tag", "tag"] },
   "bauch-wohl": { titel: "Wenn der Bauch drückt", ikon: "i-herz", quelle: ["blaehungen"], punkte: ["In Ruhe essen und gut kauen", "Eine sanfte Bauchmassage, im Uhrzeigersinn", "Eine Wärmflasche, mit einem Handtuch zwischen Flasche und Bauch", "Bewegung: ein Spaziergang, ein paar Purzelbäume oder die Kerze", "Kuscheln, eine Geschichte vorlesen oder die Lieblingslieder hören", "Weniger Blähendes wie Zwiebeln, Kohl und Getränke mit Kohlensäure"] },
-  erkaeltung: { titel: "Gut durch die Erkältungszeit", ikon: "i-schild", quelle: ["grippewelle", "immunsystem"], punkte: ["Hände waschen, so lange wie zweimal „Happy Birthday“", "Handwaschpausen vor den Mahlzeiten und nach dem Spielen", "In die Armbeuge niesen, danach Hände waschen", "Regelmäßig lüften und Spielzeug reinigen", "Feste Schlafenszeit, ein ruhiges, dunkles, kühles Zimmer", "Einen Notfalltag einplanen"] },
+  "herbst-winter": { titel: "Gut durch Herbst und Winter", ikon: "i-schild", quelle: ["grippewelle", "immunsystem"], punkte: ["Hände waschen, so lange wie zweimal „Happy Birthday“", "Handwaschpausen vor den Mahlzeiten und nach dem Spielen", "In die Armbeuge niesen, danach Hände waschen", "Regelmäßig lüften und Spielzeug reinigen", "Feste Schlafenszeit, ein ruhiges, dunkles, kühles Zimmer", "Einen Notfalltag einplanen"] },
   mama: { titel: "Kleine Auszeiten für dich", ikon: "i-herz", quelle: ["mama-selbstfuersorge", "mama-muede", "mama-mental-load", "mama-burnout"], punkte: ["Morgens 2 bis 5 Minuten nur für dich, mit einem warmen Getränk", "Eine Tasse Tee in Ruhe, ohne Handy", "Ein Powernap von 10 bis 20 Minuten oder ein kurzer Spaziergang", "Alle Aufgaben aufschreiben und gemeinsam verteilen", "Nein sagen oder Aufgaben abgeben ist okay", "Mit einer Freundin, deinem Partner oder anderen Mamas reden", "Belastet dich etwas besonders, hol dir professionelle Hilfe"], zeiten: ["morgen", "nachmittag", "nachmittag", "abend", "tag", "tag", "tag"] }
 };
 /* Tagebücher zum Ausdrucken, eine Woche je Blatt. hinweis: wann es zur Ärztin geht, aus HERBYs Ratgeber */
@@ -3118,7 +3214,7 @@ const LEBENSMITTEL = {
 const WERKZEUGE = {
   "chilly-milly": { checklisten: ["abendroutine", "reize"], tagebuch: "reize", lebensmittel: null },
   "hokus-fokus": { checklisten: ["lernplatz", "schulmorgen"], tagebuch: null, lebensmittel: "omega" },
-  "mister-big": { checklisten: ["bunter-teller", "erkaeltung"], tagebuch: null, lebensmittel: "vitamine" },
+  "mister-big": { checklisten: ["bunter-teller", "herbst-winter"], tagebuch: null, lebensmittel: "vitamine" },
   "oh-la-lax": { checklisten: ["toilette", "bauch-wohl"], tagebuch: "bauch", lebensmittel: "ballaststoffe" },
   "mahlzeit": { checklisten: ["mahlzeit", "neue-geschmaecker"], tagebuch: null, lebensmittel: "bitter" }
 };
@@ -3152,8 +3248,12 @@ function beispielBestellungen(heute) {
   const basis = new Date(heute.getFullYear(), heute.getMonth(), heute.getDate(), 10, 0, 0);
   const vor = function (tage) { return new Date(basis.getTime() - tage * tag); };
   return [
+    /* Mister Big zum zweiten Mal als einzelne Flasche: zeigt den Tipp mit dem 2er-Pack (Call mit HERBY am 14.12.) */
     { name: "#1187", bestellt: vor(0), versand: "DHL", sendung: null,
-      posten: [{ produkt: "mahlzeit", variante: 48283473019212, menge: 1 }] },
+      posten: [
+        { produkt: "mahlzeit", variante: 48283473019212, menge: 1 },
+        { produkt: "mister-big", variante: 48294553223500, menge: 1 }
+      ] },
     { name: "#1179", bestellt: vor(3), versand: "DHL",
       sendung: { versendet: vor(2), nummer: "00340434127381926461", zugestellt: null },
       posten: [{ produkt: "set:wild-child", variante: 58015777685836, menge: 1 }] },
@@ -3240,6 +3340,14 @@ function artikel(ziel) {
 }
 /* Die Säfte (Schlüssel aus PRODUKTE) in einem Artikel, beim Set seine Säfte */
 const saefteIn = ziel => (artikel(ziel)?.inhalt || []).filter(k => PRODUKTE[k]);
+/* Set-Routine (SETS[id].routine): wann was aus dem Set, mit Links zu den Guides der Säfte (ohne den Guide, in dem man gerade ist) */
+const setVon = ziel => (ziel && ziel.startsWith("set:") ? SETS[ziel.slice(4)] || null : null);
+function routineHtml(s, ohne) {
+  const r = s.routine, guides = s.inhalt.filter(k => PRODUKTE[k] && k !== ohne);
+  return `<ol class="set-routine">${r.schritte.map(x => `<li><b>${esc(x.zeit)}</b><span>${esc(x.text)}</span></li>`).join("")}</ol>${r.hinweis ? `<p class="set-routine-hinweis">${esc(r.hinweis)}</p>` : ""}${guides.length ? `<p class="set-routine-hinweis">Menge und Tipps im Guide: ${guides.map(k => `<a class="inline-link" href="${esc(guideLink(k, "dosierung"))}">${esc(PRODUKTE[k].name)}</a>`).join(", ")}.</p>` : ""}`;
+}
+const routineKurz = s => s.routine.schritte.map(x => `${x.zeit}: ${x.ziele.map(z => artikel(z)?.name).filter(Boolean).join(" und ")}`).join(" · ");
+const setFragenHtml = k => Object.values(SETS).filter(s => s.routine && s.inhalt.includes(k)).map(s => `<details><summary>Wann gebe ich was aus dem ${esc(s.name)}?${ikon("i-plus")}</summary><div>${routineHtml(s, k)}</div></details>`).join("");
 /* variante in Bestellungen: Varianten-ID, Titel, Zahl der Flaschen oder Index */
 function varianteFinden(a, wert) {
   const v = (a && a.varianten) || [];
@@ -3439,14 +3547,26 @@ function tabelleZeichnen(feld) {
   feld.innerHTML = `<div class="tabellen-rahmen"><table class="tabelle"><thead><tr><th scope="col">Körpergewicht</th><th scope="col">Menge am Tag</th></tr></thead><tbody>${t.map((r, i) => `<tr${i === an ? ' class="an"' : ""}><td>${i === t.length - 1 ? `${r[0]} kg und mehr` : `${r[0]} kg`}</td><td>${mlText(r[1])}${i === t.length - 1 ? " (Höchstmenge)" : ""}${i === an ? '<span class="versteckt"> (dein Kind)</span>' : ""}</td></tr>`).join("")}</tbody></table></div>
     <p class="quelle">Dein Kind: ${GEWICHT} kg, also ${mlText(dz.ml)} am Tag. ${esc(p.dosis.beispiel || "")}</p>`;
 }
-/* Deine Flasche: wie lange sie bei diesem Gewicht reicht, Nachbestellen und Erinnerung als Kalenderdatei */
+/* Mehrfach-Packungen als Tipp (Katja Sulzbach im Call: „wenn man merkt, die Leute bestellen zum zweiten Mal oder haben nur kurze
+   Reichweite, dass man so einen Tipp gibt von wegen: Wenn du im Doppelbundle bestellst, ist es so und so günstiger“). Preise aus den
+   Varianten von herby.family, kein Rabattcode. KURZE_REICHWEITE: ab hier reicht eine Flasche keine 4 Wochen */
+const KURZE_REICHWEITE = 28;
+const packung = (k, n) => (PRODUKTE[k] ? PRODUKTE[k].varianten.find(v => v.flaschen === n) || null : null);
+function mehrpackSatz(k, von, bis = von) {
+  const p = PRODUKTE[k], eins = packung(k, 1), zwei = packung(k, 2), drei = packung(k, 3);
+  if (!eins || !zwei) return "";
+  return `${von ? `Mit 2 Flaschen reicht ${p.name} ${von === bis ? `etwa ${von * 2}` : `${von * 2} bis ${bis * 2}`} Tage. ` : ""}Im 2er-Pack kostet jede Flasche ${euro(rund2(zwei.preis / 2))} statt ${euro(eins.preis)}${drei ? `, im 3er-Pack ${euro(rund2(drei.preis / 3))}` : ""}.`;
+}
+/* Deine Flasche: wie lange sie bei diesem Gewicht reicht, Nachbestellen und Erinnerung als Kalenderdatei. Reicht sie keine 4 Wochen
+   (Katja: „für die einen 4 Wochen haltbar, und für die anderen ist halt schon viel früher aufgebraucht“), der Tipp mit dem 2er-Pack */
 const flascheSvg = () => `<svg class="flasche-bild" viewBox="0 0 60 110" aria-hidden="true"><rect class="f-deckel" x="18" y="2" width="24" height="14" rx="3"/><path class="f-glas" d="M20 16h20v10c10 4 14 10 14 20v54a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V46c0-10 4-16 14-20z"/><path class="f-saft" d="M8 52h44v48a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/></svg>`;
 function flascheZeichnen(feld) {
   const k = feld.dataset.flasche, p = PRODUKTE[k], dz = dosis(k, GEWICHT, ALTER);
   if (dz.zuJung) { feld.innerHTML = `<div class="flasche">${flascheSvg()}<div>${alterHinweisHtml(p)}</div></div>`; return; }
   const [von, bis] = tageSpanne(p, dz), leer = plusTage(heute(), von);
   feld.innerHTML = `<div class="flasche">${flascheSvg()}<div><b class="gross">${von === bis ? `Etwa ${von} Tage` : `${von} bis ${bis} Tage`}</b>
-    <p>So lange reicht eine Flasche mit ${p.ml} ml bei ${dz.fest ? `${mlText(dz.ml)} je Gabe, ${malText(dz.mal)}` : `${GEWICHT} kg, also ${mlText(dz.ml)} ${malText(dz.mal)}`}. Fängst du heute an, ist sie etwa am <b>${datumKurz(leer)}</b> leer.</p></div>
+    <p>So lange reicht eine Flasche mit ${p.ml} ml bei ${dz.fest ? `${mlText(dz.ml)} je Gabe, ${malText(dz.mal)}` : `${GEWICHT} kg, also ${mlText(dz.ml)} ${malText(dz.mal)}`}. Fängst du heute an, ist sie etwa am <b>${datumKurz(leer)}</b> leer.</p>
+    ${von < KURZE_REICHWEITE && mehrpackSatz(k, von, bis) ? `<p class="flasche-tipp">${ikon("i-paket")}<span><b>Tipp:</b> ${esc(mehrpackSatz(k, von, bis))} <button type="button" class="inline-link" data-nachbestellen="${k}" data-flaschen="2">2er-Pack in die Auswahl</button></span></p>` : ""}</div>
     <div class="knopf-reihe"><button type="button" class="knopf kauf" data-nachbestellen="${k}">${ikon("i-korb")}1 Flasche nachbestellen</button><button type="button" class="knopf hell" data-erinnerung="${k}">${ikon("i-glocke")}Erinnerung einrichten</button></div></div>`;
 }
 /* Mehrere Kinder: je Kind die Menge, zusammen am Tag und wie lange eine Flasche für alle reicht */
@@ -3505,7 +3625,10 @@ function kapitelHtml(k, teil, inhalt) {
   const s = KAPITEL[teil][2];
   return `<section class="ansicht${teil === "start" ? " erste" : ""}" id="${k}-${teil}" data-saeule="${k}-${s}" aria-labelledby="${k}-${teil}-titel">${teil === "start" ? "" : saeuleNav(k, s)}${inhalt}</section>`;
 }
-const rechtHtml = () => { const r = ALLGEMEIN.rechtliches || {}; return [["impressum", "Impressum"], ["datenschutz", "Datenschutz"], ["widerruf", "Widerruf"], ["agb", "AGB"]].filter(([x]) => r[x]).map(([x, t]) => `<a href="${esc(r[x])}" target="_blank" rel="noopener">${t}</a>`).join(""); };
+/* KI-Hinweis zu den Bildern, klein im Fuß von Hub und Mails (Niklas im Call am 14.12.: „Wir können in den Footern den Hinweis
+   reinpacken, dass Fotos oder Teile der Fotos mit Ki generiert“; Nina Braun: „dass wir alle Kinder mit Ai erstellt haben“) [prüfen] Wortlaut */
+const KI_BILD_HINWEIS = "Fotos oder Teile der Fotos sind mit KI erstellt.";
+const rechtHtml = () => { const r = ALLGEMEIN.rechtliches || {}; return [["impressum", "Impressum"], ["datenschutz", "Datenschutz"], ["widerruf", "Widerruf"], ["agb", "AGB"]].filter(([x]) => r[x]).map(([x, t]) => `<a href="${esc(r[x])}" target="_blank" rel="noopener">${t}</a>`).join("") + `<span class="ki-hinweis">${KI_BILD_HINWEIS}</span>`; };
 const wofuerHtml = (p, gross_) => `<div class="wofuer${gross_ ? " gross" : ""}">${p.wofuer.map(w => `<article class="wofuer-kachel"><span class="wofuer-ikon">${ikonSicher(w.ikon)}</span><h3>${esc(w.titel)}</h3><p>${esc(w.text)}</p>${w.claim ? `<span class="claim-marke">${ikon("i-haken")}Zugelassene Angabe (EU)</span>` : ""}</article>`).join("")}</div>`;
 /* Im Kopf des Überblicks unter der Menge: was drin ist. Den Nutzen (wofuer[0]) sagen seit 11.12. spät schon Kernsatz und Kurztext, deshalb
    hier nur die übrigen Punkte, damit der Kopf nichts doppelt sagt (Niklas: „wirkt überladen“) */
@@ -3520,14 +3643,30 @@ const planBilderHtml = () => `<div class="pt-bilder" aria-hidden="true">${PLAN_B
    von HPM“ und zum Drucken. Im Überblick des Safts ein Hinweis auf das Extra der Woche ---------- */
 const EXTRA_MEHRZAHL = { rezept: "Alle Rezepte", ritual: "Alle Rituale", gemischt: "Alle Ideen" };
 const EXTRA_NEU = { Rezept: "ein neues Rezept", Ritual: "ein neues Ritual", Idee: "eine neue Idee" };
+/* Nach Jahreszeit: eine Karte mit monate steht nur in diesen Monaten im Hub und dann ganz oben (Plätzchen im Advent, Hasen zu Ostern) */
+const inSaison = (c, datum) => !c.monate || c.monate.includes(datum.getMonth() + 1);
+const extraKarten = (k, datum) => (EXTRAS[k] ? EXTRAS[k].karten.filter(c => inSaison(c, datum)).sort((a, b) => (b.monate ? 1 : 0) - (a.monate ? 1 : 0)) : []);
+/* Gezeichnete Bilder für Karten ohne Foto (3 : 2, Farben über die Klassen in .ex-zeichnung) */
+const sternPfad = (cx, cy, aussen, innen, drehung) => Array.from({ length: 10 }, (_, i) => { const w = (drehung + i * 36) * Math.PI / 180, r = i % 2 ? innen : aussen; return `${i ? "L" : "M"}${(cx + r * Math.cos(w)).toFixed(1)} ${(cy + r * Math.sin(w)).toFixed(1)}`; }).join("") + "Z";
+const keks = (cx, cy, r, dreh) => `<path class="kx" d="${sternPfad(cx, cy, r, r * .46, dreh)}"/><path class="kh" d="${sternPfad(cx, cy - 1.5, r * .6, r * .28, dreh)}"/><circle class="kp" cx="${(cx - r * .14).toFixed(1)}" cy="${(cy + r * .1).toFixed(1)}" r="${(r * .06).toFixed(1)}"/><circle class="kp" cx="${(cx + r * .18).toFixed(1)}" cy="${(cy - r * .12).toFixed(1)}" r="${(r * .05).toFixed(1)}"/>`;
+/* Ein Chicorée-Blatt als Schiffchen, gefüllt mit Joghurt und Apfelwürfeln (af Fruchtfleisch, ar mit Schale) */
+const schiffchen = (cx, cy, l, dreh) => {
+  const h = l * .46, wuerfel = [[-.5, -.04, 0], [-.22, .1, 1], [.06, -.08, 0], [.32, .07, 0], [.56, -.02, 1]];
+  return `<g transform="translate(${cx} ${cy}) rotate(${dreh})"><path class="ch" d="M${-l} 0C${-l * .5} ${-h} ${l * .5} ${-h} ${l} 0C${l * .5} ${h} ${-l * .5} ${h} ${-l} 0Z"/><path class="ch2" d="M${l * .55} ${-h * .55}C${l * .8} ${-h * .3} ${l * .95} ${-h * .1} ${l} 0C${l * .8} ${h * .25} ${l * .62} ${h * .5} ${l * .5} ${h * .6}Z"/><ellipse class="w" cx="${(-l * .05).toFixed(1)}" cy="0" rx="${(l * .62).toFixed(1)}" ry="${(h * .5).toFixed(1)}"/>${wuerfel.map(([x, y, schale], i) => `<rect class="${schale ? "ar" : "af"}" x="${(x * l - 4.5).toFixed(1)}" y="${(y * l - 4.5).toFixed(1)}" width="9" height="9" rx="2" transform="rotate(${i * 17 - 20} ${(x * l).toFixed(1)} ${(y * l).toFixed(1)})"/>`).join("")}</g>`;
+};
+const EXTRA_ZEICHNUNGEN = {
+  schiffchen: () => `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><ellipse class="w" cx="150" cy="130" rx="126" ry="54"/><ellipse class="m" cx="150" cy="126" rx="100" ry="38" opacity=".35"/><g transform="translate(56 64)"><circle class="ar" r="24"/><circle class="af" r="19.5"/><path class="kp" d="M-3-5q3-5 6 0q-3 5-6 0Z"/><path class="kp" d="M-3 5q3-5 6 0q-3 5-6 0Z"/><path class="st" d="M0-24q2-8 7-11"/><path class="bl" d="M7-34q12-7 19 1q-10 7-19-1Z"/></g>${schiffchen(100, 116, 42, -12)}${schiffchen(198, 104, 42, -4)}${schiffchen(150, 154, 40, -8)}<rect class="af" x="252" y="140" width="10" height="10" rx="2" transform="rotate(14 257 145)"/><rect class="ar" x="266" y="124" width="9" height="9" rx="2" transform="rotate(-18 270 128)"/><rect class="af" x="240" y="160" width="9" height="9" rx="2" transform="rotate(30 244 164)"/></svg>`,
+  sterne: () => `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><ellipse class="w" cx="150" cy="130" rx="126" ry="54"/><ellipse class="m" cx="150" cy="126" rx="100" ry="38" opacity=".35"/><path class="tg" d="M18 100Q56 82 96 56"/><path class="tg2" d="M32 93l-7-12M32 93l4 12M47 86l-6-13M47 86l5 12M62 78l-5-13M62 78l6 11M77 69l-4-13M77 69l7 10M90 60l-2-12M90 60l8 8"/><circle class="be" cx="58" cy="98" r="5.5"/><circle class="be" cx="67" cy="102" r="4.8"/><circle class="be" cx="61" cy="107" r="4.2"/><g transform="rotate(-22 238 128)"><rect class="zi" x="200" y="118" width="80" height="14" rx="7"/><rect class="zi2" x="200" y="130" width="80" height="9" rx="4.5"/></g>${keks(110, 118, 38, -82)}${keks(188, 106, 33, -97)}${keks(152, 150, 27, -70)}<path class="w" d="M262 34l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="w" d="M242 64l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2z"/><path class="w" d="M30 150l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>`
+};
+const zeichnungHtml = c => (c.zeichnung && EXTRA_ZEICHNUNGEN[c.zeichnung] ? EXTRA_ZEICHNUNGEN[c.zeichnung]() : "");
 function extraKarteHtml(k, c, { anker = `${k}-extra-${c.id}`, marke = "" } = {}) {
   const f = FIGUREN[k], liste = c.zutaten || c.material, offen = !!marke;
-  const bild = c.bild ? `<img src="${BILD(c.bild)}" alt="" width="900" height="600" loading="lazy">` : f ? `<img class="ex-figur" src="${BILD(f.bild)}" alt="" width="300" height="340" loading="lazy">` : "";
+  const bild = c.bild ? `<img src="${BILD(c.bild)}" alt="" width="900" height="600" loading="lazy">` : zeichnungHtml(c) || (f ? `<img class="ex-figur" src="${BILD(f.bild)}" alt="" width="300" height="340" loading="lazy">` : "");
   const quelle = c.vorschlag ? `<span class="ex-vorschlag">Rezept: Vorschlag von HPM${c.quelle ? `, <a href="${esc(c.quelle)}" target="_blank" rel="noopener">Idee aus HERBYs Ratgeber</a>` : ""}</span>` : c.quelle ? `<a class="text-link" href="${esc(c.quelle)}" target="_blank" rel="noopener">Aus HERBYs Ratgeber${ikon("i-extern")}</a>` : "";
   return `<article class="ex-karte${offen ? " gross" : ""}" id="${anker}" style="${figurStil(f)}">
-    <div class="ex-bild${c.bild ? "" : " leer"}">${bild}${marke ? `<span class="ex-marke">${esc(marke)}</span>` : ""}</div>
+    <div class="ex-bild${c.bild ? "" : c.zeichnung ? " ex-zeichnung" : " leer"}">${bild}${marke ? `<span class="ex-marke">${esc(marke)}</span>` : ""}</div>
     <div class="ex-text">
-      <p class="ex-ober"><span class="ex-art">${extraArt(k, c)}</span>${c.zeit ? `<span>${ikon("i-uhr")}${esc(c.zeit)}</span>` : ""}${c.menge ? `<span>${esc(c.menge)}</span>` : ""}</p>
+      <p class="ex-ober"><span class="ex-art">${extraArt(k, c)}</span>${c.saison ? `<span class="ex-saison">${esc(c.saison)}</span>` : ""}${c.zeit ? `<span>${ikon("i-uhr")}${esc(c.zeit)}</span>` : ""}${c.menge ? `<span>${esc(c.menge)}</span>` : ""}</p>
       <h3>${esc(c.titel)}</h3>
       <p class="ex-mit">${ikon("i-kind")}<span><b>Das kann dein Kind mitmachen:</b> ${esc(c.mitmachen)}</span></p>
       <details class="ex-mehr"${offen ? " open" : ""}><summary>${c.zutaten ? "Zutaten und Zubereitung" : "Material und Ablauf"}${ikon("i-plus")}</summary>
@@ -3540,23 +3679,31 @@ function extraKarteHtml(k, c, { anker = `${k}-extra-${c.id}`, marke = "" } = {})
 function extraHtml(k) {
   const e = EXTRAS[k], w = extraDerWoche(k, heute());
   return `${w ? `<section class="ex-woche" aria-labelledby="${k}-ex-woche-titel"><h2 id="${k}-ex-woche-titel">${w.art} der Woche</h2><p class="block-text">Jeden Montag ${EXTRA_NEU[w.art]}, auch in euren 4 Wochen und in den Mails dazu.</p>${extraKarteHtml(k, w.karte, { anker: `${k}-extra-der-woche`, marke: `${w.art} der Woche` })}</section>` : ""}
-    <section class="ex-alle" aria-labelledby="${k}-ex-alle-titel"><h2 id="${k}-ex-alle-titel">${EXTRA_MEHRZAHL[e.art] || "Alle Karten"}</h2><div class="ex-karten">${e.karten.map(c => extraKarteHtml(k, c)).join("")}</div></section>`;
+    <section class="ex-alle" aria-labelledby="${k}-ex-alle-titel"><h2 id="${k}-ex-alle-titel">${EXTRA_MEHRZAHL[e.art] || "Alle Karten"}</h2><div class="ex-karten">${extraKarten(k, heute()).map(c => extraKarteHtml(k, c)).join("")}</div></section>`;
 }
 /* Im Überblick unter „Das kannst du heute tun“: das Extra der Woche als Band mit der Figur des Safts */
 function extraTeaserHtml(k) {
   const w = extraDerWoche(k, heute()), f = FIGUREN[k];
   if (!w) return "";
   const c = w.karte;
-  return `<a class="ex-teaser" href="#${k}-extra-der-woche" style="${figurStil(f)}">${c.bild ? `<img class="ext-bild" src="${BILD(c.bild)}" alt="" width="900" height="600" loading="lazy">` : ""}<span class="ext-text"><small>${w.art} der Woche · ${esc(EXTRAS[k].titel)}</small><b>${esc(c.titel)}</b><span>${esc(c.mitmachen)}</span><span class="ak-tat">${{ Rezept: "Zum Rezept", Ritual: "Zum Ritual", Idee: "Zur Idee" }[w.art]}${ikon("i-weiter")}</span></span>${f ? `<img class="ext-figur" src="${BILD(f.bild)}" alt="" width="200" height="220" loading="lazy">` : ""}</a>`;
+  return `<a class="ex-teaser" href="#${k}-extra-der-woche" style="${figurStil(f)}">${c.bild ? `<img class="ext-bild" src="${BILD(c.bild)}" alt="" width="900" height="600" loading="lazy">` : c.zeichnung ? `<span class="ext-bild ex-zeichnung">${zeichnungHtml(c)}</span>` : ""}<span class="ext-text"><small>${w.art} der Woche · ${esc(EXTRAS[k].titel)}</small><b>${esc(c.titel)}</b><span>${esc(c.mitmachen)}</span><span class="ak-tat">${{ Rezept: "Zum Rezept", Ritual: "Zum Ritual", Idee: "Zur Idee" }[w.art]}${ikon("i-weiter")}</span></span>${f ? `<img class="ext-figur" src="${BILD(f.bild)}" alt="" width="200" height="220" loading="lazy">` : ""}</a>`;
 }
 
 function produktSeite(k) {
   const p = PRODUKTE[k], d = p.dosis, fest = d.art === "fest";
   const fakten = [p.bewertung ? `<span><span class="sterne-wert" style="--wert:${Math.round(p.bewertung[0] / 5 * 100)}%" aria-hidden="true"></span>${komma(p.bewertung[0])} aus ${p.bewertung[1]} Bewertungen</span>` : "", p.abText ? `<span>${esc(gross(p.abText))}</span>` : "", p.geschmack ? `<span>Geschmack ${esc(p.geschmack)}</span>` : "", p.ml ? `<span>${p.ml} ml</span>` : ""].join("");
-  /* Überblick wie bei HiLo: Kopf mit Nutzen (Kernsatz, Kurztext), der Menge für dein Kind neben der täglichen Erinnerung und was drin ist,
-     darunter das Band „Eure 4 Wochen mit HERBY“, dann „Das kannst du heute tun“ (seit 12.12., Niklas: „bitte tausche checkliste und familien
-     plan“), die ersten Wochen, die Flasche und was dazu passt */
+  /* Überblick wie bei HiLo. Seit 14.12. steht „Eure 4 Wochen mit HERBY“ ganz oben (Katja Sulzbach im Call: „wenn man es oben auf dem
+     Dashboard sozusagen zeigen würde, lass dich begleiten von uns … dass wir immer wieder in Erscheinung treten“), gleich danach der Kopf
+     mit Nutzen, der Menge für dein Kind neben der täglichen Erinnerung und was drin ist („Anwendung und wie viel Kilo ist schon relevant“),
+     dann „Das kannst du heute tun“, die ersten Wochen, die Flasche und was dazu passt */
+  const begleitText = `Wähl euer Thema und beantworte ein paar kurze Fragen. Dann begleiten wir euch 4 Wochen lang: drei Schritte für heute, jede Woche ein Ziel mit ${p.name}, die tägliche Erinnerung und etwas nur für dich.`;
   const ueberblick = `
+    <section class="plan-band" aria-labelledby="${k}-band-titel">
+      <div><p class="oberzeile">Eure 4 Wochen mit HERBY</p><h2 id="${k}-band-titel" data-pt-titel>Lass dich 4 Wochen von uns begleiten</h2><p data-pt-text data-standard="${esc(begleitText)}">${esc(begleitText)}</p>
+        <div class="pt-fuss"><a class="knopf" href="#${k}-plan" data-pt-knopf>4 Wochen starten</a><small data-pt-stand></small></div></div>
+      ${planBilderHtml()}
+      <div class="pb-themen" data-pt-themen><p class="pb-label">Was beschäftigt euch gerade?</p>${THEMEN.map(t => `<button type="button" class="pb-thema" data-thema-wahl="${t.id}" data-umfrage-ziel="${k}">${ikon(THEMA_IKON[t.id] || "i-blatt")}${esc(t.titel)}</button>`).join("")}</div>
+    </section>
     <header class="held">
       <div>
         <p class="oberzeile" data-gruss data-standard="Dein HERBY Guide">Dein HERBY Guide</p>
@@ -3569,12 +3716,6 @@ function produktSeite(k) {
       <section class="held-dosis" aria-labelledby="${k}-kurz-titel"><h2 id="${k}-kurz-titel">So viel bekommt dein Kind</h2><div class="hd-zeile"><div data-dosis="${k}" data-art="kopf"></div>${erinnernKopfHtml(k)}</div></section>
       ${heldWofuerHtml(k, p)}
     </header>
-    <section class="plan-band" aria-labelledby="${k}-band-titel">
-      <div><p class="oberzeile">Eure 4 Wochen mit HERBY</p><h2 id="${k}-band-titel">Was beschäftigt euch gerade?</h2><p>Wähl ein Thema und beantworte ein paar kurze Fragen. Danach bekommst du drei Schritte für heute, 4 Wochen Schritt für Schritt mit ${esc(p.name)} und die tägliche Erinnerung mit der Menge für jedes Kind.</p></div>
-      ${planBilderHtml()}
-      <div class="pb-themen">${THEMEN.map(t => `<button type="button" class="pb-thema" data-thema-wahl="${t.id}" data-umfrage-ziel="${k}">${ikon(THEMA_IKON[t.id] || "i-blatt")}${esc(t.titel)}</button>`).join("")}</div>
-      <div class="pt-fuss"><a class="knopf" href="#${k}-plan" data-pt-knopf>4 Wochen starten</a><small data-pt-stand></small></div>
-    </section>
     ${aktionenHtml(k)}
     ${extraTeaserHtml(k)}
     ${p.dauer ? `<section class="block" aria-labelledby="${k}-wochen-titel"><h2 id="${k}-wochen-titel">Die ersten Wochen</h2><p class="block-text">${esc(p.dauer.text)}</p>${p.dauer.wochen && p.dauer.wochen.length ? `<ol class="zeitstrahl">${p.dauer.wochen.map((w, i) => `<li><span class="zs-punkt">${i + 1}</span><small>${esc(w.zeit)}</small><b>${esc(w.titel)}</b><p>${esc(w.text)}</p></li>`).join("")}</ol>` : ""}</section>` : ""}
@@ -3599,7 +3740,7 @@ function produktSeite(k) {
     ${weiterHtml(k, "fragen")}`;
 
   const fragen = `${kopfHtml(k, "fragen", "Fragen und Hilfe", `HERBYs Antworten auf häufige Fragen zu ${esc(p.name)}, was du beim Geben beachten solltest und der Kontakt zum Team.`)}
-    ${p.fragen && p.fragen.length ? `<section class="block" aria-labelledby="${k}-faq-titel"><h2 id="${k}-faq-titel">Häufige Fragen zu ${esc(p.name)}</h2>${p.fragen.map(([f, a]) => `<details><summary>${esc(f)}${ikon("i-plus")}</summary><div><p>${esc(a)}</p></div></details>`).join("")}</section>` : ""}
+    ${(p.fragen || []).length || setFragenHtml(k) ? `<section class="block" aria-labelledby="${k}-faq-titel"><h2 id="${k}-faq-titel">Häufige Fragen zu ${esc(p.name)}</h2>${(p.fragen || []).map(([f, a]) => `<details><summary>${esc(f)}${ikon("i-plus")}</summary><div><p>${esc(a)}</p></div></details>`).join("")}${setFragenHtml(k)}</section>` : ""}
     <section class="block" aria-labelledby="${k}-sicher-titel"><h2 id="${k}-sicher-titel">Sicher geben</h2>
       ${p.hinweise && p.hinweise.length ? `<p class="block-text">Diese Hinweise stehen bei HERBY zu ${esc(p.name)}:</p><ul class="sicher-liste">${p.hinweise.map(h => `<li>${ikon("i-info")}<span>${esc(h)}</span></li>`).join("")}</ul>` : ""}
       <p class="hinweis">${ikon("i-hilfe")}<span><b>Fragen zur Gesundheit deines Kindes?</b> Dann frag deine Kinderärztin oder deinen Kinderarzt.${ALLGEMEIN.arzt ? ` HERBY schreibt dazu: „${esc(ALLGEMEIN.arzt)}“` : ""}</span></p>
@@ -3761,7 +3902,7 @@ const quellenTitel = q => (q || []).filter(id => RATGEBER[id]).map(id => `„${R
    über die Klassen in .ck-bild aus der Figur des Safts), Titel und Fortschritt; aufgeklappt die Punkte, wo es passt nach Tageszeit, und
    das Poster. Alle Listen gehören zum Thema des Safts (Niklas: „die checklisten sollen bitte immer zu thema des supplements passen“),
    „mama“ ist für jeden Saft dieselbe und bleibt in HERBYs Terrakotta. Gespeichert wird nichts */
-const CHECK_SAFT = { abendroutine: "chilly-milly", reize: "chilly-milly", lernplatz: "hokus-fokus", schulmorgen: "hokus-fokus", mahlzeit: "mahlzeit", "neue-geschmaecker": "mahlzeit", "bunter-teller": "mister-big", erkaeltung: "mister-big", toilette: "oh-la-lax", "bauch-wohl": "oh-la-lax" };
+const CHECK_SAFT = { abendroutine: "chilly-milly", reize: "chilly-milly", lernplatz: "hokus-fokus", schulmorgen: "hokus-fokus", mahlzeit: "mahlzeit", "neue-geschmaecker": "mahlzeit", "bunter-teller": "mister-big", "herbst-winter": "mister-big", toilette: "oh-la-lax", "bauch-wohl": "oh-la-lax" };
 /* Bilder 64 × 64: f Farbe der Figur, m hell, d dunkel, w weiß, g Sonne, o r gr Gemüse; l… sind Linien in denselben Farben */
 const CHECK_BILDER = {
   abendroutine: `<circle class="f" cx="32" cy="30" r="21"/><circle class="g" cx="34" cy="27" r="10"/><circle class="f" cx="39" cy="23" r="8.6"/><path class="w" d="M19 15l1.2 2.8 2.8 1.2-2.8 1.2L19 23l-1.2-2.8-2.8-1.2 2.8-1.2z"/><circle class="w" cx="45" cy="38" r="1.6"/><circle class="w" cx="22" cy="33" r="1.2"/><circle class="w" cx="24" cy="48" r="6"/><circle class="w" cx="33" cy="45" r="8"/><circle class="w" cx="42" cy="49" r="5"/><rect class="w" x="18" y="48" width="29" height="6" rx="3"/>`,
@@ -3771,7 +3912,7 @@ const CHECK_BILDER = {
   mahlzeit: `<circle class="m" cx="32" cy="33" r="19"/><circle class="w" cx="32" cy="33" r="14.5"/><circle class="f" cx="27" cy="30" r="2.2"/><circle class="f" cx="37" cy="30" r="2.2"/><path class="lf" d="M26 36.5q6 5.5 12 0"/><path class="l" d="M7 13v9a3 3 0 0 0 6 0v-9M10 13v39"/><ellipse class="d" cx="55" cy="18.5" rx="3.6" ry="5.5"/><path class="l" d="M55 23v29"/>`,
   "neue-geschmaecker": `<path class="l" d="M35 27l5-20h7"/><path class="w" d="M19 18h26l-3.5 36h-19z"/><path class="f" d="M20.2 30h23.6l-2.3 24h-19z"/><path class="lm" d="M19 18h26l-3.5 36h-19z"/><path class="gr" d="M11 19.5c2-7 9.5-9 14.5-7-2 6-8.5 9-14.5 7z"/><circle class="w" cx="28" cy="40" r="1.8" opacity=".85"/><circle class="w" cx="35" cy="46" r="1.3" opacity=".85"/><circle class="w" cx="31" cy="35" r="1" opacity=".85"/>`,
   "bunter-teller": `<circle class="r" cx="21" cy="26" r="7"/><path class="gr" d="M18.5 19.5q2.5-2.6 5 0-2.5 1.3-5 0z"/><circle class="gr" cx="28.5" cy="26.5" r="5"/><circle class="gr" cx="38" cy="26" r="5"/><circle class="gr" cx="33" cy="21.5" r="6"/><path class="o" d="M41 33l9-21 3.6 1.8z"/><path class="gr" d="M50.6 12.6l1-5.6 1.8 4.6 3.6-2.8-2 5z"/><circle class="g" cx="45.5" cy="29.5" r="3.2"/><path class="f" d="M9 32h46a23 20 0 0 1-46 0z"/><rect class="d" x="7" y="30" width="50" height="4.5" rx="2.25"/><path class="lw" d="M16 40q4 6 12 8" opacity=".55"/>`,
-  erkaeltung: `<rect class="f" x="10" y="35" width="34" height="19" rx="8"/><rect class="m" x="15" y="39" width="17" height="4" rx="2"/><circle class="w" cx="40" cy="25" r="8"/><circle class="lm" cx="40" cy="25" r="8"/><circle class="w" cx="26" cy="22" r="5"/><circle class="lm" cx="26" cy="22" r="5"/><circle class="w" cx="51" cy="41" r="4.5"/><circle class="lm" cx="51" cy="41" r="4.5"/><circle class="w" cx="35" cy="9.5" r="3"/><circle class="lm" cx="35" cy="9.5" r="3"/><path class="lf" d="M35.5 22a5 5 0 0 1 4-2.5M23.5 20.5a3 3 0 0 1 2.5-1.5"/>`,
+  "herbst-winter": `<rect class="f" x="10" y="35" width="34" height="19" rx="8"/><rect class="m" x="15" y="39" width="17" height="4" rx="2"/><circle class="w" cx="40" cy="25" r="8"/><circle class="lm" cx="40" cy="25" r="8"/><circle class="w" cx="26" cy="22" r="5"/><circle class="lm" cx="26" cy="22" r="5"/><circle class="w" cx="51" cy="41" r="4.5"/><circle class="lm" cx="51" cy="41" r="4.5"/><circle class="w" cx="35" cy="9.5" r="3"/><circle class="lm" cx="35" cy="9.5" r="3"/><path class="lf" d="M35.5 22a5 5 0 0 1 4-2.5M23.5 20.5a3 3 0 0 1 2.5-1.5"/>`,
   toilette: `<path class="w" d="M10 17h22l-2.6 36H12.6z"/><path class="m" d="M11.3 29h19.4l-1.9 23.5H13.2z"/><path class="lm" d="M10 17h22l-2.6 36H12.6z"/><path class="lw" d="M16 33v14" opacity=".8"/><path class="r" d="M45 28c-3.6-2.8-11-1.6-11 6.5 0 8.6 5.6 16.5 11 14.6 5.4 1.9 11-6 11-14.6 0-8.1-7.4-9.3-11-6.5z"/><path class="l" d="M45 28c0-3.4 1-5.6 3-7"/><path class="gr" d="M46.5 22.5c2.6-3.6 6.4-4.2 9-2.8-2 3.6-5.8 4.6-9 2.8z"/><path class="lw" d="M39 34c0-2.4 1.2-4 3-4.6" opacity=".7"/>`,
   "bauch-wohl": `<path class="lf" d="M18 11c-2-2.4 2-3.6 0-6.5M46 11c-2-2.4 2-3.6 0-6.5"/><rect class="d" x="26.5" y="7" width="11" height="10" rx="2.5"/><rect class="f" x="13" y="15" width="38" height="42" rx="13"/><path class="lm" d="M19 24h26M19 50h26"/><path class="w" d="M32 47c-7.5-4.8-10.5-8.8-10.5-12.6a5.2 5.2 0 0 1 10.5-1.7 5.2 5.2 0 0 1 10.5 1.7c0 3.8-3 7.8-10.5 12.6z"/>`,
   einnahme: `<rect class="w" x="7" y="11" width="28" height="27" rx="6"/><path class="m" d="M7 17a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v3H7z"/><rect class="lm" x="7" y="11" width="28" height="27" rx="6"/><path class="l" d="M14 7.5v6M28 7.5v6"/><path class="lf" d="M14 28.5l4.5 4.5 8.5-9"/><path class="w" d="M31 25h25l-3.5 31H34.5z"/><path class="f" d="M32.5 38h22l-2 18h-18z"/><path class="l" d="M31 25h25l-3.5 31H34.5z"/><path class="l" d="M47.5 31h4M47.5 37h4"/>`,
@@ -4011,6 +4152,16 @@ function reichtBis(b, po, k) {
   const tage = Math.floor(flaschen * PRODUKTE[k].ml / tag);
   return `<span class="reicht">${esc(PRODUKTE[k].name)} reicht bis etwa ${datumKurz(plusTage(start, tage))} (${wer.map(x => esc(x.n || "dein Kind")).join(" und ")}, laut euren Angaben)</span>`;
 }
+/* Tipp 2er-Pack bei einer einzelnen Flasche: wenn der Saft schon in einer früheren Bestellung war oder eine Flasche laut euren 4 Wochen
+   keine 4 Wochen reicht (Katja Sulzbach im Call: „wenn man merkt, die Leute bestellen zum zweiten Mal oder haben nur kurze Reichweite“) */
+function mehrpackBestellung(b, po, k) {
+  const { a, v } = postenInfo(po);
+  if (a.typ !== "produkt" || !v || v.flaschen !== 1 || !packung(k, 2)) return "";
+  const vorher = BESTELLUNGEN.some(x => x.bestellt < b.bestellt && x.posten.some(y => saefteIn(y.produkt).includes(k)));
+  const n = !vorher && PLAN ? nachschubVon(PLAN).find(x => x.k === k) : null;
+  if (!vorher && !(n && n.tage < KURZE_REICHWEITE)) return "";
+  return `<span class="mehrpack"><b>Tipp:</b> ${vorher ? `${esc(PRODUKTE[k].name)} hast du schon einmal bestellt.` : `Bei euch reicht eine Flasche etwa ${n.tage} Tage.`} ${esc(mehrpackSatz(k, 0))} <button type="button" class="inline-link" data-nachbestellen="${k}" data-flaschen="2">2er-Pack in die Auswahl</button></span>`;
+}
 function bestellAnmeldung(ziel) {
   anmeldenBauen(ziel, KONTO
     ? { titel: "Bestätige einmal deine E-Mail", text: "Damit nur du deine Bestellungen siehst, bekommst du einmal einen Code per Mail. Danach bleibst du angemeldet.", mail: KONTO.mail, fertig: bestellungenZeigen }
@@ -4031,8 +4182,8 @@ function bestellungenZeigen() {
     return;
   }
   const zeile = (b, po) => {
-    const { a, v } = postenInfo(po), saefte = saefteIn(po.produkt);
-    return `<li><span class="mini"><img src="${BILD(a.bild)}" alt=""></span><span><b>${esc(a.name)}</b><small>${esc(v ? v.titel : "")}${po.menge > 1 ? `, Menge ${po.menge}` : ""}</small>${saefte.map(k => reichtBis(b, po, k)).join("")}</span><span>${saefte.map(k => `<a class="knopf klein hell" href="${esc(guideLink(k))}">${saefte.length > 1 ? `Zu ${esc(PRODUKTE[k].name)}` : "Zum Guide"}</a>`).join(" ")}</span></li>`;
+    const { a, v } = postenInfo(po), saefte = saefteIn(po.produkt), s = setVon(po.produkt);
+    return `<li><span class="mini"><img src="${BILD(a.bild)}" alt=""></span><span><b>${esc(a.name)}</b><small>${esc(v ? v.titel : "")}${po.menge > 1 ? `, Menge ${po.menge}` : ""}</small>${saefte.map(k => reichtBis(b, po, k) + mehrpackBestellung(b, po, k)).join("")}${s && s.routine ? `<span class="set-routine-kurz"><b>So gebt ihr es:</b> ${esc(routineKurz(s))}</span>` : ""}</span><span>${saefte.map(k => `<a class="knopf klein hell" href="${esc(guideLink(k))}">${saefte.length > 1 ? `Zu ${esc(PRODUKTE[k].name)}` : "Zum Guide"}</a>`).join(" ")}</span></li>`;
   };
   const satz = b => (!b.sendung ? "Sobald das Paket unterwegs ist, kommt eine E-Mail mit der Sendungsnummer." : b.sendung.zugestellt ? `Mit ${esc(b.versand)} zugestellt ${amTag(b.sendung.zugestellt)}.` : `Mit ${esc(b.versand)} versendet ${amTag(b.sendung.versendet)}.`);
   const karte = b => `<li class="bestellung"><div class="bestell-oben"><p class="bestell-datum"><b>Bestellung ${esc(b.name)}</b><small>${tageBis(b.bestellt) === 0 ? "heute bestellt" : `bestellt am ${datumMitJahr(b.bestellt)}`}</small></p>${bestellMarke(b)}</div><p class="bestell-stand">${satz(b)}</p><ul class="bestell-posten">${b.posten.map(po => zeile(b, po)).join("")}</ul><div class="bestell-fuss"><span>Gesamt <b class="zahl">${euro(bestellBetrag(b).gesamt)}</b></span><a class="knopf klein${standVon(b) === "unterwegs" ? "" : " hell"}" href="#${bestellId(b)}">${standVon(b) === "unterwegs" ? "Sendung verfolgen" : "Bestellung ansehen"}</a></div></li>`;
@@ -4058,7 +4209,7 @@ function bestellungZeigen(ansicht) {
   const aktuell = s && tageBis(s.versendet) > -30;
   const info = !s ? `<p class="sendung-info">Versand mit <b>${esc(b.versand)}</b>. ${esc(v.text || "")}</p>`
     : `<p class="sendung-info">${esc(b.versand)}, Sendungsnummer <b class="zahl">${esc(s.nummer)}</b>.</p>${aktuell && v.verfolgen ? `<div class="knopf-reihe"><a class="knopf" href="${esc(v.verfolgen + s.nummer)}" target="_blank" rel="noopener">Sendung bei ${esc(b.versand)} verfolgen${ikon("i-extern")}</a></div>` : ""}`;
-  const posten = betrag.zeilen.map(({ po, a, v: va, summe, saefte }) => `<li><span class="mini"><img src="${BILD(a.bild)}" alt=""></span><span><b>${esc(a.name)}</b><small>${esc(va ? va.titel : "")}, Menge ${po.menge}</small>${saefte.map(k => reichtBis(b, po, k)).join("")}${saefte.map(k => `<a class="text-link" href="${esc(guideLink(k))}">${saefte.length > 1 ? `Zu ${esc(PRODUKTE[k].name)}` : "Zum Guide"}${ikon("i-weiter")}</a>`).join(" ")}</span><span class="zahl">${euro(summe)}</span></li>`).join("");
+  const posten = betrag.zeilen.map(({ po, a, v: va, summe, saefte }) => `<li><span class="mini"><img src="${BILD(a.bild)}" alt=""></span><span><b>${esc(a.name)}</b><small>${esc(va ? va.titel : "")}, Menge ${po.menge}</small>${saefte.map(k => reichtBis(b, po, k) + mehrpackBestellung(b, po, k)).join("")}${saefte.map(k => `<a class="text-link" href="${esc(guideLink(k))}">${saefte.length > 1 ? `Zu ${esc(PRODUKTE[k].name)}` : "Zum Guide"}${ikon("i-weiter")}</a>`).join(" ")}</span><span class="zahl">${euro(summe)}</span></li>`).join("");
   const summe = `<dl class="bestell-summe"><div><dt>Zwischensumme</dt><dd class="zahl">${euro(betrag.zwischen)}</dd></div><div><dt>Versand mit ${esc(b.versand)}</dt><dd class="zahl">${betrag.versand ? euro(betrag.versand) : "kostenlos"}</dd></div><div class="gesamt"><dt>Gesamt</dt><dd class="zahl">${euro(betrag.gesamt)}</dd></div></dl>`;
   const nochmal = kassenLink(betrag.zeilen.filter(z => z.v).map(z => ({ id: z.v.id, menge: z.po.menge })), "bestellung-nochmal");
   const mailTo = (betreff, text) => `mailto:${kontakt}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(text)}`;
@@ -4070,6 +4221,7 @@ function bestellungZeigen(ansicht) {
   ansicht.innerHTML = `${zurueck}<header class="bd-kopf"><div><h1 id="${id}-titel">Bestellung ${esc(b.name)}</h1><p>${tageBis(b.bestellt) === 0 ? "Heute bestellt" : `Bestellt am ${datumMitJahr(b.bestellt)}`}</p></div>${bestellMarke(b)}</header>
     <section class="block" aria-labelledby="${id}-sendung"><h2 id="${id}-sendung">Sendung</h2><ol class="sendung-schritte">${schritte.map(schritt).join("")}</ol>${info}</section>
     <section class="block" aria-labelledby="${id}-artikel"><h2 id="${id}-artikel">${b.posten.length > 1 ? "Deine Artikel" : "Dein Artikel"}</h2><ul class="bestell-posten">${posten}</ul>${summe}${PLAN ? "" : `<p class="hinweis">${ikon("i-info")}<span>Wie lange deine Säfte reichen, siehst du hier, sobald ihr <a href="#eure-4-wochen">eure 4 Wochen mit HERBY</a> gestartet habt.</span></p>`}<div class="knopf-reihe"><a class="knopf hell kauf-zweit" href="${esc(nochmal)}">Nochmal bestellen</a></div></section>
+    ${b.posten.map(po => setVon(po.produkt)).filter(s => s && s.routine).map((s, i) => `<section class="block" aria-labelledby="${id}-routine-${i}"><h2 id="${id}-routine-${i}">So gebt ihr das ${esc(s.name)}</h2>${routineHtml(s)}</section>`).join("")}
     <section class="block" aria-labelledby="${id}-rueckgabe"><h2 id="${id}-rueckgabe">Rückgabe</h2><p class="block-text">${esc(ALLGEMEIN.rueckgabe || "")}</p></section>
     <section class="block" aria-labelledby="${id}-hilfe"><h2 id="${id}-hilfe">Hilfe zu dieser Bestellung</h2><div class="hilfe-liste">${hilfe.join("")}</div></section>
     <p class="demo-notiz">Test-Hub: Beispiel-Bestellung. Im Shop kommen Nummer, Artikel, Beträge, Versandstatus, Sendungsnummer und Link aus Shopify.</p>`;
@@ -4100,7 +4252,7 @@ const planCode = plan => b64url(JSON.stringify(plan));
 /* Die KI-Sätze prüft der Hub-Server; der Link kann aber von Hand verändert sein, deshalb hier noch einmal Länge und die verbotenen Wörter
    (wie kunden/herby-family/chat/plan.js). Was nicht passt, fällt weg, dann steht der feste Text */
 const KI_GRENZEN = { verstanden: 320, warum: 220, heute: 160, fuerDich: 260 };
-const KI_VERBOTEN = /\bwirk(?!lich)|\bheil|hilft gegen|linder|behand|therap|diagnos|medikament|arznei|tablette|garant|perfekt|beruhig|\bstärk(?!e\b)|gestärkt|verbesser|\babo|\badhs\b|\d\s*(ml|mg|µg|g)\b|[<>]/i;
+const KI_VERBOTEN = /\bwirk(?!lich)|\bheil|hilft gegen|linder|behand|therap|diagnos|medikament|arznei|tablette|garant|perfekt|beruhig|\bstärk(?!e\b)|gestärkt|verbesser|\babo|\badhs\b|erkält|grippe|infekt|krankheit|\d\s*(ml|mg|µg|g)\b|[<>]/i;
 const kiText = (s, max) => { if (typeof s !== "string") return null; const t = s.replace(/\s+/g, " ").trim(); return t && t.length <= max && !KI_VERBOTEN.test(t) ? t : null; };
 function kiLesen(ki, n) {
   if (!ki || typeof ki !== "object") return null;
@@ -4195,12 +4347,15 @@ function saftSchritt(k, n) {
   const w = PRODUKTE[k].dauer && PRODUKTE[k].dauer.wochen;
   return w && w.length ? w[Math.min(w.length - 1, (SAFT_WOCHE[k] || SAFT_WOCHE.standard)[n])] : null;
 }
-/* Je Saft im Haus: was alle Kinder zusammen am Tag brauchen, und wann eine gemeinsame Flasche leer ist [Annahme: eine Flasche je Saft] */
+/* Je Saft im Haus: was alle Kinder zusammen am Tag brauchen, wie viele Tage eine gemeinsame Flasche reicht und wann sie leer ist
+   [Annahme: eine Flasche je Saft] */
 function nachschubVon(plan) {
   const start = datumAusIso(plan.d);
   return PRODUKT_FOLGE.filter(k => plan.k.some(x => x.h.includes(k))).map(k => {
     const tag = plan.k.filter(x => x.h.includes(k)).reduce((s, x) => { const dz = dosis(k, x.g, x.a); return s + (dz.zuJung ? 0 : dz.ml * dz.mal[1]); }, 0);
-    return tag ? { k, tag, leer: plusTage(start, Math.floor(PRODUKTE[k].ml / tag)) } : null;
+    if (!tag) return null;
+    const tage = Math.floor(PRODUKTE[k].ml / tag);
+    return { k, tag, tage, leer: plusTage(start, tage) };
   }).filter(Boolean);
 }
 
@@ -4219,11 +4374,17 @@ function klaviyoEreignis(name, email, eigenschaften, profil, fertig) {
   }
   fertig("");
 }
-/* Einwilligung [prüfen: Text und Datenschutzerklärung bei HERBY] */
+/* Einwilligungen [prüfen: Text und Datenschutzerklärung bei HERBY]. Seit 14.12. zwei Häkchen (Nina Braun im Call: „in dem Moment, wo wir
+   jetzt Name und Gewicht haben. Vom Kind brauchen wir eine erweiterte Datenschutzabfrage nach Artikel 9“): die Mails (EINWILLIGUNG_TEXT)
+   und, getrennt davon, die ausdrückliche Einwilligung für die Angaben zum Kind und zur Mama (EINWILLIGUNG_GESUNDHEIT). Ohne das zweite
+   Häkchen bleibt alles im Browser: keine KI, keine Daten an Klaviyo */
 const EINWILLIGUNG_TEXT = "Ja, HERBY darf mir die Ideen für unsere 4 Wochen und passende Tipps per E-Mail schicken. Abmelden geht jederzeit.";
+const EINWILLIGUNG_GESUNDHEIT = "Ich willige ausdrücklich ein, dass HERBY Family die Angaben zu meinem Kind und zu mir (zum Beispiel Alter, Gewicht, Thema und Antworten) für unsere 4 Wochen und passende Tipps verarbeitet. Das können Gesundheitsdaten sein (Art. 9 Abs. 2 lit. a DSGVO). Für die persönlichen Sätze gehen die Antworten ohne Namen an einen KI-Dienst. Widerruf jederzeit.";
 /* Name des Ereignisses in Klaviyo (bis 12.12. „Familien-Plan erstellt“) */
 const PLAN_EREIGNIS = "4 Wochen mit HERBY gestartet";
-const einwilligungHtml = () => `<label class="einwilligung"><input type="checkbox" name="einwilligung"><span>${esc(EINWILLIGUNG_TEXT)} Mehr dazu in der <a href="${esc(ALLGEMEIN.rechtliches?.datenschutz || SHOP)}" target="_blank" rel="noopener">Datenschutzerklärung von HERBY</a>.</span></label>`;
+const datenschutzLink = () => `Mehr dazu in der <a href="${esc(ALLGEMEIN.rechtliches?.datenschutz || SHOP)}" target="_blank" rel="noopener">Datenschutzerklärung von HERBY</a>.`;
+const einwilligungHtml = () => `<label class="einwilligung"><input type="checkbox" name="einwilligung"><span>${esc(EINWILLIGUNG_TEXT)}</span></label>
+  <label class="einwilligung"><input type="checkbox" name="gesundheit"><span>${esc(EINWILLIGUNG_GESUNDHEIT)} ${datenschutzLink()}</span></label>`;
 function klaviyoDaten(plan, mail) {
   const url = planUrl(plan), nach = nachschubVon(plan), k = hauptSaft(plan);
   const kinder = plan.k.map(x => { const nf = NACHFRAGEN[x.t]; return { vorname: x.n || null, alter: x.a, saefte: x.h.map(j => PRODUKTE[j].name), thema: themaVon(x.t).titel, nachfragen: nf && x.n1 ? [nf[0].optionen[x.n1], ...x.n2.map(c => nf[1].optionen[c])] : [] }; });
@@ -4236,7 +4397,8 @@ function klaviyoDaten(plan, mail) {
     herby_hub_empfehlungen: ea ? [ea.name] : [],
     herby_hub_leer_am: Object.fromEntries(nach.map(n => [PRODUKTE[n.k].name, isoTag(n.leer)])),
     herby_hub_plan_url: url,
-    herby_hub_einwilligung: mail ? { erteilt: true, am: new Date().toISOString(), text: EINWILLIGUNG_TEXT } : null
+    herby_hub_einwilligung: mail ? { erteilt: true, am: new Date().toISOString(), text: EINWILLIGUNG_TEXT } : null,
+    herby_hub_einwilligung_gesundheit: mail ? { erteilt: true, am: new Date().toISOString(), text: EINWILLIGUNG_GESUNDHEIT } : null
   };
   /* Die Mails mit allen Bausteinen (mailPlan): Klaviyo setzt sie nur noch zusammen. Die KI-Sätze stecken darin, die Freitexte nie */
   const ereignis = {
@@ -4246,7 +4408,7 @@ function klaviyoDaten(plan, mail) {
     kinder: plan.k.map((x, i) => ({ ...kinder[i], ml_pro_tag: Object.fromEntries(x.h.map(j => { const dz = dosis(j, x.g, x.a); return [PRODUKTE[j].name, dz.zuJung ? null : dz.ml * dz.mal[0]]; })) })),
     ki_saetze: !!plan.ki,
     naechstes_produkt: ea ? { name: ea.name, anlass: e.anlass, grund: e.grund, rabatt_prozent: PLAN_RABATT.prozent, rabatt_code: PLAN_RABATT.code, url: rabattLink(ea, "mail-empfehlung") } : null,
-    nachschub: nach.map(n => ({ saft: PRODUKTE[n.k].name, leer_am: isoTag(n.leer), bestell_link: kassenLink([{ id: PRODUKTE[n.k].varianten[0].id, menge: 1 }], `nachschub-${n.k}`, true) })),
+    nachschub: nach.map(n => ({ saft: PRODUKTE[n.k].name, leer_am: isoTag(n.leer), reicht_tage: n.tage, bestell_link: kassenLink([{ id: PRODUKTE[n.k].varianten[0].id, menge: 1 }], `nachschub-${n.k}`, true), zweierpack_link: packung(n.k, 2) ? kassenLink([{ id: packung(n.k, 2).id, menge: 1 }], `nachschub-2er-${n.k}`, true) : null })),
     mails: mailPlan(plan).map(m => ({ tag: m.tag, datum: isoTag(m.datum), betreff: m.betreff, vorschau: m.vorschau, bloecke: m.bloecke }))
   };
   return { profil, ereignis };
@@ -4483,7 +4645,7 @@ function umfrageHtml() {
       <p class="fehler" role="alert" data-fehler></p>
       <div class="umfrage-fuss"><button type="button" class="text-link zurueck-link" data-zurueck hidden>${ikon("i-zurueck")}Zurück</button></div>
     </form>
-    <aside class="plan-karte" aria-label="Eure Antworten"><p class="plan-karte-titel">Eure Angaben</p><div data-pk></div></aside>
+    <aside class="plan-karte" aria-label="Eure Antworten"><p class="plan-karte-titel">Eure Angaben</p><div data-pk></div><p class="pk-hinweis">${ikon("i-schild")}<span>Bleibt in deinem Browser. Erst mit deiner Einwilligung am Ende geht etwas an HERBY.</span></p></aside>
   </div>`;
 }
 function umfrageBauen(feld) {
@@ -4582,8 +4744,8 @@ function umfrageBauen(feld) {
       ${KONTO ? `<p class="los-an">${ikon("i-haken")}<span>Du bist angemeldet als <b>${esc(KONTO.mail)}</b>.</span></p>` : `<label class="los-feld"><span>Deine E-Mail für eure 4 Wochen</span><input type="email" name="losmail" autocomplete="email" placeholder="deine@email.de"></label>`}
       ${einwilligungHtml()}
       <button type="submit" class="knopf kauf los-knopf">4 Wochen starten</button>
-      <p class="los-klein"><button type="button" class="inline-link" data-ohne-mail>Nur ansehen, ohne E-Mail</button></p>
-      <p class="demo-notiz">Test-Hub: Es geht nichts raus. Im Shop gehen eure Angaben und die Einwilligung mit diesem Knopf an HERBYs Klaviyo, danach zeigt die Klaviyo-Vorschau, was genau gesendet würde.</p>`;
+      <p class="los-klein"><button type="button" class="inline-link" data-ohne-mail>Nur ansehen, ohne E-Mail</button><small>Ohne das zweite Häkchen bleibt alles in deinem Browser, dann ohne persönliche Sätze.</small></p>
+      <p class="demo-notiz">Test-Hub: Es geht nichts raus. Im Shop gehen eure Angaben und beide Einwilligungen mit diesem Knopf an HERBYs Klaviyo, danach zeigt die Klaviyo-Vorschau, was genau gesendet würde.</p>`;
     los.hidden = false;
     kartePlan();
     (KONTO ? $("[name=einwilligung]", los) : form.losmail).focus({ preventScroll: true });
@@ -4607,12 +4769,14 @@ function umfrageBauen(feld) {
   const textWeiter = () => { kind().text = form.freitext.value.slice(0, TEXT_MAX); weiter(); };
   const nameWeiter = () => { kind().n = nameSauber(form.vorname.value); weiter(); };
   const mamaWeiter = () => { mamaText = form.mamatext.value.slice(0, MAMA_TEXT_MAX); losZeigen(); };
-  const planErstellen = mail => {
+  const planErstellen = (mail, gesundheit) => {
     const plan = { v: 2, d: isoTag(heute()), mama, ki: null, k: kinder.map(x => ({ n: x.n, a: x.a, g: x.g, t: x.t, f: FISCH_THEMEN.includes(x.t) ? x.f : null, h: x.h, n1: x.n1, n2: x.n2 })) };
-    /* An den Hub-Server: nur Saft, Alter, Thema, Kürzel und die Freitexte, kein Name, kein Gewicht, keine E-Mail */
-    const anfrage = { saft: bestellt[0], kinder: kinder.map(x => ({ alter: x.a, thema: x.t, n1: x.n1, n2: x.n2, fisch: FISCH_THEMEN.includes(x.t) ? x.f : null, ...(x.text.trim() ? { text: x.text.trim() } : {}) })), mama, ...(mamaText.trim() ? { mamaText: mamaText.trim() } : {}) };
-    const ki = bestellt.length ? kiHolen(anfrage) : Promise.resolve(null);
-    const punkte = [`Menge für ${namenListe(kinder.map(kindName))} ausrechnen`, "Drei Schritte für heute aussuchen", "Woche für Woche zusammenstellen", "Etwas nur für dich heraussuchen", ...(kiMoeglich() && bestellt.length ? ["Ein paar persönliche Sätze schreiben"] : [])];
+    /* An den Hub-Server nur mit der Einwilligung nach Art. 9: Saft, Alter, Thema, Kürzel und die Freitexte, kein Name, kein Gewicht,
+       keine E-Mail. Der Server prüft die Einwilligung noch einmal */
+    const anfrage = { einwilligung: true, saft: bestellt[0], kinder: kinder.map(x => ({ alter: x.a, thema: x.t, n1: x.n1, n2: x.n2, fisch: FISCH_THEMEN.includes(x.t) ? x.f : null, ...(x.text.trim() ? { text: x.text.trim() } : {}) })), mama, ...(mamaText.trim() ? { mamaText: mamaText.trim() } : {}) };
+    const mitKi = gesundheit && bestellt.length > 0 && kiMoeglich();
+    const ki = mitKi ? kiHolen(anfrage) : Promise.resolve(null);
+    const punkte = [`Menge für ${namenListe(kinder.map(kindName))} ausrechnen`, "Drei Schritte für heute aussuchen", "Woche für Woche zusammenstellen", "Etwas nur für dich heraussuchen", ...(mitKi ? ["Ein paar persönliche Sätze schreiben"] : [])];
     $$("[data-frage]", form).forEach(f => { f.hidden = true; });
     $("[data-los]", form).hidden = true;
     $("[data-zurueck]", form).hidden = true;
@@ -4641,11 +4805,13 @@ function umfrageBauen(feld) {
     stufe();
   };
   const losStarten = ohneMail => {
-    if (ohneMail) { planErstellen(null); return; }
+    const gesundheit = form.gesundheit.checked;
+    if (ohneMail) { planErstellen(null, gesundheit); return; }
     const mail = KONTO ? KONTO.mail : form.losmail.value.trim();
     if (!MAIL_MUSTER.test(mail)) { fehler.textContent = "Bitte gib eine gültige E-Mail-Adresse ein."; form.losmail.focus(); return; }
     if (!form.einwilligung.checked) { fehler.textContent = "Setz bitte das Häkchen, damit HERBY dir die Ideen schicken darf. Ohne E-Mail geht „Nur ansehen“."; form.einwilligung.focus(); return; }
-    planErstellen(mail);
+    if (!gesundheit) { fehler.textContent = "Setz bitte auch das zweite Häkchen. Ohne diese Einwilligung darf HERBY die Angaben zu deinem Kind nicht nutzen. Ohne E-Mail geht „Nur ansehen“."; form.gesundheit.focus(); return; }
+    planErstellen(mail, true);
   };
   /* Thema von der Startseite oder aus dem Band im Überblick: beim ersten Kind vorgewählt, die Umfrage beginnt bei Frage 1 */
   feld._themaWaehlen = t => { themaVor = t; neuStart(); frageZeigen("alter", false); };
@@ -4774,10 +4940,14 @@ function kalenderwoche(d) {
   return Math.ceil(((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 86400000 + 1) / 7);
 }
 const extraArt = (k, c) => (c.zutaten ? "Rezept" : k === "chilly-milly" ? "Ritual" : "Idee");
+/* In der Saison (Plätzchen im Advent, Hasen zu Ostern) ist jede ungerade Kalenderwoche eine Saisonkarte dran, dazwischen die anderen,
+   damit die 4 Wochen nicht viermal dasselbe zeigen (Niklas im Call: „dass hier so Plätzchen z. B. ganz oben stehen sollten“) */
 function extraDerWoche(k, datum) {
-  const e = k && EXTRAS[k], karten = e ? e.karten.filter(c => k !== "mahlzeit" || (c.zutaten && c.bild)) : [];
+  const karten = k && EXTRAS[k] ? extraKarten(k, datum).filter(c => k !== "mahlzeit" || (c.zutaten && (c.bild || c.zeichnung))) : [];
   if (!karten.length) return null;
-  const karte = karten[kalenderwoche(datum) % karten.length];
+  const kw = kalenderwoche(datum), saison = karten.filter(c => c.monate), rest = karten.filter(c => !c.monate);
+  const liste = saison.length && (kw % 2 || !rest.length) ? saison : rest;
+  const karte = liste[Math.floor(kw / (saison.length ? 2 : 1)) % liste.length];
   return { k, karte, art: extraArt(k, karte) };
 }
 
@@ -4850,7 +5020,7 @@ function erinnerungTeil(plan, nr) {
   return fpTeil(nr, "fp-erinnerung", "Jeden Tag erinnert", `So viel ${esc(saftNamen(plan))} ${plan.k.length > 1 ? "bekommen" : "bekommt"} ${esc(namenListe(plan.k.map(kindName)))} und wann. Stell die Uhrzeit ein, dann erinnert dich dein Kalender jeden Tag.`, `<div class="fp-erinnern">${planErinnerungHtml(plan)}</div>`);
 }
 /* Kleine Karte für das Extra der Woche, öffnet die Karte im Kapitel „Extra“ des Guides */
-const extraMiniHtml = x => `<a class="zp-extra" href="#${x.k}-extra-${x.karte.id}">${x.karte.bild ? `<img src="${BILD(x.karte.bild)}" alt="" width="120" height="120" loading="lazy">` : `<span class="zp-extra-ikon">${ikon(x.karte.zutaten ? "i-teller" : "i-herz")}</span>`}<span><small>${x.art} der Woche</small><b>${esc(x.karte.titel)}</b><span>${esc(x.karte.zeit || `${x.karte.schritte.length} Schritte`)}</span></span>${ikon("i-weiter")}</a>`;
+const extraMiniHtml = x => `<a class="zp-extra" href="#${x.k}-extra-${x.karte.id}">${x.karte.bild ? `<img src="${BILD(x.karte.bild)}" alt="" width="120" height="120" loading="lazy">` : x.karte.zeichnung ? `<span class="zp-extra-ikon ex-zeichnung">${zeichnungHtml(x.karte)}</span>` : `<span class="zp-extra-ikon">${ikon(x.karte.zutaten ? "i-teller" : "i-herz")}</span>`}<span><small>${x.art} der Woche</small><b>${esc(x.karte.titel)}</b><span>${esc(x.karte.zeit || `${x.karte.schritte.length} Schritte`)}</span></span>${ikon("i-weiter")}</a>`;
 /* Woche für Woche als Zeitstrahl: je Woche ein Ziel mit 3 Aufgaben zum Abhaken (gespeichert wird nichts), was mit dem Saft dran ist
    (saftSchritt), das Extra der Woche und, falls die Flasche in dieser Woche leer wird, der Weg zum Nachbestellen. Woche 2 bis 4 kommen
    auch als Mail */
@@ -4900,7 +5070,8 @@ function mamaTeil(plan, nr) {
 function empfehlungTeil(plan, nr) {
   const e = planEmpfehlung(plan), nach = nachschubVon(plan);
   if (!e && !nach.length) return "";
-  const nachschub = nach.map(n => `<p class="fp-nachschub">${ikon("i-paket")}<span>Etwa am ${datumKurz(n.leer)} ist ${esc(PRODUKTE[n.k].name)} leer, 5 Tage vorher erinnern wir dich. <a class="inline-link" href="${esc(kassenLink([{ id: PRODUKTE[n.k].varianten[0].id, menge: 1 }], `plan-nachschub-${n.k}`))}" target="_blank" rel="noopener">Jetzt nachbestellen</a></span></p>`).join("");
+  const zweierLink = (k, inhalt) => kassenLink([{ id: packung(k, 2).id, menge: 1 }], inhalt);
+  const nachschub = nach.map(n => `<p class="fp-nachschub">${ikon("i-paket")}<span>Etwa am ${datumKurz(n.leer)} ist ${esc(PRODUKTE[n.k].name)} leer, 5 Tage vorher erinnern wir dich. <a class="inline-link" href="${esc(kassenLink([{ id: PRODUKTE[n.k].varianten[0].id, menge: 1 }], `plan-nachschub-${n.k}`))}" target="_blank" rel="noopener">Jetzt nachbestellen</a>${n.tage < KURZE_REICHWEITE && mehrpackSatz(n.k, n.tage) ? `<br><b>Tipp:</b> Bei euch reicht eine Flasche etwa ${n.tage} Tage. ${esc(mehrpackSatz(n.k, n.tage))} <a class="inline-link" href="${esc(zweierLink(n.k, `plan-nachschub-2er-${n.k}`))}" target="_blank" rel="noopener">Als 2er-Pack nachbestellen</a>` : ""}</span></p>`).join("");
   return fpTeil(nr, "fp-empfehlung", e ? `Passt als Nächstes, mit ${PLAN_RABATT.prozent}\u00a0% für dich` : "Rechtzeitig nachbestellen", e ? `Zusätzlich zu ${esc(saftNamen(plan) || "eurem Saft")}, ausgesucht nach euren Antworten. In euren 4 Wochen bekommst du ${PLAN_RABATT.prozent}\u00a0%, der Code ${esc(PLAN_RABATT.code)} steht im Link zur Kasse schon drin.` : "", `${e ? `<div class="empfehlungen" data-fp-empfehlung></div>` : ""}${nachschub}`);
 }
 /* Euer Fahrplan (Niklas am 12.12. abends: „es wäre super wenn wir es hinbekommen dass es noch mehr wie ein konzept aussieht für 4
@@ -4909,6 +5080,13 @@ function empfehlungTeil(plan, nr) {
    Erinnerung und heute als Tag von 28, unten die Mails nach den 4 Wochen. Am Handy zum Wischen. Die Namen der Wochen sind von HPM [prüfen] */
 const PHASEN = ["Ankommen", "Dranbleiben", "Vertiefen", "Festigen"];
 const planTag = plan => Math.round((heute() - datumAusIso(plan.d)) / 86400000) + 1;
+/* Ein Satz zum Stand, für das Band oben im Überblick */
+function planStandSatz(plan) {
+  const tag = planTag(plan);
+  if (tag > 28) return "Alle 28 Tage geschafft. In euren 4 Wochen siehst du, was ihr ausprobiert habt und was als Nächstes passt.";
+  const n = planWoche(plan), w = wocheDaten(plan, n);
+  return `Heute ist Tag ${Math.max(1, tag)} von 28, Woche ${n + 1}: ${PHASEN[n]}.${w.themen.length ? ` Ziel der Woche: ${w.themen.map(t => t.woche.titel).join(", ")}.` : ""}`;
+}
 function fahrplanHtml(plan) {
   const start = datumAusIso(plan.d), jetzt = planWoche(plan), tag = planTag(plan), mails = mailPlan(plan), mehrere = themenGruppen(plan).length > 1;
   const zustand = n => (n === jetzt ? " an" : n < jetzt ? " vorbei" : "");
@@ -5096,13 +5274,17 @@ function mailPlan(plan) {
       BAU.knopf(`Woche ${n + 1} öffnen`, teilUrl(plan, `fp-woche-${n + 1}`))
     ]);
   });
+  /* Bald leer ist der Moment der zweiten Bestellung, deshalb hier immer der Tipp mit dem 2er-Pack (Katja Sulzbach im Call) */
   nachschubVon(plan).forEach(nb => {
-    const q = PRODUKTE[nb.k];
+    const q = PRODUKTE[nb.k], kurz = nb.tage < KURZE_REICHWEITE, tipp = mehrpackSatz(nb.k, kurz ? nb.tage : 0);
     mail(Math.max(1, Math.round((nb.leer - start) / 86400000) - 5), `Bald leer: ${q.name}`, `Etwa am ${datumKurz(nb.leer)} ist die Flasche leer.`, [
       BAU.ueberschrift(`${q.name} geht bald zu Ende`),
       BAU.text(`Etwa am ${datumKurz(nb.leer)} ist die Flasche leer. Damit ihr ohne Pause dranbleiben könnt, bestell rechtzeitig nach, mit dem Knopf geht es direkt zur Kasse.`),
       BAU.bild(q.bild, q.name),
-      BAU.knopf("Jetzt nachbestellen", kassenLink([{ id: q.varianten[0].id, menge: 1 }], `mail-nachschub-${nb.k}`, true))
+      BAU.knopf("Jetzt nachbestellen", kassenLink([{ id: q.varianten[0].id, menge: 1 }], `mail-nachschub-${nb.k}`, true)),
+      tipp && BAU.ueberschrift("Tipp: im 2er-Pack günstiger"),
+      tipp && BAU.text(`${kurz ? `Bei euch reicht eine Flasche etwa ${nb.tage} Tage. ` : ""}${tipp}`),
+      tipp && BAU.liste([{ titel: "Als 2er-Pack nachbestellen", text: "", url: kassenLink([{ id: packung(nb.k, 2).id, menge: 1 }], `mail-nachschub-2er-${nb.k}`, true) }])
     ]);
   });
   const ziele = [0, 1, 2, 3].flatMap(n => themenGruppen(plan).filter(g => WOCHEN[g.t]).map(g => ({ titel: `Woche ${n + 1}`, text: WOCHEN[g.t][n].titel })));
@@ -5135,7 +5317,7 @@ function mailBlockHtml(b) {
 const mailHtml = m => `<div class="mv-kopf"><img src="${BILD("logo.png")}" alt="HERBY Family" width="1000" height="300"><span>Dein HERBY Guide</span></div>
   <h3 class="mv-headline">${esc(m.betreff)}</h3>
   <div class="mv-text"><p class="mv-copy">Hallo${kundeVorname() ? ` ${esc(kundeVorname())}` : ""},</p>${m.bloecke.map(mailBlockHtml).join("")}</div>
-  <div class="mv-fuss"><p>Du bekommst diese Mail, weil du eure 4 Wochen mit HERBY gestartet hast. <span>Abmelden</span></p><p>HERBY Family · hello@herby.family</p></div>`;
+  <div class="mv-fuss"><p>Du bekommst diese Mail, weil du eure 4 Wochen mit HERBY gestartet hast. <span>Abmelden</span></p><p>HERBY Family · hello@herby.family</p><p>${KI_BILD_HINWEIS}</p></div>`;
 let mailVorschauPlan = null;
 function mailVorschau(plan, i = 0) {
   const d = $("#mail-dialog"), mails = mailPlan(plan), m = mails[i];
@@ -5157,6 +5339,10 @@ function planHinweiseSetzen() {
     a.href = PLAN ? planLink(PLAN) : `#${a.closest(".seite").id}-plan`;
   });
   $$("[data-pt-stand]").forEach(s => { s.textContent = PLAN ? `${planTitel(PLAN)}, gestartet am ${datumMitJahr(datumAusIso(PLAN.d))}` : "Keine Diagnosen. Gespeichert wird nichts, alles steht im Link."; });
+  /* Laufen eure 4 Wochen, zeigt das Band oben im Überblick, wo ihr steht und was diese Woche dran ist */
+  $$("[data-pt-titel]").forEach(h => { h.textContent = PLAN ? "Eure 4 Wochen laufen" : "Lass dich 4 Wochen von uns begleiten"; });
+  $$("[data-pt-text]").forEach(t => { t.textContent = PLAN ? planStandSatz(PLAN) : t.dataset.standard; });
+  $$("[data-pt-themen]").forEach(t => { t.hidden = !!PLAN; });
   planLeisteSetzen();
 }
 
@@ -5445,7 +5631,7 @@ document.addEventListener("click", e => {
   if (druck) { const [art, id] = druck.dataset.drucken.split(":"); drucken(art, id, druck.dataset.k); return; }
   const nach = e.target.closest("[data-nachbestellen]");
   if (nach) {
-    const a = artikel(nach.dataset.nachbestellen), v = a.varianten[0];
+    const a = artikel(nach.dataset.nachbestellen), n = Number(nach.dataset.flaschen || 1), v = a.varianten.find(x => x.flaschen === n) || a.varianten[0];
     if (!AUSWAHL.has(v.id)) auswahlUmschalten(postenVon(a, v));
     toast(`${a.name}, ${v.titel} steht in deiner Auswahl.`);
   }
