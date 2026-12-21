@@ -287,7 +287,7 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .block > h2 + * { margin-top: 12px; }
 .block-text { margin-top: 4px; max-width: 70ch; font-size: 16px; color: var(--text-2); }
 .block > .block-text + * { margin-top: 16px; }
-.ck-bereich h2 { font-size: 23px; }
+.ck-bereich, .block[id] { scroll-margin-top: 110px; }
 .weiter { display: flex; justify-content: flex-end; }
 .weiter a { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px 0 20px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--linie); font-size: 15.5px; font-weight: 600; color: var(--petrol); transition: box-shadow .15s; }
 .weiter a:hover { box-shadow: inset 0 0 0 1.5px var(--petrol); }
@@ -1032,8 +1032,8 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
 
 /* Ratgeber: Artikel aus HERBYs Blog als Karten, jede öffnet die Kurzfassung als eigene Seite */
 .wissen { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; }
-.wissen-reihe h2 { display: flex; align-items: center; gap: 10px; font-size: 23px; }
-.wissen-reihe h2 svg { flex: none; width: 38px; height: 38px; padding: 8px; border-radius: 50%; background: var(--tuerkis-hell); color: var(--petrol); }
+.wissen-reihe h2, .ck-bereich h2 { display: flex; align-items: center; gap: 10px; font-size: 23px; }
+.wissen-reihe h2 svg, .ck-bereich h2 svg { flex: none; width: 38px; height: 38px; padding: 8px; border-radius: 50%; background: var(--tuerkis-hell); color: var(--petrol); }
 .wissen-karten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
 .wissen-karte { position: relative; display: flex; flex-direction: column; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--weiss); overflow: hidden; transition: border-color .15s; }
 .wissen-karte:hover { border-color: var(--tuerkis); }
@@ -1070,7 +1070,8 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
 .ak-tat { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 12px; font-size: 15px; font-weight: 600; color: var(--terra-tief); }
 .ak-tat svg { width: 14px; height: 14px; }
 .aktion:hover .ak-tat { text-decoration: underline; text-underline-offset: 3px; }
-/* Für euren Alltag: Checklisten zum Abhaken (nichts gespeichert), Tagebuch und Einkaufszettel zum Drucken */
+/* Checklisten für euren Alltag (seit 21.12. unten im Ratgeber, bis dahin eigenes Kapitel): Checklisten zum Abhaken (nichts gespeichert),
+   Tagebuch und Einkaufszettel zum Drucken */
 /* Checklisten seit 12.12. abends zum Aufklappen (Niklas: „können wir die checklisten auch so aufklappbar machen damit es geordneter
    aussieht? Gerne mit so passenden Icons oder Creatives pro Checkliste“): je Liste ein gezeichnetes Bild (CHECK_BILDER) in der Farbe
    der HERBY-Figur (FIGUREN), Titel und Fortschritt, Plus wie bei Fragen und Hilfe. --ck-farbe/--ck-flaeche setzt checkKarteHtml,
@@ -3483,7 +3484,7 @@ const LEBENSMITTEL = {
   omega: { titel: "Omega-3 auf dem Teller", ikon: "i-fisch", quelle: ["omega-3"], text: "Woher DHA und EPA kommen, laut HERBYs Ratgeber. ALA aus Nüssen und Samen wird nur zu etwa 5 % in DHA und EPA umgewandelt.", gruppen: [["DHA und EPA direkt", ["Lachs", "Makrele", "Hering"]], ["ALA", ["Nüsse", "Samen"]], ["Vegan, mit DHA", ["Algenöl"]]] },
   ballaststoffe: { titel: "Ballaststoffe und Trinken", ikon: "i-apfel", quelle: ["verstopfung-tipps"], text: "Ballaststoffreich essen und genug trinken, laut HERBYs Ratgeber gern schon zum Frühstück.", gruppen: [["Obst", ["Äpfel mit Schale", "Birnen", "Pflaumen"]], ["Vollkorn", ["Vollkornbrot", "Haferflocken", "Pumpernickel"]], ["Zum Dippen", ["Karotten- und Gurkenstücke mit Joghurt-Kräuter-Dip"]], ["Trinken", ["Wasser", "Ungesüßter Fenchel- oder Kamillentee", "Verdünnter Apfel- oder Pflaumensaft"]]] }
 };
-/* Je Saft die Werkzeuge unter „Für euren Alltag“; dazu bei jedem Saft „Jeden Tag mit <Saft>“ (aus den Daten des Safts) und „mama“ */
+/* Je Saft die Werkzeuge unter „Checklisten für euren Alltag“ im Ratgeber; dazu bei jedem Saft „Jeden Tag mit <Saft>“ (aus den Daten des Safts) und „mama“ */
 const WERKZEUGE = {
   "chilly-milly": { checklisten: ["abendroutine", "reize"], tagebuch: "reize", lebensmittel: null },
   "hokus-fokus": { checklisten: ["lernplatz", "schulmorgen"], tagebuch: null, lebensmittel: "omega" },
@@ -3901,10 +3902,9 @@ const KAPITEL = {
   ratgeber: ["Ratgeber", "i-buch", "wissen"],
   extra: ["Extra", "i-teller", "wissen"],
   plan: ["Eure 4 Wochen", "i-familie", "kind"],
-  alltag: ["Für euren Alltag", "i-sonne", "kind"],
   passt: ["Passt dazu", "i-einkauf", "kind"]
 };
-const SAEULEN = { anwendung: [1, "Anwendung", ["dosierung", "fragen"]], wissen: [2, "Wissen", ["inhalt", "ratgeber", "extra"]], kind: [3, "Für dein Kind", ["plan", "alltag", "passt"]] };
+const SAEULEN = { anwendung: [1, "Anwendung", ["dosierung", "fragen"]], wissen: [2, "Wissen", ["inhalt", "ratgeber", "extra"]], kind: [3, "Für dein Kind", ["plan", "passt"]] };
 const TAB_ZIEL = { start: "start", anwendung: "dosierung", wissen: "inhalt", kind: "plan" };
 const TAB_IKON = { start: "i-haus", anwendung: "i-becher", wissen: "i-blatt", kind: "i-familie" };
 /* Am Handy heißt der dritte Bereich „Eure 4 Wochen“, damit sie auch dort gleich zu sehen sind */
@@ -4065,8 +4065,12 @@ function produktSeite(k) {
     ${ALLGEMEIN.nem ? `<p class="nem-satz">${esc(ALLGEMEIN.nem)}</p>` : ""}
     ${weiterHtml(k, "ratgeber")}`;
 
-  const ratgeber = `${kopfHtml(k, "ratgeber", "Ratgeber in Kurzform", `Das Wichtigste aus HERBYs Blog, jeder Artikel in einer Minute gelesen. Den ganzen Artikel findest du auf herby.family.`)}
+  /* Ratgeber mit den Checklisten für euren Alltag (seit 21.12., Niklas: „für euren alltag bitte mit in die ratgeber integrieren, als
+     checklisten für euren alltag oder so damit das mennü nicht so überladen ist“): oben die Artikel, darunter alltagHtml */
+  const wz = werkzeugeVon(k);
+  const ratgeber = `${kopfHtml(k, "ratgeber", "Ratgeber und Checklisten", `Das Wichtigste aus HERBYs Blog, jeder Artikel in einer Minute gelesen. Passend zu ${esc(p.name)} dazu ${namenListe(["Checklisten für euren Alltag", wz.tagebuch && "ein Tagebuch zum Ausdrucken", wz.lebensmittel && "Lebensmittel-Ideen als Einkaufszettel", (ALLTAG[k] || []).length && "HERBYs Alltagstipps"].filter(Boolean))}.`)}
     <div class="wissen" data-wissen="${k}"></div>
+    ${alltagHtml(k)}
     ${weiterHtml(k, kapitelDa(k, "extra") ? "extra" : "plan")}`;
 
   const extra = EXTRAS[k] ? `${kopfHtml(k, "extra", esc(EXTRAS[k].titel), `${esc(EXTRAS[k].text)} Mit allem, was ihr braucht, Schritt für Schritt und zum Ausdrucken.`)}
@@ -4076,10 +4080,6 @@ function produktSeite(k) {
   const plan = `${kopfHtml(k, "plan", "Eure 4 Wochen mit HERBY", `Ein paar kurze Fragen je Kind und eine an dich, keine Diagnosen. Danach bekommst du Hilfe für euer Thema: drei Schritte für heute, Woche für Woche Ideen zu ${esc(p.name)}, die Menge für jedes Kind mit täglicher Erinnerung und etwas nur für dich.`)}
     <div data-plan-offen></div>
     <div data-umfrage="${k}"></div>
-    ${weiterHtml(k, "alltag")}`;
-
-  const alltag = `${kopfHtml(k, "alltag", "Für euren Alltag", `${gross(namenListe(["Checklisten zum Abhaken", werkzeugeVon(k).tagebuch && "ein Tagebuch zum Ausdrucken", werkzeugeVon(k).lebensmittel && "Lebensmittel-Ideen als Einkaufszettel", "HERBYs Alltagstipps"].filter(Boolean)))}, passend zu ${esc(p.name)}.`)}
-    ${alltagHtml(k)}
     ${weiterHtml(k, "passt")}`;
 
   const passt = `${kopfHtml(k, "passt", `Was zu ${esc(p.name)} passt`, "Empfehlungen von herby.family, jede mit einer kurzen Begründung. Leg in deine Auswahl, was du möchtest, und geh mit einem Klick zur Kasse.")}
@@ -4120,7 +4120,6 @@ function produktSeite(k) {
       ${kapitelHtml(k, "ratgeber", ratgeber)}
       ${extra ? kapitelHtml(k, "extra", extra) : ""}
       ${kapitelHtml(k, "plan", plan)}
-      ${kapitelHtml(k, "alltag", alltag)}
       ${kapitelHtml(k, "passt", passt)}
     </main>
     <nav class="tabbar" aria-label="Bereiche">${Object.entries(TAB_ZIEL).map(([s, t]) => `<a class="tab" href="#${k}-${t}" data-saeule-tab="${k}-${s}">${ikon(TAB_IKON[s])}${TAB_TEXT[s]}</a>`).join("")}</nav>
@@ -4138,7 +4137,7 @@ function boxenFuellen(k) {
 }
 
 /* ---------- Ratgeber: Artikel aus HERBYs Blog als Karten, jeder als eigene Seite #<k>-artikel-<id> (beim Start gebaut, damit Deep Links
-   gleich treffen), dazu die Alltagstipps von HERBY ---------- */
+   gleich treffen), darunter seit 21.12. die Checklisten für euren Alltag mit den Alltagstipps von HERBY (alltagHtml) ---------- */
 const artikelId = (k, id) => `${k}-artikel-${id}`;
 function lesezeit(r) {
   const text = [r.einleitung, ...(r.abschnitte || []).flatMap(([t, inhalt]) => [t, ...[].concat(inhalt)])].join(" ");
@@ -4176,9 +4175,10 @@ function wissenBauen(k) {
   feld.closest(".ansicht").after(...Object.keys(RATGEBER).map(id => artikelSeite(k, id)));
 }
 
-/* ---------- Für euren Alltag: Werkzeuge aus HERBYs Onboarding (Niklas am 11.12. abends: „bitte nehme nochmal das feedback aus dem
-   onboarding von herby family mit und baue aktionen dadurch ins tool ein/ ergänze dinge“). Checklisten zum Abhaken (hier im Guide) und
-   zum Drucken, Tagebücher und Einkaufszettel zum Drucken, HERBYs Alltagstipps. Gespeichert wird nichts ---------- */
+/* ---------- Checklisten für euren Alltag, unten im Ratgeber: Werkzeuge aus HERBYs Onboarding (Niklas am 11.12. abends: „bitte nehme
+   nochmal das feedback aus dem onboarding von herby family mit und baue aktionen dadurch ins tool ein/ ergänze dinge“). Checklisten zum
+   Abhaken (hier im Guide) und zum Drucken, Tagebücher und Einkaufszettel zum Drucken, HERBYs Alltagstipps. Gespeichert wird nichts.
+   Bis 21.12. ein eigenes Kapitel „Für euren Alltag“ unter „3 Für dein Kind“ ---------- */
 const werkzeugeVon = k => WERKZEUGE[k] || { checklisten: [], tagebuch: null, lebensmittel: null };
 /* „Jeden Tag mit <Saft>“ aus den Daten des Safts: abmessen, wann (erste Station aus „Die ersten Wochen“), Erinnerung, Aufbewahren */
 function einnahmeCheckliste(k) {
@@ -4242,10 +4242,11 @@ function checkStand(karte) {
   $("[data-ck-geschafft]", karte).hidden = !fertig;
   karte.classList.toggle("fertig", fertig);
 }
-/* Das Kapitel „Für euren Alltag“ im Guide */
+/* Die Checklisten für euren Alltag im Ratgeber. Der Abschnitt trägt die alte Adresse des Kapitels (#<k>-alltag), so führen alte Links und
+   „Alle Checklisten und Alltagstipps“ im Überblick direkt hierher */
 function alltagHtml(k) {
   const p = PRODUKTE[k], w = werkzeugeVon(k), tb = w.tagebuch && TAGEBUECHER[w.tagebuch], lm = w.lebensmittel && LEBENSMITTEL[w.lebensmittel], tipps = ALLTAG[k] || [];
-  return `<section class="ck-bereich" aria-labelledby="${k}-checks-titel"><h2 id="${k}-checks-titel">Checklisten zum Abhaken</h2><p class="block-text">Hakt zusammen ab, was bei euch schon klappt. Gespeichert wird nichts; zum Aufhängen druckst du dir die Liste als Poster aus.</p><div class="checklisten">${checklistenVon(k).map(id => checkKarteHtml(id, k)).join("")}</div></section>
+  return `<section class="ck-bereich" id="${k}-alltag" aria-labelledby="${k}-checks-titel"><h2 id="${k}-checks-titel">${ikon("i-haken")}Checklisten für euren Alltag</h2><p class="block-text">Hakt zusammen ab, was bei euch schon klappt. Gespeichert wird nichts; zum Aufhängen druckst du dir die Liste als Poster aus.</p><div class="checklisten">${checklistenVon(k).map(id => checkKarteHtml(id, k)).join("")}</div></section>
     ${tb ? `<section class="block" id="${k}-tagebuch" aria-labelledby="${k}-tb-titel"><h2 id="${k}-tb-titel">${esc(tb.titel)}</h2><p class="block-text">${esc(tb.text)}</p><p class="chips tb-spalten" aria-label="Spalten im Tagebuch"><span class="chip">Tag</span>${tb.spalten.map(s => `<span class="chip">${esc(s)}</span>`).join("")}</p><p class="tb-hinweis">${ikon("i-info")}<span>${esc(tb.hinweis)}</span></p><p class="knopf-reihe"><button type="button" class="knopf" data-drucken="tagebuch:${w.tagebuch}" data-k="${k}">${ikon("i-formular")}Tagebuch drucken</button><small class="leise">Eine Woche auf einem Blatt, A4 quer</small></p></section>` : ""}
     ${lm ? `<section class="block" id="${k}-lebensmittel" aria-labelledby="${k}-lm-titel"><h2 id="${k}-lm-titel">${esc(lm.titel)}</h2><p class="block-text">${esc(lm.text)}</p><div class="lm-gruppen">${lm.gruppen.map(([t, xs]) => `<div><h3>${esc(t)}</h3><ul class="liste-punkte">${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div><p class="knopf-reihe"><button type="button" class="knopf hell" data-drucken="lebensmittel:${w.lebensmittel}" data-k="${k}">${ikon("i-formular")}Als Einkaufszettel drucken</button></p></section>` : ""}
     ${tipps.length ? `<section class="wissen-reihe" aria-labelledby="alltag-${k}"><h2 id="alltag-${k}">${ikon("i-sonne")}Alltagstipps von HERBY</h2>${p.alltag && p.alltag[0] ? `<img class="alltag-bild" src="${BILD(p.alltag[0])}" alt="" width="1400" height="812" loading="lazy">` : ""}<div class="alltag">${tipps.map(a => `<article class="alltag-karte"><h3>${esc(a.titel)}</h3><ul class="liste-punkte">${a.punkte.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${a.quelle ? `<p class="quelle"><a href="${esc(a.quelle)}" target="_blank" rel="noopener">Quelle: herby.family</a></p>` : ""}</article>`).join("")}</div></section>` : ""}`;

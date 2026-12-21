@@ -23,10 +23,9 @@ window.ADMIN_KUNDE = {
     { name: "Richtig dosieren", anteil: .61 },
     { name: "Fragen und Hilfe", anteil: .27 },
     { name: "Was drin ist", anteil: .33 },
-    { name: "Ratgeber", anteil: .24 },
+    { name: "Ratgeber und Checklisten", anteil: .38 },
     { name: "Extra", anteil: .29 },
     { name: "Eure 4 Wochen", anteil: .43 },
-    { name: "Für euren Alltag", anteil: .26 },
     { name: "Passt dazu", anteil: .21 },
     { name: "Meine Bestellungen", anteil: .32 },
     { name: "HERBY Club", anteil: .37 }
