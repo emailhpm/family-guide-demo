@@ -1,9 +1,9 @@
 /* Admin-Dashboard für HERBY Family (seit 17.12.2026): was vom gemeinsamen Dashboard admin/index.html abweicht. Felder erklärt in
    kunden/_vorlage/admin/kunde.js. Niklas am 17.12.: „admin dashboard sollte aber für jeden hub kunden ungefähr gleiche funktion haben,
    mitt kleinen abweichungen wenn nötig“, gewählt „HiLo und HERBY jetzt“.
-   Säfte, Preise, Kapitel, Fragen aus „Eure 4 Wochen mit HERBY“ und Ratgeber wie im Test-Hub (hub/produkt-hub.html). Ohne Club, ohne
-   WhatsApp, ohne Checks; als Extra „Erinnerungen und Nachschub“. Alle Mengen und Anteile sind Beispiele [Annahme]. Das Freitextfeld
-   der Umfrage kommt nie ins Dashboard (es geht laut Hub nicht an Klaviyo) */
+   Säfte, Preise, Kapitel, Fragen aus „Eure 4 Wochen mit HERBY“ und Ratgeber wie im Test-Hub (hub/produkt-hub.html). Ohne WhatsApp,
+   ohne Checks; als Extras „Erinnerungen und Nachschub“ und seit 21.12. der HERBY Club (Upgrade wie bei HiLo, im Hub mit ?club=1). Alle
+   Mengen und Anteile sind Beispiele [Annahme]. Das Freitextfeld der Umfrage kommt nie ins Dashboard (es geht laut Hub nicht an Klaviyo) */
 window.ADMIN_KUNDE = {
   id: "herby-family",
   name: "HERBY Family",
@@ -28,7 +28,8 @@ window.ADMIN_KUNDE = {
     { name: "Eure 4 Wochen", anteil: .43 },
     { name: "Für euren Alltag", anteil: .26 },
     { name: "Passt dazu", anteil: .21 },
-    { name: "Meine Bestellungen", anteil: .32 }
+    { name: "Meine Bestellungen", anteil: .32 },
+    { name: "HERBY Club", anteil: .37 }
   ],
   einstiege: [["Mails aus Klaviyo", 44], ["Danke-Seite", 19], ["Erinnerung im Kalender", 17], ["Direkt oder Lesezeichen", 20]],
   geraete: [["Handy", 79], ["Desktop", 21]],
@@ -65,8 +66,8 @@ window.ADMIN_KUNDE = {
       ["Mahlzeit!, 150 ml", 14.95, 8, "mahlzeit"], ["Wild Child Set", 29.6, 9], ["Picky Eater Set", 27.8, 6],
       ["Happy Poop Set", 47.45, 3, "oh-la-lax"], ["Starter Set", 41.5, 4]
     ],
-    orte: [["„Passt dazu“ im Guide", 31], ["Mail „Bald leer“", 27], ["Empfehlung in „Eure 4 Wochen“", 21], ["Mails aus Klaviyo", 13], ["„Nochmal bestellen“ in Meine Bestellungen", 8]],
-    codes: [["4WOCHEN10", "10 % auf die Empfehlung aus „Eure 4 Wochen“", .19]]
+    orte: [["„Passt dazu“ im Guide", 31], ["Mail „Bald leer“", 27], ["Empfehlung in „Eure 4 Wochen“", 21], ["Mails aus Klaviyo", 13], ["„Nochmal bestellen“ in Meine Bestellungen", 8], ["HERBY Club", 7]],
+    codes: [["4WOCHEN10", "10 % auf die Empfehlung aus „Eure 4 Wochen“", .19], ["Club-Codes", "KEIM5, SPROSS10, BLUETE20, CLUB5", .34], ["Geschenk", "Self-Care-Überraschung in voller Blüte", .03]]
   },
   extras: [{
     id: "erinnerungen", titel: "Erinnerungen und Nachschub", quelle: "Aus dem Hub (Erinnerungen im Kalender, anonym gezählt) und Klaviyo (Mails „Bald leer“)",
@@ -77,6 +78,16 @@ window.ADMIN_KUNDE = {
       { label: "2er-Pack gewählt", basis: "bestellungen", faktor: 1, quote: .38, text: "Bestellungen" }
     ],
     verteilung: { titel: "Erinnerung am liebsten", basis: "plan", faktor: .74, werte: [["Morgens", 49], ["Nachmittags", 22], ["Abends", 29]] }
+  }, {
+    id: "club", titel: "HERBY Club", quelle: "Aus Shopify (Codes, die Shopify Flow beim Versand anlegt) und Klaviyo (Ereignis „Club Code“), wie beim HiLo Club",
+    kennzahlen: [
+      { label: "Mitglieder", basis: "angemeldet", faktor: 1, text: "alle angemeldeten HERBY-Familien" },
+      { label: "Codes verschickt", basis: "bestellungen", faktor: 2.4, text: "einer je versendeter Bestellung" },
+      { label: "Codes eingelöst", basis: "bestellungen", faktor: 2.4, quote: .34 },
+      { label: "E-Books geladen", basis: "aktiv", faktor: .08, text: "„Mental Load“ ab dem Sprössling" },
+      { label: "Geschenke eingelöst", basis: "bestellungen", faktor: .04, text: "Self-Care-Überraschung in voller Blüte" }
+    ],
+    stufen: { titel: "Mitglieder je Stufe", basis: "angemeldet", werte: [["Keimling", 44], ["Sprössling", 28], ["Blüte", 16], ["Danach, dauerhaft 5 %", 12]] }
   }],
   /* Ausgedachte Beispiele [Annahme], tage = vor wie vielen Tagen */
   feedback: [

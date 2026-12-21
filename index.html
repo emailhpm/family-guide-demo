@@ -29,6 +29,8 @@
   --auf-petrol: rgba(255, 255, 255, .82); --auf-petrol-leise: rgba(255, 255, 255, .6); --auf-petrol-linie: rgba(255, 255, 255, .22); --auf-petrol-flaeche: rgba(255, 255, 255, .1);
   --glas: rgba(255, 255, 255, .96); --abdunkeln: rgba(9, 85, 119, .5); --schatten: rgba(9, 85, 119, .45); --fokus-ring: rgba(77, 191, 196, .35);
   --stern: #f2a93b; --stern-leer: rgba(9, 85, 119, .18);
+  /* HERBY Club: Keimling, Sprössling, Blüte, je höher, desto dunkler im Petrol von HERBY */
+  --club-keimling: #1f7f84; --club-sproessling: #095577; --club-bluete: #05334a;
   --radius: 12px;
   --tabbar: 64px;
   --schrift: "Poppins", Arial, sans-serif;
@@ -1218,6 +1220,214 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
 .artikel-mehr { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--linie); }
 .artikel-mehr .wissen-karten { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
 
+/* ---------- HERBY Club (seit 21.12.2026, Upgrade zum Hub wie der HiLo Club, nur mit ?club=1): Karten je Stufe in Tönen aus HERBYs
+   Petrol, je höher, desto dunkler (wie beim HiLo Club nach Niklas' „sieht irgenwie eher billig aus“ zu bunten Stufen). Auf der Karte
+   statt des Höhenprofils eine Pflanze, die mit der Stufe wächst: Keimling, Sprössling, Blüte ---------- */
+.club-karte { --ck-farbe: var(--club-keimling); --ck-leise: rgba(255, 255, 255, .74); position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; max-width: 400px; aspect-ratio: 1.586; padding: 20px 22px 18px; border-radius: 16px; background: radial-gradient(130% 100% at 100% 0%, rgba(255, 255, 255, .17), transparent 58%), var(--ck-farbe); color: var(--weiss); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 24px 44px -28px rgba(4, 40, 58, .75); }
+.club-karte.sproessling { --ck-farbe: var(--club-sproessling); }
+.club-karte.bluete { --ck-farbe: var(--club-bluete); }
+/* Ein Glanz läuft einmal über die eigene Karte, wenn die Club-Seite aufgeht */
+.club-karte::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, .16) 49%, transparent 62%); transform: translateX(-115%); }
+.club-karte.glanz::after { animation: kartenglanz 1.5s ease-out .3s both; }
+@keyframes kartenglanz { to { transform: translateX(115%); } }
+.ck-marke { display: flex; align-items: center; gap: 9px; font-family: var(--schrift-titel); font-size: 16px; font-weight: 600; line-height: 1; }
+.ck-logo { width: auto; height: 26px; filter: brightness(0) invert(1); }
+.ck-club { padding-left: 9px; border-left: 1px solid rgba(255, 255, 255, .4); }
+.ck-nr { margin-left: auto; font-family: var(--schrift); font-size: 13px; font-weight: 500; color: var(--ck-leise); }
+.ck-stufe { margin-top: 12px; font-family: var(--schrift-titel); font-size: 40px; font-weight: 600; line-height: 1; }
+.ck-satz { max-width: 62%; margin-top: 6px; font-size: 14.5px; line-height: 1.3; color: var(--ck-leise); }
+.ck-pflanze { position: absolute; right: 18px; bottom: 54px; z-index: -1; width: auto; height: 58%; overflow: visible; }
+/* Die eigene Karte trägt unten Name und Wert: die Pflanze steht darüber */
+.club-karte:has(.ck-fuss) .ck-pflanze { right: 24px; bottom: 80px; height: 46%; }
+.ck-pflanze .cp-stiel { fill: none; stroke: rgba(255, 255, 255, .9); stroke-width: 3; stroke-linecap: round; }
+.ck-pflanze .cp-blatt { fill: rgba(255, 255, 255, .88); }
+.ck-pflanze .cp-erde { fill: none; stroke: rgba(255, 255, 255, .32); stroke-width: 2.5; stroke-linecap: round; }
+.ck-pflanze .cp-bluete circle { fill: rgba(255, 255, 255, .94); }
+.ck-pflanze .cp-bluete .cp-mitte { fill: var(--stern); }
+.ck-fuss { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: auto; }
+.ck-fuss b { display: block; font-size: 18px; font-weight: 600; line-height: 1.2; }
+.ck-fuss small { display: block; font-size: 13px; line-height: 1.3; color: var(--ck-leise); }
+.ck-wert { text-align: right; }
+.ck-wert b { font-size: 26px; font-variant-numeric: tabular-nums; }
+/* Farbfeld der Stufe an Bestellungen, Auswahl und Codes: eine kleine Karte im Ton der Stufe */
+.club-swatch { --sw: var(--club-keimling); flex: none; display: inline-block; width: 22px; height: 15px; border-radius: 3px; background: radial-gradient(130% 100% at 100% 0%, rgba(255, 255, 255, .28), transparent 60%), var(--sw); }
+.club-swatch.sproessling { --sw: var(--club-sproessling); }
+.club-swatch.bluete { --sw: var(--club-bluete); }
+/* In der Kopfzeile der Startseite und der Seiten ohne Seitenleiste vor „Meine Bestellungen“, mit dem Spross als Zeichen: abgemeldet
+   „HERBY Club“, angemeldet Stufe und Wert des Codes; in der Seitenleiste der Guides unter „Meine Bestellungen“ */
+.club-kopf { display: inline-flex; align-items: center; gap: 8px; height: 44px; margin-left: auto; padding: 0 16px 0 12px; border-radius: 999px; background: var(--weiss); box-shadow: 0 0 0 1px var(--linie); font-size: 15.5px; font-weight: 600; color: var(--petrol); white-space: nowrap; transition: box-shadow .15s; }
+.club-kopf:hover { box-shadow: 0 0 0 1.5px var(--petrol); }
+.club-kopf svg { width: 20px; height: 20px; color: var(--tuerkis-tief); }
+.club-kopf small { font-size: 15.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.club-kopf + .bestell-kopf, .club-kopf + .team-knopf { margin-left: 0; }
+.club-link .cl-wert { margin-left: auto; font-size: 14.5px; font-weight: 600; color: var(--petrol); font-variant-numeric: tabular-nums; }
+/* Demo-Leiste: das Upgrade mit den Farben der drei Stufen, damit man es beim Vorführen sofort erkennt */
+.demo-upgrade { display: inline-flex; align-items: center; gap: 7px; }
+.demo-upgrade::before { content: ""; width: 14px; height: 9px; border-radius: 2px; background: linear-gradient(90deg, var(--club-keimling) 0 33.4%, #8fc7d6 33.4% 66.7%, var(--weiss) 66.7%); }
+/* Band auf der Startseite: was der Club ist, die Stationen und die drei Karten als Fächer, angemeldet Stand, Code und deine Karte */
+.club-band { padding-block: 44px 48px; background: var(--mint); }
+.cb-raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 440px); gap: 28px 64px; align-items: center; }
+.cb-text h2 { margin-top: 4px; font-size: 32px; }
+.cb-text > p:not(.oberzeile) { max-width: 36em; margin-top: 10px; font-size: 17.5px; color: var(--text-2); }
+.cb-text .knopf-reihe { margin-top: 26px; }
+.cb-karte { display: flex; justify-content: center; }
+.club-faecher { position: relative; height: 262px; }
+.club-faecher .club-karte { position: absolute; top: 26px; left: 50%; width: 250px; margin-left: -125px; padding: 14px 16px; }
+.club-faecher .ck-stufe { margin-top: 8px; font-size: 22px; }
+.club-faecher .ck-satz { max-width: 58%; font-size: 11.5px; line-height: 1.25; }
+.club-faecher .ck-logo { height: 19px; }
+.club-faecher .ck-pflanze { right: 12px; bottom: 12px; height: 54%; }
+.club-faecher .keimling { transform: translateX(-124px) translateY(-4px) rotate(-8deg); }
+.club-faecher .sproessling { transform: translateY(-14px) rotate(-1deg); }
+.club-faecher .bluete { transform: translateX(124px) translateY(4px) rotate(6deg); }
+/* Die Stationen: Keimling, Sprössling, Blüte und Danach auf einer Linie, je mit dem, was sie bringen, und ab welcher Bestellung. Über
+   jeder die kleine Karte mit dem Wert, beim Sprössling dazu das E-Book, bei der Blüte das Geschenk */
+.club-weg { max-width: 640px; margin-top: 28px; }
+.club-route { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cr-bild { position: relative; display: block; width: calc(100% - 24px); max-width: 132px; margin-bottom: 20px; }
+.cr-extra { position: absolute; right: -14px; bottom: -12px; display: block; width: 50px; height: 50px; padding: 2px; border-radius: 10px; background: var(--weiss); object-fit: cover; box-shadow: 0 0 0 1px var(--linie), 0 8px 14px -8px rgba(4, 40, 58, .6); }
+.club-route .offen .cr-bild { opacity: .45; }
+.club-route .jetzt .mini-karte { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 0 0 3px var(--weiss), 0 0 0 5px var(--petrol); }
+.cr-info { position: relative; padding: 16px 12px 0 0; border-top: 2px solid var(--feld-linie); }
+.cr-info::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--weiss); box-shadow: inset 0 0 0 2px var(--feld-linie); }
+.club-route .erreicht .cr-info { border-top-color: var(--petrol); }
+.club-route .erreicht .cr-info::before { background: var(--petrol); box-shadow: none; }
+.club-route .jetzt .cr-info::before { top: -9px; left: -2px; width: 16px; height: 16px; background: var(--petrol); box-shadow: 0 0 0 4px var(--fokus-ring); }
+.club-route li:last-child .cr-info { border-top-color: transparent; }
+.cr-info b { display: block; font-size: 17px; font-weight: 600; line-height: 1.2; color: var(--petrol); }
+.cr-info span { display: block; margin-top: 3px; font-size: 15px; line-height: 1.3; color: var(--text-2); }
+.cr-info small { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.3; color: var(--muted); }
+.cr-text { margin-top: 16px; font-size: 16px; color: var(--text-2); }
+.cr-text b { color: var(--petrol); }
+.club-abschnitt > .cr-text { margin-top: 6px; font-size: 17px; }
+.club-weg.gross { max-width: none; margin-top: 26px; }
+.club-weg.gross .cr-bild { width: calc(100% - 40px); max-width: 214px; margin-bottom: 26px; transform-origin: 0 100%; }
+.club-weg.gross li:not(.jetzt) .cr-bild { transform: scale(.84); }
+.club-weg.gross .mini-karte { padding: 12px 14px 13px; border-radius: 12px; }
+.club-weg.gross .mk-logo { height: 17px; }
+.club-weg.gross .mk-wert b { font-size: 30px; }
+.club-weg.gross .mk-wert small { font-size: 14px; }
+.club-weg.gross .cr-extra { width: 64px; height: 64px; right: -18px; border-radius: 12px; }
+.club-weg.gross .cr-info { padding: 18px 16px 0 0; }
+.club-weg.gross .cr-info b { font-size: 20px; }
+.club-weg.gross .cr-info span { font-size: 16.5px; }
+.club-weg.gross .cr-info small { font-size: 14.5px; }
+.cr-stand { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 15px; font-style: normal; font-weight: 600; color: var(--petrol); }
+.cr-stand svg { flex: none; width: 16px; height: 16px; color: var(--muted); }
+.erreicht .cr-stand svg { color: var(--tuerkis-tief); }
+.club-route .offen .cr-stand { color: var(--muted); }
+.cr-stand.du { padding: 4px 11px; border-radius: 999px; background: var(--tuerkis-hell); box-shadow: inset 0 0 0 1.5px var(--tuerkis); color: var(--tuerkis-tief); }
+.club-weg.gross .jetzt .mini-karte { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 0 0 3px var(--weiss), 0 0 0 5px var(--tuerkis), 0 16px 28px -18px rgba(4, 40, 58, .8); }
+.club-weg.gross .jetzt .cr-info::before { background: var(--tuerkis-tief); }
+/* Kleine Karte der Stufe über den Stationen und im Streifen im Guide: Logo, groß ein Wert, darunter eine Zeile */
+.mini-karte { --ck-farbe: var(--club-keimling); position: relative; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 1.586; padding: 8px 10px 9px; border-radius: 9px; background: radial-gradient(130% 100% at 100% 0%, rgba(255, 255, 255, .17), transparent 58%), var(--ck-farbe); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 10px 20px -14px rgba(4, 40, 58, .7); color: var(--weiss); }
+.mini-karte.sproessling { --ck-farbe: var(--club-sproessling); }
+.mini-karte.bluete { --ck-farbe: var(--club-bluete); }
+.mk-logo { align-self: flex-start; width: auto; height: 12px; filter: brightness(0) invert(1); }
+.mk-wert b { display: block; font-family: var(--schrift-titel); font-size: 22px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.mk-wert small { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.2; color: rgba(255, 255, 255, .76); }
+/* Streifen im Überblick jedes Guides unter dem Kopf: angemeldet deine kleine Karte, Stufe und Code, abgemeldet die drei Karten als
+   Fächer und „Anmelden und mitmachen“ */
+.club-streifen { display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 14px 20px 14px 16px; border-radius: 16px; background: var(--weiss); box-shadow: inset 0 0 0 1px var(--linie); transition: box-shadow .15s; }
+.club-streifen:hover { box-shadow: inset 0 0 0 1.5px var(--petrol); }
+.cs-bild { display: block; }
+.cs-text > small { display: block; font-size: 14.5px; font-weight: 600; color: var(--tuerkis-tief); }
+.cs-text > b { display: block; margin-top: 1px; font-family: var(--schrift-titel); font-size: 21px; font-weight: 600; line-height: 1.2; color: var(--petrol); }
+.cs-text > span { display: block; margin-top: 3px; font-size: 15.5px; line-height: 1.35; color: var(--text-2); }
+.cs-text strong { color: var(--petrol); letter-spacing: .04em; }
+.cs-faecher { position: relative; height: 70px; }
+.cs-faecher .mini-karte { position: absolute; top: 6px; left: calc(50% + 8px); width: 82px; margin-left: -41px; padding: 6px 8px 7px; }
+.cs-faecher .mk-wert b { font-size: 16px; }
+.cs-faecher .keimling { transform: translateX(-30px) rotate(-8deg); }
+.cs-faecher .sproessling { transform: translateY(-4px) rotate(-1deg); }
+.cs-faecher .bluete { transform: translateX(30px) translateY(3px) rotate(6deg); }
+/* Club-Seite: oben die eigene Karte auf Petrol mit dem Code, dann So funktioniert der Club, deine Stufe, Extras und Codes */
+.club-inhalt > * + * { margin-top: 0; }
+.club-held { background: var(--petrol); color: var(--weiss); }
+.ch-raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 32px 64px; align-items: center; padding-block: 40px 46px; }
+.club-held .oberzeile { color: var(--tuerkis); }
+.club-held h1 { margin-top: 2px; font-size: 42px; line-height: 1.05; color: var(--weiss); }
+.ch-text > p:not(.oberzeile, .ch-hinweis) { max-width: 34em; margin-top: 12px; font-size: 18px; color: var(--auf-petrol); }
+.club-code { display: grid; gap: 8px; max-width: 470px; margin-top: 22px; padding: 16px 18px; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--weiss); color: var(--petrol); }
+.club-held .club-code { max-width: 580px; border: 0; padding: 18px 20px; }
+.cc-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 600; color: var(--text-2); }
+.cc-kopf b { font-family: var(--schrift-titel); font-size: 24px; font-weight: 600; color: var(--petrol); font-variant-numeric: tabular-nums; }
+.cc-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.cc-code { flex: 1 1 auto; min-width: 0; font-family: var(--schrift-titel); font-size: 27px; font-weight: 600; letter-spacing: .06em; color: var(--petrol); overflow-wrap: anywhere; }
+.cc-kopieren { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; border: 1.5px solid var(--feld-linie); border-radius: 999px; background: var(--weiss); font: inherit; font-size: 15px; font-weight: 600; color: var(--petrol); cursor: pointer; }
+.cc-kopieren:hover { border-color: var(--petrol); }
+.cc-kopieren svg { width: 17px; height: 17px; }
+.cc-fuss { font-size: 14px; line-height: 1.4; color: var(--muted); }
+.cc-zeile .knopf svg { width: 15px; height: 15px; }
+.ch-hinweis { display: flex; align-items: center; gap: 10px; max-width: 580px; margin-top: 12px; padding: 11px 14px; border-radius: 10px; background: var(--auf-petrol-flaeche); font-size: 15px; font-weight: 600; color: var(--weiss); }
+.ch-hinweis svg { flex: none; width: 18px; height: 18px; color: var(--tuerkis); }
+.ch-karte { display: flex; justify-content: center; }
+.club-held .club-karte { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 0 0 1px rgba(255, 255, 255, .2), 0 24px 44px -24px rgba(0, 0, 0, .55); }
+.club-held .cr-info { border-top-color: var(--auf-petrol-linie); }
+.club-held .club-route li:last-child .cr-info { border-top-color: transparent; }
+.club-held .cr-info::before { background: var(--petrol); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .45); }
+.club-held .cr-info b { color: var(--weiss); }
+.club-held .cr-info span { color: var(--auf-petrol); }
+.club-held .cr-info small { color: var(--auf-petrol-leise); }
+.club-held .mini-karte { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 0 0 1px rgba(255, 255, 255, .2); }
+.club-held .cr-extra { box-shadow: 0 0 0 2px var(--petrol), 0 8px 14px -8px rgba(0, 0, 0, .6); }
+.club-abschnitt { padding-top: 40px; }
+.club-abschnitt h2 { font-size: 26px; }
+.club-abschnitt > .leise { max-width: 60ch; margin-top: 6px; }
+/* So funktioniert der HERBY Club: vier Schritte der Reihe nach auf einer hellen Fläche, dazwischen ein Pfeil */
+.club-regeln { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 16px; padding: 22px 0; border-radius: 14px; background: var(--mint); }
+.club-regeln li { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 12px; align-content: start; padding: 0 26px; }
+.club-regeln li + li::before { content: ""; position: absolute; top: 14px; left: -6px; width: 10px; height: 10px; border-top: 2px solid var(--feld-linie); border-right: 2px solid var(--feld-linie); transform: rotate(45deg); }
+.cg-ikon { grid-row: span 2; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--weiss); color: var(--tuerkis-tief); box-shadow: inset 0 0 0 1px var(--linie); }
+.cg-ikon svg { width: 20px; height: 20px; }
+.club-regeln b { align-self: center; font-size: 17px; font-weight: 600; line-height: 1.2; color: var(--petrol); }
+.club-regeln p { font-size: 15px; line-height: 1.45; color: var(--text-2); }
+/* Extras: das E-Book ab dem Sprössling, das Geschenk in voller Blüte; noch nicht erreicht mit Schloss und wie viele Bestellungen fehlen */
+.club-extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.ce-kachel { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 22px; align-items: center; padding: 18px 22px 18px 18px; border-radius: 14px; background: var(--mint); }
+.ce-bild { position: relative; }
+.ce-bild > img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 10px; object-fit: cover; }
+.ce-kachel.zu .ce-bild > img { filter: saturate(.4); opacity: .6; }
+.ce-text h3 { margin-top: 2px; font-size: 19px; }
+.ce-text > p:not(.oberzeile) { margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--text-2); }
+.ce-text .knopf { margin-top: 12px; }
+.ce-zu { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.ce-zu svg { width: 17px; height: 17px; }
+.ce-drin { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; font-weight: 600; color: var(--tuerkis-tief); }
+.ce-drin svg { width: 18px; height: 18px; }
+.ce-klein { margin-top: 6px; font-size: 13.5px; color: var(--muted); }
+.cl-schloss { position: absolute; right: 10px; bottom: 10px; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, .94); color: var(--petrol); box-shadow: 0 8px 20px -10px rgba(4, 40, 58, .6); }
+.cl-schloss svg { width: 20px; height: 20px; }
+/* Deine Codes zum Aufklappen, als flache Zeile mit Linie wie die Fragen im Guide */
+.club-zeilen { padding-top: 32px; }
+.club-klapp { border-top: 1px solid var(--linie); border-bottom: 1px solid var(--linie); }
+.club-klapp summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; cursor: pointer; list-style: none; }
+.club-klapp summary::-webkit-details-marker { display: none; }
+.club-klapp summary b { display: block; font-family: var(--schrift-titel); font-size: 21px; font-weight: 600; line-height: 1.2; color: var(--petrol); }
+.club-klapp summary small { display: block; margin-top: 3px; font-size: 15px; color: var(--muted); }
+.club-klapp summary svg { flex: none; width: 20px; height: 20px; color: var(--terra); transition: transform .2s; }
+.club-klapp[open] summary svg { transform: rotate(45deg); }
+.club-klapp > div { max-width: 760px; padding-bottom: 22px; }
+.club-verlauf { list-style: none; margin-top: 10px; }
+.club-verlauf li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--linie-hell); }
+.club-verlauf b { display: block; font-size: 16.5px; font-weight: 600; color: var(--petrol); }
+.club-verlauf small { display: block; font-size: 14px; line-height: 1.35; color: var(--muted); }
+.cv-betrag { text-align: right; }
+.cv-betrag b { font-variant-numeric: tabular-nums; }
+.club-verlauf .kommt .cv-betrag b, .club-verlauf .alt .cv-betrag b { color: var(--muted); }
+.club-verlauf .jetzt .cv-betrag small { font-weight: 600; color: var(--petrol); }
+.club-konto { margin-top: 30px; color: var(--text-2); }
+.club-inhalt .demo-notiz { margin-block: 18px 56px; }
+.club-inhalt .konto-karte { max-width: 720px; margin: 0; }
+.club-aus { padding-block: 36px 56px; }
+.club-aus .demo-notiz { margin-top: 16px; }
+/* An den Bestellungen und in der Auswahl: welchen Code die Bestellung bringt */
+.bestell-club { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 9px 12px; border-radius: 10px; background: var(--mint); font-size: 15px; color: var(--text-2); }
+.bestell-club:hover { background: var(--tuerkis-hell); }
+.bestell-club b { color: var(--petrol); font-variant-numeric: tabular-nums; }
+.bestell-club .club-swatch, .auswahl-club .club-swatch { width: 20px; height: 13px; }
+.auswahl-club { display: flex; align-items: center; gap: 8px; margin-top: 2px; font-size: 14px; font-weight: 600; color: var(--petrol); }
+
 /* Breite Bildschirme: Empfehlungen zu zweit nebeneinander */
 @media (min-width: 1560px) {
   .empfehlungen:not(.kurz) { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
@@ -1518,11 +1728,40 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
   .mv-text { padding: 12px 18px 24px; }
   .mv-knopf { display: flex; width: 100%; min-width: 0; }
   .mv-fuss { padding: 14px 18px 18px; }
+  .cb-raster, .ch-raster { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .club-band { padding-block: 28px 32px; }
+  .cb-text h2 { font-size: 26px; }
+  .ch-raster { padding-block: 26px 30px; }
+  .club-held h1 { font-size: 32px; }
+  .ch-karte, .cb-karte { justify-content: flex-start; }
+  .club-faecher { height: 200px; }
+  .club-faecher .club-karte { width: 200px; margin-left: -100px; padding: 12px 14px; }
+  .club-faecher .ck-stufe { font-size: 19px; }
+  .club-faecher .ck-satz, .club-faecher .ck-nr { display: none; }
+  .club-faecher .keimling { transform: translateX(-92px) translateY(-4px) rotate(-8deg); }
+  .club-faecher .bluete { transform: translateX(92px) translateY(4px) rotate(6deg); }
+  .club-route, .club-regeln, .club-extras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .club-route { row-gap: 24px; }
+  .club-route li:nth-child(2) .cr-info { border-top-color: transparent; }
+  .club-regeln { gap: 18px 0; }
+  .club-regeln li:nth-child(3)::before { display: none; }
+  .ce-kachel { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 14px; }
+  .club-streifen { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 12px 14px; }
+  .club-streifen > .knopf { display: none; }
+  .cs-text > b { font-size: 18px; }
+  .club-kopf { flex: none; justify-content: center; width: 40px; height: 40px; margin-left: 0; padding: 0; }
+  .club-kopf span, .club-kopf small { display: none; }
+  .start-kopf .club-kopf { margin-left: auto; }
+  .cc-code { font-size: 23px; }
 }
 @media (max-width: 420px) {
   .topleiste:has(.bestell-kopf) .top-produkt b { display: none; }
   .team-knopf { padding: 0 5px; }
   .team-knopf .team-text { display: none; }
+  .club-regeln, .club-extras { grid-template-columns: minmax(0, 1fr); }
+  .club-regeln li::before { display: none; }
+  .ce-kachel { grid-template-columns: minmax(0, 1fr); }
+  .ce-bild { max-width: 160px; }
 }
 /* Druck: nur das Druckblatt (drucken), Schwarz-Weiß-tauglich in HERBYs Petrol */
 @media print {
@@ -1627,6 +1866,11 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
   <symbol id="i-kind" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M6 20.5v-3a6 6 0 0 1 12 0v3"/><path d="M10.5 7h.01M13.5 7h.01" stroke-width="2"/></g></symbol>
   <symbol id="i-bauch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5c-2 2.5-3.5 5-3.5 8.5a7.5 7.5 0 0 0 15 0c0-3.5-1.5-6-3.5-8.5"/><path d="M9.5 12.5c1.5 1.5 3.5 1.5 5 0"/><circle cx="12" cy="16.5" r=".6" fill="currentColor"/></g></symbol>
   <symbol id="i-einkauf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5h14l-1.2 11.5H6.2z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></g></symbol>
+  <!-- HERBY Club (seit 21.12.2026), wie beim HiLo Club -->
+  <symbol id="i-prozent" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m15 9-6 6"/><path d="M9 9h.01M15 15h.01" stroke-width="2.6"/></g></symbol>
+  <symbol id="i-schloss" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></g></symbol>
+  <symbol id="i-geschenk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12"/><path d="M12 8.5c-1.5-3.5-5.5-4-5.5-1.6 0 1.6 2.8 1.6 5.5 1.6zM12 8.5c1.5-3.5 5.5-4 5.5-1.6 0 1.6-2.8 1.6-5.5 1.6z"/></g></symbol>
+  <symbol id="i-kopieren" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5v-3a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></g></symbol>
 </svg>
 
 <!-- Demo-Leiste: nur im Test-Hub. Im Shop kommen Name und Anmeldung aus dem Kundenkonto, der Plan aus dem Link -->
@@ -1647,6 +1891,17 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
   <div class="demo-gruppe" role="group" aria-label="Was an Klaviyo ginge"><span>Klaviyo</span>
     <button type="button" data-klaviyo-vorschau>Klaviyo-Vorschau</button>
     <button type="button" data-mail-vorschau>Mails</button>
+  </div>
+  <!-- HERBY Club als Upgrade zum Hub (seit 21.12.2026, wie beim HiLo Club): Paket und Stufe der Beispiel-Kundin -->
+  <div class="demo-gruppe" role="group" aria-label="Paket: Hub oder Hub mit dem Upgrade HERBY Club"><span>Paket</span>
+    <button type="button" data-demo-club="">Hub</button>
+    <button type="button" class="demo-upgrade" data-demo-club="1">Hub + Club</button>
+  </div>
+  <div class="demo-gruppe" role="group" aria-label="HERBY Club: Stufe der Beispiel-Kundin" data-demo-club-gruppe hidden><span>Club</span>
+    <button type="button" data-demo-stufe="1">Keimling</button>
+    <button type="button" data-demo-stufe="2">Sprössling</button>
+    <button type="button" data-demo-stufe="3">Blüte</button>
+    <button type="button" data-demo-stufe="">Blüte, danach</button>
   </div>
 </div>
 
@@ -1688,6 +1943,8 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
       <section class="start-plan" aria-labelledby="sp-titel" data-start-plan></section>
     </div>
   </section>
+  <!-- HERBY Club (Upgrade, nur mit ?club=1): was der Club ist, die Stationen und die Karten; angemeldet Stand, Code und Karte (clubBandZeigen) -->
+  <section class="club-band" aria-labelledby="club-band-titel" data-club-band hidden></section>
   <section class="start-galerie start-breite" aria-labelledby="galerie-titel">
     <h2 class="start-abschnitt" id="galerie-titel">So hilft dir dein Guide</h2>
     <ul class="sg-liste" data-start-galerie tabindex="0" aria-labelledby="galerie-titel"></ul>
@@ -1740,6 +1997,22 @@ button.hilfe-zeile { width: 100%; border: 0; border-bottom: 1px solid var(--lini
     <div data-bestellungen></div>
     <p class="demo-notiz">Test-Hub: Wir haben keinen Zugriff auf HERBYs Shopify, deshalb siehst du Beispiel-Bestellungen. Im Shop meldest du dich mit HERBYs Kundenkonto an (Mail und Einmal-Code), die Bestellungen kommen dann aus Shopify. Die Sendungsnummern sind Beispiele, DHL findet sie nicht.</p>
   </div>
+</section>
+
+<!-- HERBY Club (seit 21.12.2026, Niklas: „integriere mal bitte ein herby club konzept. Erstmal grob einbauen, details machen wir später“):
+     Upgrade zum Hub wie der HiLo Club, nur mit ?club=1. clubZeigen schreibt die Seite: abgemeldet was der Club ist und die Anmeldung,
+     angemeldet Karte und Code, So funktioniert der Club, deine Stufe, Extras und Codes -->
+<section class="seite seite-frei club-seite" id="club" aria-labelledby="club-titel">
+  <div class="kopf">
+    <header class="topleiste frei-top">
+      <img class="frei-logo" src="bilder/logo.png" alt="HERBY Family" width="1000" height="300">
+      <a class="zurueck" href="#start" aria-label="Startseite" data-seite-zurueck><svg aria-hidden="true"><use href="#i-zurueck"/></svg><span>Startseite</span></a>
+      <span class="top-produkt"><b>HERBY Club</b></span>
+      <a class="bestell-kopf" href="#bestellungen" aria-label="Meine Bestellungen"><svg aria-hidden="true"><use href="#i-paket"/></svg><span>Meine Bestellungen</span></a>
+      <button class="team-knopf" type="button" data-team><span class="blase"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><span class="team-text">Frag das Team</span></button>
+    </header>
+  </div>
+  <div class="club-inhalt ansicht erste" data-club-seite></div>
 </section>
 
 </div>
@@ -3243,6 +3516,17 @@ const ALLGEMEIN = {
 
 const GEWICHT_NACH_ALTER = [8, 10, 12, 14, 16, 18, 20, 23, 26, 29, 32, 36, 40, 45, 50];
 
+/* HERBY Club (seit 21.12.2026, Upgrade zum Hub wie der HiLo Club): die Extras neben den Codes, aus dem Shop (herby.family/products.json,
+   21.12.2026). Welches Extra auf welcher Stufe, ist ein Vorschlag von HPM [prüfen: Freigabe HERBY]. Das Self-Care-Geschenk kostet im Shop
+   0 € und kommt dort zu jeder Müde-Mama-Bestellung */
+const CLUB_EXTRAS = {
+  ebook: { name: "E-Book Mental Load", titel: "Mental Load – wenn der Kopf nie Pause hat", unter: "Ein Leitfaden für Mamas", preis: 9.95,
+    pfad: "/products/e-book-mental-load", bild: "club-ebook-mental-load.webp",
+    text: "Dieses E-Book hilft dir, Mental Load zu verstehen, zu benennen und zu bewältigen. Für alle Mütter, die sich erschöpft fühlen." },
+  geschenk: { name: "Self-Care-Überraschung", variante: 57425421173068, pfad: "/products/self-care-geschenk", bild: "club-geschenk-self-care.webp",
+    text: "Mal ist es ein Gua Sha, ein Armband als Reminder an dich selbst, eine Duftkerze oder ein Kopfmassager. Handverlesen und immer mit dem Sinn, dass du dir zusätzlich etwas Gutes tust." }
+};
+
 function beispielBestellungen(heute) {
   const tag = 24 * 60 * 60 * 1000;
   const basis = new Date(heute.getFullYear(), heute.getMonth(), heute.getDate(), 10, 0, 0);
@@ -3262,7 +3546,14 @@ function beispielBestellungen(heute) {
       posten: [
         { produkt: "hokus-fokus", variante: 48283424653644, menge: 1 },
         { produkt: "mister-big", variante: 48294553223500, menge: 1 }
-      ] }
+      ] },
+    /* Zwei ältere Bestellungen seit 21.12. für den HERBY Club: Julia hat wie Lena bei HiLo 4 versendete Bestellungen und eine offene */
+    { name: "#1124", bestellt: vor(80), versand: "DHL",
+      sendung: { versendet: vor(79), nummer: "00340434127381702288", zugestellt: vor(77) },
+      posten: [{ produkt: "hokus-fokus", variante: 48283424620876, menge: 1 }] },
+    { name: "#1098", bestellt: vor(121), versand: "DHL",
+      sendung: { versendet: vor(120), nummer: "00340434127381588710", zugestellt: vor(118) },
+      posten: [{ produkt: "chilly-milly", variante: 48265048129868, menge: 1 }] }
   ];
 }
 </script>
@@ -3317,6 +3608,10 @@ const ZUSTAND = {
   name: (PARAM.get("name") || "").replace(/[<>"]/g, "").trim().slice(0, 30),
   planBeispiel: PARAM.get("plan") === "beispiel"
 };
+/* HERBY Club als Upgrade zum Hub wie bei HiLo: nur mit ?club=1 (Demo-Leiste „Paket: Hub + Club“). ?stufe=1|2|3 zeigt die Beispiel-Kundin
+   mit nur ihren letzten 1, 2 oder 3 versendeten Bestellungen (Keimling, Sprössling, Blüte), ohne stufe alle 5 (danach, dauerhaft 5 %) */
+const CLUB_AN = PARAM.get("club") === "1";
+const CLUB_DEMO_STUFE = CLUB_AN && ["1", "2", "3"].includes(PARAM.get("stufe")) ? Number(PARAM.get("stufe")) : 0;
 const ALTER_TEXT = a => (a === 0 ? "unter 1 Jahr" : a === 1 ? "1 Jahr" : `${a} Jahre`);
 const kgGrenze = n => Math.min(70, Math.max(5, Math.round(n)));
 
@@ -3378,10 +3673,11 @@ const hoechstKg = p => p.dosis.maxMl / p.dosis.mlProKg;
    [prüfen: Code bei HERBY anlegen, nur für das empfohlene Produkt; HERBY schrieb im Fragebogen: keine Rabatte und Codes im Hub] */
 const PLAN_RABATT = { prozent: 10, code: "4WOCHEN10" };
 const mitRabatt = (preis, r) => (r ? rund2(preis * (100 - r.prozent) / 100) : preis);
+/* HERBY Club: dein Code steckt mit im Link zur Kasse (Shopify nimmt mehrere, durch Komma getrennt), nicht in Links aus Mails */
 function kassenLink(posten, inhalt, ausMail) {
   const q = new URLSearchParams({ ref: "produkt-hub", utm_source: "hub", utm_medium: ausMail ? "email" : "hub", utm_campaign: "herby-test-hub", utm_content: inhalt });
-  const code = posten.find(p => p.code)?.code;
-  if (code) q.set("discount", code);
+  const codes = [...new Set([...posten.map(p => p.code), ...(ausMail ? [] : clubCodes())].filter(Boolean))];
+  if (codes.length) q.set("discount", codes.join(","));
   return `${SHOP}/cart/${posten.map(p => `${p.id}:${p.menge}`).join(",")}?${q}`;
 }
 
@@ -3397,9 +3693,10 @@ function auswahlZeigen() {
   const stueck = posten.reduce((s, p) => s + p.menge, 0), summe = rund2(posten.reduce((s, p) => s + p.preis * p.menge, 0));
   const v = ALLGEMEIN.versand;
   anzahl.innerHTML = `Deine Auswahl (${stueck})${ikon("i-hoch")}`;
-  $("#auswahl-summe").innerHTML = `<strong>${euro(summe)}</strong><span>${summe >= v.freiAb ? "Versandkostenfrei in Deutschland" : `zzgl. ${euro(v.preis)} Versand, ab ${v.freiAb}\u00a0€ versandkostenfrei`}</span>`;
+  $("#auswahl-summe").innerHTML = `<strong>${euro(summe)}</strong><span>${summe >= v.freiAb ? "Versandkostenfrei in Deutschland" : `zzgl. ${euro(v.preis)} Versand, ab ${v.freiAb}\u00a0€ versandkostenfrei`}</span>${clubAuswahlText()}`;
   $("#auswahl-kasse").href = kassenLink(posten, "auswahl-" + aktiveSeite().id);
   liste.innerHTML = posten.map(p => `<li><span class="mini"><img src="${p.bild}" alt=""></span><span>${esc(p.name)}, ${esc(p.variante)}</span><span class="zahl">${euro(p.preis)}</span><button type="button" class="weg" data-weg="${p.id}">Entfernen</button></li>`).join("");
+  if (CLUB_AN) clubExtrasNeu();
 }
 /* Eine Variante je Artikel: eine andere Menge ersetzt den Eintrag, dieselbe nimmt ihn wieder heraus */
 function auswahlUmschalten(po) {
@@ -4039,6 +4336,7 @@ function kontoAktualisieren() {
   const seite = aktiveSeite().id;
   if (seite === "start") startVorteilZeigen();
   if (seite === "bestellungen") bestellungenZeigen();
+  clubAktualisieren();
   demoMarkieren();
 }
 /* Vorname für Begrüßung und Plan: aus dem Link, sonst aus der Mail (julia@… wird Julia). Im Shop aus dem Kundenkonto */
@@ -4112,7 +4410,9 @@ function ersatzBestellungen(h) {
     { name: "#1152", bestellt: vor(37), versand: "DHL", sendung: { versendet: vor(36), nummer: "00340434000000000002", zugestellt: vor(34) }, posten: [{ produkt: erster, variante: 0, menge: 1 }] }
   ];
 }
-const BESTELLUNGEN = (typeof beispielBestellungen === "function" ? beispielBestellungen(heute()) : ersatzBestellungen(heute())).map(b => ({ ...b, posten: b.posten.filter(po => artikel(po.produkt)) }));
+/* HERBY Club, Demo-Leiste „Club“: Keimling, Sprössling und Blüte zeigen nur die letzte, die letzten 2 oder 3 versendeten Bestellungen */
+const BESTELLUNGEN = (typeof beispielBestellungen === "function" ? beispielBestellungen(heute()) : ersatzBestellungen(heute())).map(b => ({ ...b, posten: b.posten.filter(po => artikel(po.produkt)) }))
+  .filter((b, i, alle) => !CLUB_DEMO_STUFE || (b.sendung && alle.filter(x => x.sendung).indexOf(b) < CLUB_DEMO_STUFE));
 const bestellId = b => "bestellung-" + b.name.replace(/\D/g, "");
 const standVon = b => (!b.sendung ? "offen" : b.sendung.zugestellt ? "da" : "unterwegs");
 const BESTELL_STAND = { offen: ["Noch nicht versendet", ""], unterwegs: ["Unterwegs", "unterwegs"], da: ["Zugestellt", "da"] };
@@ -4186,7 +4486,7 @@ function bestellungenZeigen() {
     return `<li><span class="mini"><img src="${BILD(a.bild)}" alt=""></span><span><b>${esc(a.name)}</b><small>${esc(v ? v.titel : "")}${po.menge > 1 ? `, Menge ${po.menge}` : ""}</small>${saefte.map(k => reichtBis(b, po, k) + mehrpackBestellung(b, po, k)).join("")}${s && s.routine ? `<span class="set-routine-kurz"><b>So gebt ihr es:</b> ${esc(routineKurz(s))}</span>` : ""}</span><span>${saefte.map(k => `<a class="knopf klein hell" href="${esc(guideLink(k))}">${saefte.length > 1 ? `Zu ${esc(PRODUKTE[k].name)}` : "Zum Guide"}</a>`).join(" ")}</span></li>`;
   };
   const satz = b => (!b.sendung ? "Sobald das Paket unterwegs ist, kommt eine E-Mail mit der Sendungsnummer." : b.sendung.zugestellt ? `Mit ${esc(b.versand)} zugestellt ${amTag(b.sendung.zugestellt)}.` : `Mit ${esc(b.versand)} versendet ${amTag(b.sendung.versendet)}.`);
-  const karte = b => `<li class="bestellung"><div class="bestell-oben"><p class="bestell-datum"><b>Bestellung ${esc(b.name)}</b><small>${tageBis(b.bestellt) === 0 ? "heute bestellt" : `bestellt am ${datumMitJahr(b.bestellt)}`}</small></p>${bestellMarke(b)}</div><p class="bestell-stand">${satz(b)}</p><ul class="bestell-posten">${b.posten.map(po => zeile(b, po)).join("")}</ul><div class="bestell-fuss"><span>Gesamt <b class="zahl">${euro(bestellBetrag(b).gesamt)}</b></span><a class="knopf klein${standVon(b) === "unterwegs" ? "" : " hell"}" href="#${bestellId(b)}">${standVon(b) === "unterwegs" ? "Sendung verfolgen" : "Bestellung ansehen"}</a></div></li>`;
+  const karte = b => `<li class="bestellung"><div class="bestell-oben"><p class="bestell-datum"><b>Bestellung ${esc(b.name)}</b><small>${tageBis(b.bestellt) === 0 ? "heute bestellt" : `bestellt am ${datumMitJahr(b.bestellt)}`}</small></p>${bestellMarke(b)}</div><p class="bestell-stand">${satz(b)}</p><ul class="bestell-posten">${b.posten.map(po => zeile(b, po)).join("")}</ul>${clubBestellZeile(b)}<div class="bestell-fuss"><span>Gesamt <b class="zahl">${euro(bestellBetrag(b).gesamt)}</b></span><a class="knopf klein${standVon(b) === "unterwegs" ? "" : " hell"}" href="#${bestellId(b)}">${standVon(b) === "unterwegs" ? "Sendung verfolgen" : "Bestellung ansehen"}</a></div></li>`;
   const plan = PLAN ? `<a class="plan-offen" href="${esc(planLink(PLAN))}"><span class="erinnern-ikon">${ikon("i-familie")}</span><span><small>Eure 4 Wochen mit HERBY</small><b>${esc(planTitel(PLAN))}</b></span><span class="knopf klein">Öffnen</span></a>` : "";
   feld.innerHTML = `${plan}<ol class="bestellungen">${BESTELLUNGEN.map(karte).join("")}</ol>`;
 }
@@ -4220,7 +4520,7 @@ function bestellungZeigen(ansicht) {
   if (frist) hilfe.push(`<a class="hilfe-zeile" href="${esc(mailTo(`Rücksendung Bestellung ${b.name}`, `Hallo HERBY-Team,\n\nich möchte ungeöffnete Ware aus meiner Bestellung ${b.name} zurücksenden:\n\n\nViele Grüße`))}"><span class="ikon">${ikon("i-retoure")}</span><span><b>Ungeöffnet zurücksenden</b><small>Bis ${datumKurz(plusTage(b.bestellt, 14))}, vorher HERBY per Mail Bescheid geben</small></span>${ikon("i-weiter")}</a>`);
   ansicht.innerHTML = `${zurueck}<header class="bd-kopf"><div><h1 id="${id}-titel">Bestellung ${esc(b.name)}</h1><p>${tageBis(b.bestellt) === 0 ? "Heute bestellt" : `Bestellt am ${datumMitJahr(b.bestellt)}`}</p></div>${bestellMarke(b)}</header>
     <section class="block" aria-labelledby="${id}-sendung"><h2 id="${id}-sendung">Sendung</h2><ol class="sendung-schritte">${schritte.map(schritt).join("")}</ol>${info}</section>
-    <section class="block" aria-labelledby="${id}-artikel"><h2 id="${id}-artikel">${b.posten.length > 1 ? "Deine Artikel" : "Dein Artikel"}</h2><ul class="bestell-posten">${posten}</ul>${summe}${PLAN ? "" : `<p class="hinweis">${ikon("i-info")}<span>Wie lange deine Säfte reichen, siehst du hier, sobald ihr <a href="#eure-4-wochen">eure 4 Wochen mit HERBY</a> gestartet habt.</span></p>`}<div class="knopf-reihe"><a class="knopf hell kauf-zweit" href="${esc(nochmal)}">Nochmal bestellen</a></div></section>
+    <section class="block" aria-labelledby="${id}-artikel"><h2 id="${id}-artikel">${b.posten.length > 1 ? "Deine Artikel" : "Dein Artikel"}</h2><ul class="bestell-posten">${posten}</ul>${summe}${clubBestellZeile(b)}${PLAN ? "" : `<p class="hinweis">${ikon("i-info")}<span>Wie lange deine Säfte reichen, siehst du hier, sobald ihr <a href="#eure-4-wochen">eure 4 Wochen mit HERBY</a> gestartet habt.</span></p>`}<div class="knopf-reihe"><a class="knopf hell kauf-zweit" href="${esc(nochmal)}">Nochmal bestellen</a></div></section>
     ${b.posten.map(po => setVon(po.produkt)).filter(s => s && s.routine).map((s, i) => `<section class="block" aria-labelledby="${id}-routine-${i}"><h2 id="${id}-routine-${i}">So gebt ihr das ${esc(s.name)}</h2>${routineHtml(s)}</section>`).join("")}
     <section class="block" aria-labelledby="${id}-rueckgabe"><h2 id="${id}-rueckgabe">Rückgabe</h2><p class="block-text">${esc(ALLGEMEIN.rueckgabe || "")}</p></section>
     <section class="block" aria-labelledby="${id}-hilfe"><h2 id="${id}-hilfe">Hilfe zu dieser Bestellung</h2><div class="hilfe-liste">${hilfe.join("")}</div></section>
@@ -4236,6 +4536,318 @@ function bestellAnsichtenBauen() {
   }));
 }
 const bestellungJetzt = () => { const z = ziel(); return bestellungenOffen() && z && z.classList.contains("bestell-detail") ? BESTELLUNGEN.find(b => bestellId(b) === z.id) || null : null; };
+
+/* ---------- HERBY Club (seit 21.12.2026, Niklas: „integriere mal bitte ein herby club konzept. Erstmal grob einbauen, details machen wir
+   später“): Upgrade zum Hub wie der HiLo Club (AGENTS.md, „HiLo Club“), nur mit ?club=1. Jede versendete Bestellung bringt einen
+   persönlichen Code für die nächste, mit jeder Stufe mehr wert: Keimling 5 %, Sprössling 10 % und das E-Book „Mental Load“, Blüte einmal
+   20 % und die Self-Care-Überraschung, danach dauerhaft 5 %. Namen, Prozente und Extras sind Vorschläge von HPM nach dem HiLo Club
+   [prüfen: Freigabe HERBY; laut Fragebogen keine Rabatte und Codes im Hub]. Für die Stufe zählen nur versendete Bestellungen, wie bei HiLo
+   (Niklas am 10.12.: „ja bitte nur fix versendete Bestellungen zählen“). Im Test-Hub aus den Beispiel-Bestellungen, die Codes erfunden;
+   im Shop legt Shopify Flow sie beim Versand an und meldet sie an Klaviyo wie beim HiLo Club. Noch ohne Mails ---------- */
+/* titel, zum, seit: wie die Stufe im Satz heißt („Julia, du stehst in voller Blüte“, „noch 1 Bestellung bis zur Blüte“, „In voller Blüte“).
+   code: Anfang des Codes (wie TAL5 bei HiLo: KEIM5, SPROSS10, BLUETE20, danach CLUB5) */
+const CLUB_STUFEN = [
+  { id: "keimling", name: "Keimling", ab: 1, prozent: 5, extra: null, code: "KEIM", titel: "startest als Keimling", zum: "zum Keimling", seit: "Ab der 1. Bestellung" },
+  { id: "sproessling", name: "Sprössling", ab: 2, prozent: 10, extra: "ebook", code: "SPROSS", titel: "bist jetzt Sprössling", zum: "zum Sprössling", seit: "Ab dem Sprössling" },
+  { id: "bluete", name: "Blüte", ab: 3, prozent: 20, extra: "geschenk", dauer: 5, code: "BLUETE", titel: "stehst in voller Blüte", zum: "zur Blüte", seit: "In voller Blüte" }
+];
+/* Nach der Blüte bringt die nächste Bestellung mit dem Versand den Code mit 5 %, der dauerhaft gilt */
+const CLUB_BLUETE = CLUB_STUFEN.at(-1), CLUB_DAUER_AB = CLUB_BLUETE.ab + 1;
+/* Die Codes bis zur Blüte und das Geschenk gelten 90 Tage ab dem Versand der Bestellung, die sie bringt [Annahme, wie bei HiLo] */
+const CLUB_GUELTIG_TAGE = 90;
+const CLUB_ERKLAERUNG = "Der HERBY Club ist unser Dankeschön an alle Familien, die bei HERBY bestellen: Jede Bestellung bringt dir einen persönlichen Code für die nächste, und mit jeder Stufe wächst er mit.";
+const clubStufe = n => CLUB_STUFEN.filter(s => n >= s.ab).at(-1) || CLUB_STUFEN[0];
+const clubMitglied = () => CLUB_AN && bestellungenOffen();
+const prozentText = p => `${p}\u00a0%`;
+const clubPlus = s => (s.extra === "ebook" ? " + E-Book" : s.extra === "geschenk" ? " + Geschenk" : "");
+/* Was eine Stufe bringt; in voller Blüte einmal 20 %, danach dauerhaft 5 % */
+const clubVorteil = s => (s.dauer ? `einmal ${prozentText(s.prozent)}${clubPlus(s)}, danach dauerhaft ${prozentText(s.dauer)}` : `${prozentText(s.prozent)} auf die nächste Bestellung${clubPlus(s)}`);
+/* Was eine Bestellung gebracht hat: bis zur Blüte den Code ihrer Stufe (das Extra nur mit der Bestellung, die die Stufe erreicht), ab der
+   Bestellung danach den Code mit 5 %, der dauerhaft gilt; spätere Bestellungen bringen nichts Neues, der Code gilt weiter */
+const clubExtraDa = e => (e.nr === e.stufe.ab ? e.stufe.extra : null);
+const clubDauerDa = e => e.nr >= CLUB_DAUER_AB;
+const clubBringtKurz = e => (clubDauerDa(e) ? `${prozentText(CLUB_BLUETE.dauer)} dauerhaft` : `${prozentText(e.stufe.prozent)}${clubExtraDa(e) ? clubPlus(e.stufe) : ""}`);
+const clubBringt = e => (clubDauerDa(e) ? `dauerhaft ${prozentText(CLUB_BLUETE.dauer)} auf jede Bestellung` : `${prozentText(e.stufe.prozent)} auf die nächste Bestellung${clubExtraDa(e) === "ebook" ? " und das E-Book" : clubExtraDa(e) === "geschenk" ? " und ein Geschenk für dich" : ""}`);
+const anzahlBestellungen = n => (n === 1 ? "1 Bestellung" : `${n} Bestellungen`);
+/* Wie viele Bestellungen bis zur Stufe s noch fehlen: Die noch nicht versendeten zählen hier schon mit, ihr Versand bringt die Stufe */
+const clubNoch = (st, s) => Math.max(0, s.ab - st.anzahl - st.offen);
+const monatJahr = d => d.toLocaleDateString("de-DE", { month: "long", year: "numeric" });
+const clubDatum = d => (d.getFullYear() === heute().getFullYear() ? d.toLocaleDateString("de-DE", { day: "numeric", month: "long" }) : datumMitJahr(d));
+const clubSwatch = id => `<span class="club-swatch ${id}" aria-hidden="true"></span>`;
+/* Persönlicher Code wie aus Shopify Flow: Anfang der Stufe und 5 Zeichen ohne verwechselbare (kein 0, O, 1, I). Im Test-Hub aus der Mail
+   errechnet, damit überall derselbe steht; im Shop zufällig */
+function clubCode(praefix, mail) {
+  const zeichen = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let h = 2166136261, s = "";
+  for (const c of `${praefix}|${mail}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  for (let i = 0; i < 5; i++) { h = Math.imul(h ^ (h >>> 15), 2246822507); s += zeichen[(h >>> 0) % zeichen.length]; }
+  return `${praefix}-${s}`;
+}
+/* Stand der Kundin aus ihren Bestellungen (neueste zuerst), in der Reihenfolge ihres Versands wie bei Shopify Flow; noch nicht versendete
+   bekommen die Nummern danach und bringen ihren Code erst mit dem Versand. E-Book und Geschenk kamen mit der Bestellung, die Sprössling und
+   Blüte erreichte; das Geschenk gilt 90 Tage */
+function clubStand() {
+  const liste = BESTELLUNGEN, mail = KONTO ? KONTO.mail : BEISPIEL_MAIL;
+  const versendet = liste.filter(b => b.sendung).sort((x, y) => x.sendung.versendet - y.sendung.versendet || x.bestellt - y.bestellt);
+  const reihe = [...versendet, ...liste.filter(b => !b.sendung).reverse()], anzahl = versendet.length, offen = reihe.length - anzahl;
+  const eintraege = liste.map(b => { const nr = reihe.indexOf(b) + 1; return { b, nr, stufe: clubStufe(nr) }; });
+  const nummer = n => eintraege.find(e => e.nr === n) || null;
+  const zuletzt = nummer(anzahl), dauerVon = anzahl >= CLUB_DAUER_AB ? nummer(CLUB_DAUER_AB) : null;
+  const stufe = clubStufe(anzahl), naechste = CLUB_STUFEN[CLUB_STUFEN.indexOf(stufe) + 1] || null;
+  const mit = extra => eintraege.find(e => e.b.sendung && clubExtraDa(e) === extra) || null;
+  const geschenkVon = mit("geschenk");
+  const code = !zuletzt ? null
+    : dauerVon ? { b: dauerVon.b, dauer: true, prozent: CLUB_BLUETE.dauer, text: clubCode(`CLUB${CLUB_BLUETE.dauer}`, mail) }
+    : { b: zuletzt.b, dauer: false, stufe: zuletzt.stufe, prozent: zuletzt.stufe.prozent, text: clubCode(`${zuletzt.stufe.code}${zuletzt.stufe.prozent}`, mail), bis: plusTage(zuletzt.b.sendung.versendet, CLUB_GUELTIG_TAGE) };
+  return {
+    anzahl, offen, stufe, naechste, eintraege, code,
+    /* Mit dem Versand der nächsten offenen Bestellung kommt nur bis zur Bestellung nach der Blüte ein neuer Code */
+    kommt: anzahl < CLUB_DAUER_AB ? nummer(anzahl + 1) : null,
+    ebook: !!mit("ebook"),
+    geschenk: geschenkVon ? { bis: plusTage(geschenkVon.b.sendung.versendet, CLUB_GUELTIG_TAGE) } : null,
+    seit: liste.length ? liste.at(-1).bestellt : heute()
+  };
+}
+/* Codes für den Link zur Kasse: dein Code. Das Geschenk kostet im Shop 0 € und braucht keinen [prüfen: nur für Mitglieder freigeben] */
+function clubCodes() {
+  if (!clubMitglied()) return [];
+  const st = clubStand();
+  return st.code ? [st.code.text] : [];
+}
+/* Auf der Karte statt des Höhenprofils beim HiLo Club eine Pflanze, die mit der Stufe wächst: Keimling, Sprössling, Blüte */
+const CLUB_PFLANZE = {
+  keimling: { stiel: 90, blaetter: [[97, 20, true], [93, 22, false]] },
+  sproessling: { stiel: 56, blaetter: [[102, 20, true], [90, 23, false], [78, 20, true], [67, 17, false], [59, 11, true]] },
+  bluete: { stiel: 40, blaetter: [[102, 20, true], [90, 23, false], [78, 20, true], [66, 18, false], [55, 13, true]], bluete: true }
+};
+const clubBlatt = (y, l, links) => { const s = links ? -1 : 1; return `<path class="cp-blatt" d="M50 ${y}c${s * l * .3} ${-l * .5} ${s * l * .8} ${-l * .62} ${s * l} ${-l * .42}c${-s * l * .14} ${l * .42} ${-s * l * .56} ${l * .6} ${-s * l} ${l * .42}z"/>`; };
+function clubPflanze(id) {
+  const p = CLUB_PFLANZE[id];
+  const bluete = p.bluete ? `<g class="cp-bluete">${[0, 60, 120, 180, 240, 300].map(w => { const r = w * Math.PI / 180; return `<circle cx="${(50 + 10 * Math.cos(r)).toFixed(1)}" cy="${(30 + 10 * Math.sin(r)).toFixed(1)}" r="8"/>`; }).join("")}<circle class="cp-mitte" cx="50" cy="30" r="6.5"/></g>` : "";
+  return `<svg class="ck-pflanze" viewBox="0 0 100 120" aria-hidden="true"><path class="cp-erde" d="M20 116.5h60"/><path class="cp-stiel" d="M50 116V${p.stiel}"/>${p.blaetter.map(([y, l, links]) => clubBlatt(y, l, links)).join("")}${bluete}</svg>`;
+}
+/* Die Mitgliedskarte. kunde { name, seit, code }: die eigene Karte mit dem Wert des aktuellen Codes, sonst Stufe und Vorteil */
+function clubKarte(stufe, { klasse = "", kunde = null } = {}) {
+  const code = kunde && kunde.code;
+  const label = kunde ? `Deine Mitgliedskarte im HERBY Club: ${stufe.name}${code ? `, dein Code bringt ${code.prozent} Prozent ${code.dauer ? "auf jede Bestellung" : "auf die nächste Bestellung"}` : ""}` : `HERBY Club, ${stufe.name}: ${clubVorteil(stufe)}`;
+  const fuss = kunde ? `<div class="ck-fuss"><p>${kunde.name ? `<b>${esc(kunde.name)}</b>` : ""}<small>Mitglied seit ${monatJahr(kunde.seit)}</small></p>${code ? `<p class="ck-wert"><b>−${prozentText(code.prozent)}</b><small>${code.dauer ? "dauerhaft" : "nächste Bestellung"}</small></p>` : ""}</div>` : "";
+  return `<div class="club-karte ${stufe.id}${klasse ? " " + klasse : ""}" role="img" aria-label="${esc(label)}"><p class="ck-marke"><img class="ck-logo" src="${BILD("logo.png")}" alt="" width="1000" height="300"><span class="ck-club">Club</span><span class="ck-nr">Stufe ${CLUB_STUFEN.indexOf(stufe) + 1} von ${CLUB_STUFEN.length}</span></p><p class="ck-stufe">${stufe.name}</p>${kunde ? "" : `<p class="ck-satz">${clubVorteil(stufe)}</p>`}${clubPflanze(stufe.id)}${fuss}</div>`;
+}
+const clubTitel = (st, name) => `${name ? `${esc(name)}, du` : "Du"} ${st.stufe.titel}`;
+function clubSatz(st) {
+  const c = st.code, geschenk = st.geschenk ? ", dazu wartet dein Geschenk" : "";
+  const jetzt = !c ? "Dein erster Code kommt, sobald deine Bestellung versendet ist."
+    : c.dauer ? `Dein Code bringt dir dauerhaft ${prozentText(c.prozent)} auf jede Bestellung${geschenk}.`
+    : `Dein Code bringt dir ${prozentText(c.prozent)} auf die nächste Bestellung${geschenk}.`;
+  const noch = st.naechste ? clubNoch(st, st.naechste) : 0;
+  const weiter = st.naechste ? `${noch ? `Noch ${anzahlBestellungen(noch)} bis` : "Mit dem Versand deiner Bestellung kommst du"} ${st.naechste.zum}: ${clubVorteil(st.naechste)}.` : c && !c.dauer ? `Danach sparst du dauerhaft ${prozentText(CLUB_BLUETE.dauer)}.` : "";
+  return `${jetzt} ${weiter}`.trim();
+}
+/* Kleine Karte der Stufe (über den Stationen, im Streifen im Guide): Logo, groß ein Wert, darunter eine Zeile */
+const miniKarte = (id, gross, klein = "") => `<span class="mini-karte ${id}"><img class="mk-logo" src="${BILD("logo.png")}" alt="" width="1000" height="300"><span class="mk-wert"><b>${gross}</b>${klein ? `<small>${klein}</small>` : ""}</span></span>`;
+/* Der Weg im Club: Keimling, Sprössling, Blüte und „Danach“ auf einer Linie, je mit dem, was sie bringen und ab wann, darüber die kleine
+   Karte und beim Sprössling das E-Book, bei der Blüte das Geschenk. Mit st (angemeldet) sind die erreichten Stationen gefüllt, deine hat
+   einen Ring. gross: auf der Club-Seite über die ganze Breite, an jeder Station ihr Stand */
+function clubWeg(st = null, { gross = false } = {}) {
+  const stationen = [
+    ...CLUB_STUFEN.map(s => ({ name: s.name, ab: s.ab, bringt: `${s.dauer ? "einmal " : ""}${prozentText(s.prozent)}${clubPlus(s)}`, karte: [s.id, prozentText(s.prozent), s.dauer ? "einmal" : "Code"], extra: s.extra })),
+    { name: "Danach", ab: CLUB_DAUER_AB, bringt: `${prozentText(CLUB_BLUETE.dauer)} dauerhaft`, karte: [CLUB_BLUETE.id, prozentText(CLUB_BLUETE.dauer), "dauerhaft"], extra: null }
+  ];
+  const jetzt = !st ? -1 : st.code && st.code.dauer ? stationen.length - 1 : CLUB_STUFEN.indexOf(st.stufe);
+  const art = i => (!st ? "" : i < jetzt ? ' class="erreicht"' : i === jetzt ? ' class="jetzt" aria-current="step"' : ' class="offen"');
+  const stand = (x, i) => {
+    if (!gross || !st) return "";
+    if (i < jetzt) return `<em class="cr-stand">${ikon("i-haken")}Erreicht</em>`;
+    if (i === jetzt) return `<em class="cr-stand du">Du bist hier</em>`;
+    const noch = clubNoch(st, x);
+    return `<em class="cr-stand">${ikon(noch ? "i-schloss" : "i-paket")}${noch ? `Noch ${anzahlBestellungen(noch)}` : "Kommt mit dem Versand"}</em>`;
+  };
+  const liste = stationen.map((x, i) => `<li${art(i)}><span class="cr-bild" aria-hidden="true">${miniKarte(...x.karte)}${x.extra ? `<img class="cr-extra" src="${BILD(CLUB_EXTRAS[x.extra].bild)}" alt="">` : ""}</span><div class="cr-info"><b>${x.name}</b><span>${x.bringt}</span><small>ab der ${x.ab}.\u00a0Bestellung</small>${stand(x, i)}</div></li>`).join("");
+  const text = gross ? "" : clubWegText(st);
+  return `<div class="club-weg${gross ? " gross" : ""}"><ol class="club-route" aria-label="Stufen im HERBY Club">${liste}</ol>${text ? `<p class="cr-text">${text}</p>` : ""}</div>`;
+}
+const clubWegText = st => (!st ? "" : st.naechste ? `<b>${st.anzahl} von ${st.naechste.ab} versendeten Bestellungen</b> bis ${st.naechste.zum}` : st.code && st.code.dauer ? `<b>${st.anzahl} versendete Bestellungen</b>, du sparst dauerhaft ${prozentText(st.code.prozent)}` : `<b>${st.anzahl} versendete Bestellungen</b>, du stehst in voller Blüte`);
+/* Der persönliche Code: Wert, Code zum Kopieren, bis wann er gilt (nach der Blüte: dauerhaft), auf der Club-Seite mit „Im Shop einlösen“ */
+function clubCodeBox(code, { einloesen = false } = {}) {
+  const kopf = code.dauer ? "Dein Code, dauerhaft für jede Bestellung" : "Dein Code für die nächste Bestellung";
+  const fuss = code.dauer ? "Gilt dauerhaft und nur für dich." : `Gilt bis ${clubDatum(code.bis)}, einmal und nur für dich.`;
+  const shop = einloesen ? `<a class="knopf klein kauf" href="${esc(`${SHOP}/discount/${code.text}?redirect=/`)}" target="_blank" rel="noopener">Im Shop einlösen${ikon("i-extern")}</a>` : "";
+  return `<div class="club-code"><p class="cc-kopf"><span>${kopf}</span><b>−${prozentText(code.prozent)}</b></p><p class="cc-zeile"><code class="cc-code">${code.text}</code><button type="button" class="cc-kopieren" data-club-kopieren="${code.text}">${ikon("i-kopieren")}<span>Kopieren</span></button>${shop}</p><p class="cc-fuss">${fuss} Er steckt schon in jedem Link zur Kasse hier im Guide.</p></div>`;
+}
+/* Extras: ab dem Sprössling HERBYs E-Book „Mental Load“, in voller Blüte einmal die Self-Care-Überraschung. Noch nicht erreicht mit
+   Schloss und wie viele Bestellungen fehlen */
+function clubExtras(st) {
+  const ab = x => CLUB_STUFEN.find(s => s.extra === x);
+  const zu = s => { const noch = clubNoch(st, s); return `<p class="ce-zu">${ikon("i-schloss")}${noch ? `${s.seit}, noch ${anzahlBestellungen(noch)}` : "Kommt mit dem Versand deiner Bestellung"}</p>`; };
+  const schloss = `<span class="cl-schloss">${ikon("i-schloss")}</span>`, e = CLUB_EXTRAS.ebook, g = CLUB_EXTRAS.geschenk;
+  const ebook = `<article class="ce-kachel${st.ebook ? "" : " zu"}"><div class="ce-bild"><img src="${BILD(e.bild)}" alt="" width="900" height="900" loading="lazy">${st.ebook ? "" : schloss}</div>
+    <div class="ce-text"><p class="oberzeile">${ab("ebook").seit}</p><h3>Dein E-Book: ${esc(e.titel)}</h3><p>${esc(e.unter)}, im Shop ${euro(e.preis)}. ${esc(e.text)}</p>${st.ebook ? `<button type="button" class="knopf" data-club-ebook>${ikon("i-buch")}<span>E-Book herunterladen</span></button>` : zu(ab("ebook"))}</div></article>`;
+  const knopf = AUSWAHL.has(g.variante) ? `<p class="ce-drin">${ikon("i-haken")}In deiner Auswahl</p>` : `<button type="button" class="knopf kauf" data-club-geschenk>${ikon("i-geschenk")}Gratis in die Auswahl</button>`;
+  const geschenk = `<article class="ce-kachel${st.geschenk ? "" : " zu"}"><div class="ce-bild"><img src="${BILD(g.bild)}" alt="" width="900" height="900" loading="lazy">${st.geschenk ? "" : schloss}</div>
+    <div class="ce-text"><p class="oberzeile">${ab("geschenk").seit}, einmal</p><h3>Dein Geschenk: eine ${esc(g.name)}</h3><p>${esc(g.text)}</p>${st.geschenk ? `${knopf}<p class="ce-klein">Gratis zu deiner nächsten Bestellung, bis ${clubDatum(st.geschenk.bis)}</p>` : zu(ab("geschenk"))}</div></article>`;
+  return `<div class="club-extras" data-club-extras>${ebook}${geschenk}</div>`;
+}
+function clubExtrasNeu() {
+  const feld = $("[data-club-extras]");
+  if (feld && clubMitglied()) feld.outerHTML = clubExtras(clubStand());
+}
+function clubGeschenkHinzu() {
+  const st = clubMitglied() ? clubStand() : null, g = CLUB_EXTRAS.geschenk;
+  if (!st || !st.geschenk || AUSWAHL.has(g.variante)) return;
+  AUSWAHL.set(g.variante, { id: g.variante, ziel: "club:geschenk", preis: 0, menge: 1, name: g.name, variante: "Geschenk aus dem HERBY Club", bild: BILD(g.bild), code: null });
+  auswahlZeigen();
+  toast(`${g.name}: steht gratis in deiner Auswahl.`);
+}
+/* Was jede Bestellung gebracht hat, neueste zuerst: was mit dem Versand kommt, der aktuelle Code, frühere Codes */
+function clubVerlauf(st) {
+  const zeile = e => {
+    const jetzt = st.code && e.b.name === st.code.b.name;
+    const [art, wann] = !e.b.sendung ? (e.nr <= CLUB_DAUER_AB ? ["kommt", "kommt mit dem Versand"] : ["alt", "dein Code gilt weiter"])
+      : jetzt ? ["jetzt", st.code.dauer ? "dein Code, gilt dauerhaft" : `dein Code, gilt bis ${clubDatum(st.code.bis)}`]
+      : e.nr > CLUB_DAUER_AB ? ["alt", "dein Code gilt weiter"] : ["alt", "galt für die nächste Bestellung"];
+    return `<li class="${art}">${clubSwatch(e.stufe.id)}<span><b>Bestellung ${e.b.name}</b><small>${tageBis(e.b.bestellt) === 0 ? "heute" : clubDatum(e.b.bestellt)}, ${e.nr}.\u00a0Bestellung</small></span><span class="cv-betrag"><b>${clubBringtKurz(e)}</b><small>${wann}</small></span></li>`;
+  };
+  return `<p class="leise">Bis zur Blüte bringt jede Bestellung mit ihrem Versand einen Code für die nächste, der neue ersetzt den alten. Danach gilt dein Code dauerhaft.</p><ul class="club-verlauf">${st.eintraege.map(zeile).join("")}</ul>`;
+}
+/* So funktioniert der HERBY Club: die vier Schritte der Reihe nach wie beim HiLo Club */
+function clubRegeln() {
+  const [keim, spross, bluete] = CLUB_STUFEN;
+  const r = [
+    ["i-paket", "Bestellen", "Jede versendete Bestellung zählt für deine Stufe, auch die vor deiner Anmeldung."],
+    ["i-prozent", "Code bekommen", `Mit dem Versand kommt dein persönlicher Code für die nächste Bestellung. Er gilt ${CLUB_GUELTIG_TAGE} Tage, einmal und nur für dich.`],
+    ["i-wachsen", "Wachsen", `${prozentText(keim.prozent)} als Keimling, ${prozentText(spross.prozent)} und das <span class="ohne-umbruch">E-Book</span> als Sprössling, einmal ${prozentText(bluete.prozent)} und ein Geschenk für dich in voller Blüte.`],
+    ["i-uhr", "Dauerhaft sparen", `Nach der Blüte gilt dein Code mit ${prozentText(bluete.dauer)} für jede Bestellung, ohne Ablauf.`]
+  ];
+  return `<ol class="club-regeln">${r.map(([i, t, x]) => `<li><span class="cg-ikon">${ikon(i)}</span><b>${t}</b><p>${x}</p></li>`).join("")}</ol>`;
+}
+const CLUB_NOTIZ = `<p class="demo-notiz">Test-Hub, Upgrade „HERBY Club“, erst grob: Namen der Stufen, Prozente, E-Book und Geschenk sind Vorschläge von HPM nach dem HiLo Club, die Codes erfunden. Im Shop legt Shopify Flow jeden Code beim Versand an (nur für diese Kundin, bis zur Blüte einmal und ${CLUB_GUELTIG_TAGE} Tage, danach dauerhaft) und meldet ihn an Klaviyo, das ihn per Mail schickt; der Guide zeigt denselben Code aus dem Kundenkonto. Die Mails zum Club kommen später. Im Paket „Hub“ ohne Upgrade gibt es nichts davon.</p>`;
+/* Kopfzeilen und Seitenleiste mit dem Spross als Zeichen: abgemeldet „HERBY Club“, angemeldet Stufe und Wert des Codes */
+function clubKopfSetzen() {
+  const st = clubMitglied() ? clubStand() : null, wert = st && st.code ? `−${prozentText(st.code.prozent)}` : "";
+  $$("[data-club-kopf]").forEach(a => {
+    a.innerHTML = `${ikon("i-wachsen")}${st ? `<span>${st.stufe.name}</span>${wert ? `<small>${wert}</small>` : ""}` : "<span>HERBY Club</span>"}`;
+    a.setAttribute("aria-label", st ? `HERBY Club: ${st.stufe.name}${wert ? `, ${wert} ${st.code.dauer ? "auf jede Bestellung" : "auf die nächste Bestellung"}` : ""}` : "HERBY Club");
+  });
+  $$("[data-club-leiste]").forEach(a => { a.innerHTML = `${ikon("i-wachsen")}HERBY Club${wert ? `<span class="cl-wert">${wert}</span>` : ""}`; });
+}
+/* Streifen im Überblick jedes Guides unter dem Kopf: angemeldet deine Karte, Stufe und Code, sonst die drei Karten; abgemeldet öffnet ein
+   Klick gleich die Anmeldung des Hubs (wie bei HiLo seit 21.12.) */
+function clubStreifenZeigen() {
+  const st = clubMitglied() ? clubStand() : null;
+  const html = st
+    ? `<span class="cs-bild">${miniKarte(st.stufe.id, st.stufe.name, st.code ? `−${prozentText(st.code.prozent)} ${st.code.dauer ? "dauerhaft" : "nächste Bestellung"}` : "")}</span><span class="cs-text"><small>Dein HERBY Club</small><b>${clubTitel(st, kundeVorname())}</b><span>${st.code ? `Dein Code <strong>${st.code.text}</strong> steckt schon in jedem Link zur Kasse.` : "Dein erster Code kommt, sobald deine Bestellung versendet ist."}</span></span><span class="knopf klein hell">Zu deinem Club</span>`
+    : `<span class="cs-faecher">${CLUB_STUFEN.map(s => miniKarte(s.id, prozentText(s.prozent))).join("")}</span><span class="cs-text"><small>HERBY Club, nur für HERBY-Familien</small><b>Mit jeder Bestellung mehr Vorteile</b><span>${KONTO ? "Bestätige einmal deine E-Mail, dann siehst du Stufe und Code." : `Bis ${prozentText(CLUB_BLUETE.prozent)}, ein E-Book und ein Geschenk für dich, danach dauerhaft ${prozentText(CLUB_BLUETE.dauer)}.`}</span></span><span class="knopf klein kauf">${KONTO ? "Zum Club" : "Anmelden und mitmachen"}</span>`;
+  $$("[data-club-streifen]").forEach(a => { a.innerHTML = html; a.toggleAttribute("data-anmelde-dialog", !st && !KONTO); });
+}
+/* Startseite: abgemeldet was der Club ist, die Stationen und die drei Karten als Fächer, angemeldet dazu dein Code, dein Weg und deine Karte */
+function clubBandZeigen() {
+  const band = $("[data-club-band]");
+  if (!clubMitglied()) {
+    band.innerHTML = `<div class="cb-raster start-breite"><div class="cb-text"><p class="oberzeile">HERBY Club</p><h2 id="club-band-titel">Mit jeder Bestellung mehr Vorteile</h2>
+      <p>${CLUB_ERKLAERUNG} Nur für angemeldete HERBY-Familien, deine bisherigen Bestellungen zählen schon mit.</p>
+      ${clubWeg()}<div class="knopf-reihe"><button type="button" class="knopf kauf" data-anmelde-dialog>${KONTO ? "E-Mail bestätigen und mitmachen" : "Anmelden und mitmachen"}</button></div></div>
+      <div class="club-faecher" aria-hidden="true">${CLUB_STUFEN.map(s => clubKarte(s)).join("")}</div></div>`;
+    return;
+  }
+  const st = clubStand(), name = kundeVorname();
+  band.innerHTML = `<div class="cb-raster start-breite"><div class="cb-text"><p class="oberzeile">HERBY Club</p><h2 id="club-band-titel">${clubTitel(st, name)}</h2><p>${clubSatz(st)}</p>${st.code ? clubCodeBox(st.code) : ""}${clubWeg(st)}<div class="knopf-reihe"><a class="knopf" href="#club">Zu deinem Club</a></div></div>
+    <div class="cb-karte">${clubKarte(st.stufe, { kunde: { name, seit: st.seit, code: st.code } })}</div></div>`;
+}
+/* Die Club-Seite: ohne Upgrade ein Hinweis für die Demo, abgemeldet die Stufen mit Anmeldung, angemeldet alles zur eigenen Karte */
+function clubZeigen() {
+  const feld = $("[data-club-seite]");
+  if (!CLUB_AN) {
+    feld.innerHTML = `<div class="frei-mitte club-aus"><h1 id="club-titel">HERBY Club</h1><p class="demo-notiz">Der HERBY Club ist ein Upgrade zum Hub und in diesem Paket nicht dabei. Oben in der Demo-Leiste unter „Paket“ auf „Hub + Club“ schalten.</p></div>`;
+    return;
+  }
+  const regeln = `<section class="frei-mitte club-abschnitt" aria-labelledby="club-regeln-titel"><h2 id="club-regeln-titel">So funktioniert der HERBY Club</h2>${clubRegeln()}</section>`;
+  if (!clubMitglied()) {
+    feld.innerHTML = `<section class="club-held"><div class="frei-mitte ch-raster"><div class="ch-text"><p class="oberzeile">HERBY Club</p><h1 id="club-titel">Mit jeder Bestellung mehr Vorteile</h1>
+      <p>${CLUB_ERKLAERUNG} Melde dich einmal an, deine bisherigen Bestellungen zählen schon mit.</p>${clubWeg()}</div>
+      <div class="club-faecher" aria-hidden="true">${CLUB_STUFEN.map(s => clubKarte(s)).join("")}</div></div></section>
+      <div class="frei-mitte club-abschnitt"><section class="konto-karte" data-club-anmelden aria-label="Anmelden"></section></div>${regeln}<div class="frei-mitte">${CLUB_NOTIZ}</div>`;
+    anmeldenBauen($("[data-club-anmelden]", feld), KONTO
+      ? { titel: "Bestätige einmal deine E-Mail", text: "Dann siehst du deine Stufe und deinen Code. Danach bleibst du angemeldet.", mail: KONTO.mail, fertig: () => {} }
+      : { titel: "Mitglied werden", text: "Melde dich mit der E-Mail deiner Bestellung an. Deine bisherigen Bestellungen zählen schon für deine Stufe.", fertig: () => {} });
+    return;
+  }
+  const st = clubStand(), name = kundeVorname();
+  const kommt = st.kommt ? `<p class="ch-hinweis">${ikon("i-paket")}Mit dem Versand von ${st.kommt.b.name} kommt dein nächster Code: ${clubBringt(st.kommt)}.</p>` : "";
+  const klapp = (titel, satz, inhalt) => `<details class="club-klapp"><summary><span><b>${titel}</b><small>${satz}</small></span>${ikon("i-plus")}</summary><div>${inhalt}</div></details>`;
+  feld.innerHTML = `<section class="club-held"><div class="frei-mitte ch-raster"><div class="ch-text"><p class="oberzeile">HERBY Club</p><h1 id="club-titel">${clubTitel(st, name)}</h1><p>${clubSatz(st)}</p>
+      ${st.code ? clubCodeBox(st.code, { einloesen: true }) : ""}${kommt}</div>
+      <div class="ch-karte">${clubKarte(st.stufe, { klasse: "glanz", kunde: { name, seit: st.seit, code: st.code } })}</div></div></section>
+    ${regeln}
+    <section class="frei-mitte club-abschnitt" aria-labelledby="club-stufen-titel"><h2 id="club-stufen-titel">Deine Stufe</h2><p class="cr-text">${clubWegText(st)}</p>${clubWeg(st, { gross: true })}</section>
+    <section class="frei-mitte club-abschnitt" aria-labelledby="club-extras-titel"><h2 id="club-extras-titel">Deine Extras</h2>${clubExtras(st)}</section>
+    <div class="frei-mitte club-abschnitt club-zeilen">${klapp("Deine Codes", "Was dir jede Bestellung gebracht hat", clubVerlauf(st))}</div>
+    <div class="frei-mitte"><p class="club-konto">Angemeldet als <b>${esc(KONTO.mail)}</b>. <button type="button" class="inline-link" data-abmelden>Abmelden</button></p>${CLUB_NOTIZ}</div>`;
+}
+/* An jeder Bestellung in „Meine Bestellungen“: welchen Code sie gebracht hat oder mit dem Versand bringt */
+function clubBestellZeile(b) {
+  if (!clubMitglied()) return "";
+  const st = clubStand(), e = st.eintraege.find(x => x.b.name === b.name);
+  if (!e) return "";
+  const text = !b.sendung ? (e.nr <= CLUB_DAUER_AB ? `HERBY Club: Mit dem Versand kommt dein Code, <b>${clubBringt(e)}</b>` : `HERBY Club: Dein Code gilt weiter, <b>${clubBringt(e)}</b>`)
+    : st.code && st.code.b.name === b.name ? `HERBY Club: Dein Code <b>${st.code.text}</b>, ${clubBringt(e)}`
+    : e.nr > CLUB_DAUER_AB ? `HERBY Club: Dein Code gilt weiter, <b>${clubBringt(e)}</b>` : `HERBY Club: Brachte dir <b>${clubBringt(e)}</b>`;
+  return `<a class="bestell-club" href="#club">${clubSwatch(e.stufe.id)}<span>${text}</span></a>`;
+}
+/* In „Deine Auswahl“: dein Code steckt im Link zur Kasse, dazu, wohin du mit dieser Bestellung kommst */
+function clubAuswahlText() {
+  if (!clubMitglied()) return "";
+  const st = clubStand(), nr = st.anzahl + st.offen + 1, neu = clubStufe(nr), wechsel = neu !== clubStufe(nr - 1);
+  const teile = [st.code ? `−${prozentText(st.code.prozent)} mit ${st.code.text} an der Kasse` : "", wechsel ? `du kommst ${neu.zum}` : nr === CLUB_DAUER_AB ? `danach dauerhaft ${prozentText(CLUB_BLUETE.dauer)}` : ""].filter(Boolean);
+  return teile.length ? `<span class="auswahl-club">${clubSwatch(neu.id)}${teile.join(", ")}</span>` : "";
+}
+/* Anmelden im Fenster (Knopf „Anmelden und mitmachen“ im Band und Streifen, wie bei HiLo seit 21.12.): danach bleibt die Seite, Band,
+   Streifen und Kopfzeilen zeigen gleich Stufe und Code */
+function anmeldeDialogZeigen() {
+  const d = $("#anmelde-dialog");
+  anmeldenBauen($("[data-anmelde-inhalt]", d), { kopf: false, mail: KONTO ? KONTO.mail : "", fertig: () => d.close() });
+  $("#anmelde-titel").textContent = KONTO ? "Bestätige einmal deine E-Mail" : "Melde dich an";
+  d.showModal();
+  $("input", d)?.focus();
+}
+/* Nach An- und Abmelden (aus kontoAktualisieren): Club-Seite, Kopfzeilen, Band und Streifen mit dem neuen Stand */
+function clubAktualisieren() {
+  if (aktiveSeite().id === "club") clubZeigen();
+  if (!CLUB_AN) return;
+  const g = CLUB_EXTRAS.geschenk.variante;
+  if (!clubMitglied() && AUSWAHL.delete(g)) auswahlZeigen();
+  clubKopfSetzen();
+  clubBandZeigen();
+  clubStreifenZeigen();
+}
+/* Nur mit dem Upgrade: Einstiege in den Kopfzeilen der Startseite und der Seiten ohne Seitenleiste, in der Seitenleiste jedes Guides,
+   der Streifen im Überblick jedes Guides unter dem Kopf, das Band auf der Startseite, die Gruppe „Club“ in der Demo-Leiste und die Knöpfe */
+function clubBauen() {
+  document.addEventListener("click", e => {
+    const anmelden = e.target.closest("[data-anmelde-dialog]");
+    if (!anmelden) return;
+    e.preventDefault();
+    anmeldeDialogZeigen();
+  });
+  if (!CLUB_AN) return;
+  $$(".start-kopf, .frei-top").forEach(kopf => { if (!kopf.closest("#club")) ($(".bestell-kopf", kopf) || $(".team-knopf", kopf))?.insertAdjacentHTML("beforebegin", `<a class="club-kopf" href="#club" data-club-kopf></a>`); });
+  $$(".konto-link").forEach(a => a.insertAdjacentHTML("afterend", `<a class="nav-punkt club-link" href="#club" data-club-leiste></a>`));
+  PRODUKT_FOLGE.forEach(k => $(`#${k}-start .held`)?.insertAdjacentHTML("afterend", `<a class="club-streifen" href="#club" data-club-streifen></a>`));
+  $("[data-club-band]").hidden = false;
+  $("[data-demo-club-gruppe]").hidden = false;
+  clubKopfSetzen();
+  clubBandZeigen();
+  clubStreifenZeigen();
+  document.addEventListener("click", async e => {
+    const kopieren = e.target.closest("[data-club-kopieren]"), ebook = e.target.closest("[data-club-ebook]");
+    if (e.target.closest("[data-club-geschenk]")) clubGeschenkHinzu();
+    else if (ebook) { ebook.disabled = true; $("span", ebook).textContent = "Im Shop lädt hier das PDF"; }
+    else if (kopieren) {
+      try { await navigator.clipboard.writeText(kopieren.dataset.clubKopieren); } catch { /* ohne Zwischenablage bleibt der Code zum Abtippen */ }
+      $("span", kopieren).textContent = "Kopiert";
+      setTimeout(() => { if (kopieren.isConnected) $("span", kopieren).textContent = "Kopieren"; }, 2000);
+    }
+  });
+}
 
 /* ---------- Eure 4 Wochen mit HERBY (bis 12.12. „Familien-Plan“; Niklas: „familien plan ist irgendwie nicht das richtige wording“, im Code
    weiter plan): Code im Link (base64url-JSON), gespeichert wird nichts. Beim Lesen wird jedes Feld geprüft ----------
@@ -5364,10 +5976,13 @@ function startBauen() {
 }
 /* Was du nach der Anmeldung hier hast: dieselbe Liste abgemeldet als Grund, dich anzumelden, und angemeldet */
 function vorteilListe() {
+  /* Mit dem Upgrade HERBY Club eine Zeile dazu, angemeldet mit Stufe und Wert des Codes */
+  const st = clubMitglied() ? clubStand() : null;
   const zeilen = [
     ["i-becher", "Die richtige Menge für dein Kind", "Für jeden Saft, mit Uhrzeit und täglicher Erinnerung"],
     ["i-buch", "Wissen zu deinen Säften", "Wofür jeder Saft da ist, Ratgeber und Antworten"],
-    ["i-paket", "Meine Bestellungen", "Mit Versandstatus und Link zur Sendung"]
+    ["i-paket", "Meine Bestellungen", "Mit Versandstatus und Link zur Sendung"],
+    ...(CLUB_AN ? [["i-wachsen", "HERBY Club", st ? `${st.stufe.name}${st.code ? `, dein Code bringt ${prozentText(st.code.prozent)}${st.code.dauer ? " auf jede Bestellung" : ""}` : ""}` : `Mit jeder Bestellung mehr Vorteile, bis ${prozentText(CLUB_BLUETE.prozent)} und ein Geschenk`]] : [])
   ];
   return `<ul class="sv-liste">${zeilen.map(([z, t, s]) => `<li><span class="sv-zeichen">${ikon(z)}</span><span><b>${t}</b><small>${s}</small></span></li>`).join("")}</ul>`;
 }
@@ -5536,11 +6151,12 @@ function seiteWechseln(ersterAufruf) {
   const seite = aktiveSeite();
   if (seite.id === PLAN_SEITE) planSeiteZeigen();
   if (seite.id === "bestellungen") bestellungenZeigen();
+  if (seite.id === "club" && seite !== seiteVorher) clubZeigen();
   if (seite.id === "start" && seite !== seiteVorher) { startVorteilZeigen(); startPlanZeigen(); }
   planHinweiseSetzen();
   navMarkieren();
   const titel = z && (z.classList.contains("artikel-seite") || z.classList.contains("bestell-detail")) ? $("h1", z)?.textContent : null;
-  document.title = titel ? `${titel} | HERBY Guide` : PRODUKTE[seite.id] ? `Dein ${PRODUKTE[seite.id].name} | HERBY Guide` : seite.id === PLAN_SEITE ? "Eure 4 Wochen | HERBY Guide" : seite.id === "bestellungen" ? "Meine Bestellungen | HERBY Guide" : "Dein HERBY Guide";
+  document.title = titel ? `${titel} | HERBY Guide` : PRODUKTE[seite.id] ? `Dein ${PRODUKTE[seite.id].name} | HERBY Guide` : seite.id === PLAN_SEITE ? "Eure 4 Wochen | HERBY Guide" : seite.id === "bestellungen" ? "Meine Bestellungen | HERBY Guide" : seite.id === "club" ? "HERBY Club | HERBY Guide" : "Dein HERBY Guide";
   zurueckSetzen(seite);
   if (seite !== seiteVorher) { ($(".hauptbereich", seite) || seite).append($("#auswahl")); seiteVorher = seite; }
   auswahlZeigen();
@@ -5553,6 +6169,8 @@ function demoMarkieren() {
   druecken("data-demo-name", ZUSTAND.name);
   druecken("data-demo-konto", bestellungenOffen() ? "1" : "");
   druecken("data-demo-plan", ZUSTAND.planBeispiel ? "beispiel" : "");
+  druecken("data-demo-club", CLUB_AN ? "1" : "");
+  druecken("data-demo-stufe", CLUB_DEMO_STUFE ? String(CLUB_DEMO_STUFE) : "");
 }
 function demoBauen() {
   demoMarkieren();
@@ -5570,6 +6188,9 @@ function demoBauen() {
     const setze = (k, v) => (v ? p.set(k, v) : p.delete(k));
     let hash = location.hash;
     if ("demoName" in b.dataset) setze("name", b.dataset.demoName);
+    /* HERBY Club: Paket und Stufe stehen im Link, ohne Upgrade fällt auch die Stufe weg */
+    if ("demoClub" in b.dataset) { setze("club", b.dataset.demoClub); if (!b.dataset.demoClub) p.delete("stufe"); }
+    if ("demoStufe" in b.dataset) setze("stufe", b.dataset.demoStufe);
     if ("demoPlan" in b.dataset) {
       setze("plan", b.dataset.demoPlan);
       hash = b.dataset.demoPlan ? `#${PLAN_SEITE}=${planCode(BEISPIEL_PLAN())}` : planHash() !== null ? "#start" : hash;
@@ -5610,6 +6231,7 @@ planSeiteBauen();
 wechselBauen();
 teamBauen();
 demoBauen();
+clubBauen();
 document.addEventListener("click", e => {
   if (e.target.closest("[data-abmelden]")) { kontoAbmelden(); return; }
   /* Thema im Plan-Band des Überblicks: Umfrage im Kapitel „Eure 4 Wochen“ dieses Guides, das Thema ist beim ersten Kind gewählt */
