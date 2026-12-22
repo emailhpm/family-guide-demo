@@ -6196,9 +6196,11 @@ function demoBauen() {
       setze("plan", b.dataset.demoPlan);
       hash = b.dataset.demoPlan ? `#${PLAN_SEITE}=${planCode(BEISPIEL_PLAN())}` : planHash() !== null ? "#start" : hash;
     }
-    const q = p.toString();
-    location.replace(`${location.pathname}${q ? "?" + q : ""}${hash}`);
-    if (hash === location.hash) location.reload();
+    const q = p.toString(), ziel = `${location.pathname}${q ? "?" + q : ""}${hash}`;
+    /* Neu laden nur, wenn die Adresse gleich bleibt: direkt nach location.replace bricht ein Reload die neue Adresse ab (bis 22.12.
+       luden deshalb „Hub + Club“, Club-Stufe und Name die Seite ohne den neuen Wert neu) */
+    if (ziel === `${location.pathname}${location.search}${location.hash}`) location.reload();
+    else location.replace(ziel);
   });
   document.addEventListener("click", e => {
     if (e.target.closest("[data-klaviyo-vorschau]")) { klaviyoVorschau(PLAN || BEISPIEL_PLAN(), PLAN_MAIL || (KONTO ? KONTO.mail : BEISPIEL_MAIL)); return; }
